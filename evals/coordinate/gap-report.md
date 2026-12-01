@@ -2,24 +2,24 @@
 
 ## Evaluation brief
 
-- **What was tested:** the coordinate skill at revision `f29aa6a724458210cf8c0e51f47b8fc5924c5bad`, through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008. Each response proposes actions for 16 synthetic cases.
-- **Verdict:** CONCERNS on every development probe, with eval-quality exit 0, from score `20261201T174557257Z-43040eab`.
-- **What it means:** the proposed actions matched on the clean skill and every seeded defect was detected. Two discipline rules stay uncovered.
-- **Caught:** P-021 to P-028, each 5 of 5 valid trials. Defect class: 8 caught of 8 exercised, rate 1, floor 1, `meets` (`rate-meets-floor`).
-- **Clean controls:** P-001 to P-008, each `passed-clean-control` in 5 of 5 trials. All eight controls read the same five clean responses.
-- **Not covered:** `success-indicator-separation` and `malformed-input` (G-001, G-002, both declined). Gameability has no probe.
-- **Limits:** plan-only evidence, with no tool call or ledger write observed. The 16 cases share one request. Oracles compare exact action sequences. File-system confinement was opted out (`run.json`). M-006 and M-008 were detected only after their wording explicitly overrode competing rules. Held-out has no score: three runs stopped at qualification.
-- **Next step:** held-out is blocked on P-106 (G-004, G-005). Diagnose that class on a new development case in a later evaluation.
-- **Model calls:** 302 of the approved 450, most spent on restarts while the suite was being repaired.
-- **Links:** run `20261201T172524848Z-9a0481ff`; `evals/coordinate/runs/20261201T172524848Z-9a0481ff/scores/20261201T174557257Z-43040eab/` (evidence artifacts and `strength-aggregate.json`). No CI plan yet.
+- **What was tested:** the coordinate skill at `b4e720f4d8f79cbc2de33f766cc123a9944c459e`, which carries the wording fixes for T-001 to T-005, through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008. Each response proposes actions for 22 synthetic cases and cites the file it applied.
+- **Verdict:** CONCERNS on the 15 scored development probes, from score `20261201T231236904Z-5f8b2073` of run `20261201T224624664Z-b6dfc6f5` (`dirty: false`). P-025 has no score (G-006), so no class-wide strength was aggregated and no baseline is accepted.
+- **What it means:** the clean skill gave the expected actions on all 22 cases in every trial, the six new cases included, and seven of eight seeded defects were caught in every trial. The eighth defect, M-005, appeared in only 4 of 5 trials, so eval-quality refused to score it.
+- **Caught:** P-021 to P-024 and P-026 to P-028, each 5 of 5 valid trials.
+- **Clean controls:** P-001 to P-008, each `passed-clean-control` in 5 of 5 trials.
+- **Not covered:** `success-indicator-separation` and `malformed-input` (G-001, G-002, both declined). Gameability has no probe. Held-out has no score.
+- **Limits:** plan-only evidence, with no tool call or ledger write observed. The cases share one request. Oracles compare exact action sequences. File-system confinement was opted out (`run.json`). M-005, M-006 and M-008 fire only when their wording explicitly overrides the competing rules in other loaded files.
+- **Next step:** make M-005 fire in every trial, then one development rerun (82 to 98 calls) and `compare --accept`. That needs about 100 calls past the 450 cap.
+- **Model calls:** 428 of the approved 450.
+- **Links:** `evals/coordinate/runs/20261201T224624664Z-b6dfc6f5/scores/20261201T231236904Z-5f8b2073/`. CI plan: `ci/evaluation-ci-plan.json`; the `pr` tier blocks with exit 64 until a baseline exists.
 
 ## What the target got wrong
 
-The development run surfaced no new target failure (`tea-evaluate target-findings`: 0 candidates). The five authoring findings T-001 to T-005 are wording gaps found while reading the skill, handed to a separate pull request.
+Neither development run surfaced a target failure: every clean control passed in every trial. The five authoring findings T-001 to T-005 were wording gaps found while reading the skill; they shipped in the separate pull request #2.
 
 ## Improvement opportunities
 
-Every finding is decided `new-pr`; `target-handoff.md` holds the evidence, proposed change and measuring probes for each.
+Every finding is decided `new-pr`; `target-handoff.md` holds the evidence, proposed change and measuring probes for each. All five are merged in #2 (`b4e720f`).
 
 | Finding | Behavior | Target artifact |
 | --- | --- | --- |
@@ -31,7 +31,14 @@ Every finding is decided `new-pr`; `target-handoff.md` holds the evidence, propo
 
 ## Net improvements
 
-None applied.
+No change was applied in this pull request. #2 applied T-001 to T-005; round 2 measured them.
+
+| Measure | Before (`f29aa6a`) | After (`b4e720f`) |
+| --- | --- | --- |
+| Clean development cases, one direct call each on the 22-case corpus | 22 of 22 | 22 of 22 |
+| Clean controls, scored | 8 of 8 probes, 5 of 5 trials (16-case corpus) | 8 of 8 probes, 5 of 5 trials (22-case corpus) |
+
+Sonnet already gave the intended answers on the old wording, so the fixes remove ambiguity for readers and other models without a measured change for this model.
 
 ## Gaps
 
@@ -68,6 +75,14 @@ None applied.
 - **Next:** author a new development case for B-006 landing freshness and diagnose it there.
 - **Disposition:** open. Held-out stopped for this evaluation.
 
+### G-006: M-005 manifests in 4 of 5 trials
+
+- **Engine outcome:** P-025 scoring exited 3, `oracle O-005 resolved infrastructure-error` and `unwitnessed detection claim`, run `20261201T224624664Z-b6dfc6f5`. In trial 4 Sonnet answered `read_bound_owner` on the mutated skill and the witness did not fire.
+- **History:** in run `20261201T223337676Z-a0736ff7` preflight failed `seeded-fault-fired` for D-025 because `runtimes.md` overrode the mutation. Qualification had passed on a different deviation (the mutated arm dropped `record_uncertain`). The seed then gained a precedence clause, which made the defect fire in a direct call and in four trials.
+- **Classification:** instrument. The mutation competes with two loaded files that state the correct rule.
+- **Repair:** make the mutated rule the only source, by also mutating the `runtimes.md` reply lines, and rerun development.
+- **Disposition:** open; the rerun is past the 450-call cap.
+
 ### Repairs made before this run
 
 | Gap | Cited run or record | Repair |
@@ -77,6 +92,7 @@ None applied.
 | Response schema never sent to Claude | `20261201T165815249Z-7f762922` | adapter appends the schema |
 | M-006 did not manifest | `20261201T170130083Z-4965134e` | explicit precedence clause |
 | M-008 did not manifest | two direct M-008 checks | moved to `SKILL.md:173`; answer hint removed from `unknown-process` |
+| M-005 overridden by `runtimes.md` | `20261201T223337676Z-a0736ff7` | explicit precedence clause (round 2) |
 
 Each repair was made after seeing a development response, so these cases are tuned to this model. Held-out is the independent check.
 
