@@ -21,7 +21,7 @@
       "placement": {
         "tier": "pr",
         "defaultTier": "pr",
-        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request."
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it will block every pull request once a baseline is accepted and the `pr` tier is rendered into `ci.yml`; neither has happened yet."
       }
     },
     {
@@ -46,7 +46,7 @@
       "placement": {
         "tier": "pr",
         "defaultTier": "pr",
-        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request."
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it will block every pull request once a baseline is accepted and the `pr` tier is rendered into `ci.yml`; neither has happened yet."
       }
     },
     {
@@ -71,7 +71,7 @@
       "placement": {
         "tier": "pr",
         "defaultTier": "pr",
-        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request."
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it will block every pull request once a baseline is accepted and the `pr` tier is rendered into `ci.yml`; neither has happened yet."
       }
     },
     {
@@ -96,7 +96,7 @@
       "placement": {
         "tier": "pr",
         "defaultTier": "pr",
-        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request."
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it will block every pull request once a baseline is accepted and the `pr` tier is rendered into `ci.yml`; neither has happened yet."
       }
     },
     {
@@ -122,7 +122,7 @@
       "placement": {
         "tier": "pr",
         "defaultTier": "pr",
-        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request."
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it will block every pull request once a baseline is accepted and the `pr` tier is rendered into `ci.yml`; neither has happened yet."
       }
     },
     {
