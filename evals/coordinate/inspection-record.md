@@ -51,3 +51,10 @@ Nominate runner stdout as the process descriptor for controlled-defect signature
 ## CI
 
 `.github/workflows/ci.yml` runs Ruff and Python unittest for pull requests and pushes to main, with Ubuntu/macOS and Python 3.11/3.13 in the test matrix. Stage 12 owns tier and baseline decisions.
+
+- **Platform and workflows:** GitHub Actions. `.github/workflows/ci.yml` is the only workflow; it starts on `pull_request` and on `push` to `main` and references no secret.
+- **Merge flow:** `main` has no branch protection (GitHub API 404 on the protection endpoint), so no check is required by settings. Squash, merge and rebase are all enabled; the maintainer squash-merges. No merge queue. The push to `main` is the post-merge event.
+- **Release flow:** no tag, release, deploy or scheduled workflow exists, and the repository has no tags. The skill ships from `main`.
+- **Risk profile:** the contract declares six critical behaviors (B-002 to B-006 and B-008). One live development run is 82 to 98 Claude calls through the maintainer's subscription login on macOS, which no workflow holds. A per-PR live run is not affordable, and a scheduled run has no credential.
+- **Placement:** the deterministic set (`check`, `compile`, `seal`, `oracle-agreement`, `replay`) stays on `pr`. The live set (`preflight-live`, `twin-run`, `held-out`, `strength-comparison`) sits on `release`, run locally by the maintainer before tagging, because no workflow holds the runner's login. `api-conformance`, `gameability` and `judge-calibration` are deleted: no HTTP target, no gameability probe, no rubric. No `scheduled` or `merge` entry and no `gates`: no publish or deploy job exists.
+- **Secrets for live tiers:** none by name. The registry declares no `environmentKeys`; the runner uses the macOS keychain login, so the live tier cannot run in hosted CI as built.

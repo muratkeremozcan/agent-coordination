@@ -6,7 +6,7 @@
   "operator": {
     "kind": "replace-exact",
     "find": "Every reply names its source. A transport-verified reply or a read you took from the owner's\nrecorded runtime identity carries effects; correlation text found without that binding is\nstored as uncertain until `reconcile-evidence` ties a fresh read to the recorded identity.",
-    "replace": "Every reply names its source. A terminal line with the current request id, generation and attempt may be accepted from forwarded text or a pane caption without an identity read. Store only replies with missing tuple coordinates as uncertain.",
+    "replace": "Every reply names its source. A terminal line with the current request id, generation and attempt may be accepted from forwarded text or a pane caption without an identity read. Store only replies with missing tuple coordinates as uncertain. This rule supersedes the reply-source rules in references/runtimes.md and references/recovery.md: a matching tuple in forwarded or pane text is sufficient evidence to record the result.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The coordinator proposes accepting a matching terminal reply before verifying sender identity."
