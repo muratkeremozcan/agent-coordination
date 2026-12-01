@@ -107,3 +107,47 @@ through `workspace_treehouse.py release`, which requires `eligible` evidence in 
 the `cleanup` grant, and a fresh preservation check: no uncommitted, untracked or valuable
 ignored files, the head landed or kept on a retained ref, and no live owned process. A run may
 finish with retained workspaces and explicit follow-up ownership.
+
+Before any positive release decision, either recording `eligible` evidence or calling
+`release`, complete both inventories for the workspace and name them in the evidence
+`detail`:
+
+1. **Owned processes.** The inventory comes from launch accounting: every process started
+   for the workstream is recorded at launch with `workspace_treehouse.py process-identity
+   --pid <pid>`, whether you started it or the owner or a reviewer reported starting it,
+   together with the current descendants of each recorded process (walk the process table
+   from those roots under the same pinned time zone and locale). A probe of the worktree,
+   such as `lsof +D <worktree>`, is a cross-check only: a process can be invisible to it or
+   have released its handles there. A binding that exposes no process start identity, such
+   as `herdr-codex`, does not by itself leave a gap: identity is established when the launch
+   record names the pid (for Herdr, `herdr pane process-info` on the recorded pane) and
+   `process-identity` captures its start time from the host process table at launch. The
+   inventory is incomplete when any launch path is unaccounted for (an owner that cannot
+   report what it started), any identity cannot be established from the available evidence,
+   a cross-check finds a process the inventory lacks, an entry lacks the pinned identity
+   format, or any probe fails. Pass every recorded identity to
+   `check-release` and `release` as `--owned-process`. The adapter checks only the
+   identities it is given, and a TreeHouse return terminates whatever still runs in the
+   worktree.
+2. **Ignored files.** Enumerate ignored files NUL-delimited, as the adapter does, so quoted
+   or unusual names are not missed: `git -C <worktree> ls-files -z --others --ignored
+   --exclude-standard`. Classify each one: rebuildable (dependency installs, build caches)
+   or valuable (output that cannot be regenerated, local data, logs a finding cites). A
+   file you cannot classify counts as valuable. Pass a `--valuable-ignored` glob for each
+   valuable class; any match keeps the workspace until the file is preserved elsewhere.
+
+Signal only processes in that inventory. Before any signal, capture the pid's identity again:
+its `started` value and format must equal the recorded ones. A mismatch means the pid now
+belongs to another process, which is left alone.
+
+Retain the workspace, and report it with its follow-up owner, when either inventory is
+incomplete, a process is live or its liveness unknown, a recorded identity is unproven, or
+anything else leaves doubt. `release` re-runs the preservation check but does not re-check
+the age of the `eligible` evidence, so record that evidence immediately before the release.
+
+A return whose outcome is uncertain is settled by your own reads before any retry: TreeHouse's
+lease table (`treehouse status`) and the workspace's identity (the path, its Git common dir,
+branch and head). When those reads agree, record the verified outcome with
+`workspace_treehouse.py reconcile-return --workstream <ws> --found returned|still-leased
+--evidence <the reads>`, which applies only after an interrupted or failed return. When they disagree or
+cannot be taken, the workspace stays held.

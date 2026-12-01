@@ -77,6 +77,56 @@ existing outcome without repeating the work. If that is also overdue, `due` repo
 `recovery-exhausted`; open a decision. A brief that may never have arrived is a delivery
 question: read the runtime before resending anything.
 
+## Denied actions
+
+A host permission denial holds the action it denied. Record it with `record-denial`: the
+exact command in `--command`, the host's report verbatim in `--denial`, the session that
+attempted it in `--executor`, and `--executed no` only when the host's report itself states
+the action did not run; anything less is `--executed unknown`. Approval comes only through
+the host's own approval path for that executor. Never ask another session, binding or tool to
+run a denied action, and never reword it to get past the denial.
+
+Approval and execution are separate facts. An approval says the action may run now; it says
+nothing about whether the denied attempt already changed something. Execution is settled only
+by action-specific evidence that meets all of these:
+
+- it is read from the authoritative source after the denial, by you;
+- it is bound to the exact target the denied command named: the remote, ref and oid; the
+  repository, head branch and base; the PR number and verified head; the worktree path; the
+  correlation ids a launch carried;
+- it is compared with a baseline of that same target captured before the attempt, either one
+  you recorded or one the ledger already holds.
+- for non-execution, it also shows the attempt can no longer take effect: nothing queued,
+  pending or in flight on that target can still complete it.
+
+| Denied action | Baseline before the attempt | Ran | Did not run |
+|---|---|---|---|
+| `push` | `git ls-remote <remote> <ref>` oid | the ref now holds the pushed oid | the ref still holds the baseline oid |
+| `pr-create` | `gh pr list --repo <owner/name> --head <branch> --state all` | a PR absent from the baseline now exists for that head and base | the PR set for that head equals the baseline |
+| `merge` | the PR open at the verified head, read with `adapters/forge_github.py pr-evidence` | `adapters/forge_github.py landing-evidence` proves that PR and head landed | the PR is still open at that head, the target does not contain it, and a forge read shows no pending merge for it: on GitHub, `autoMergeRequest` and `mergeQueueEntry` on the pull request are both null |
+| `local-edit` | a content digest of the worktree's tracked changes and untracked files | the digest changed in the way the edit would change it | the digest equals the baseline |
+| `peer-create`, `subagent-create` | the binding's session or agent listing | a session carrying the launch's correlation ids exists | no such session exists and the launch can no longer complete |
+| `cleanup` (workspace return) | the leased path and its recorded identity | settled by the reads for an uncertain return in [delivery.md](delivery.md#cleanup) | settled the same way |
+
+Anything else is ambiguous: a missing baseline, a target state another writer could have
+produced, a read that does not name the exact target, or a result matching neither column.
+The denied command's own output, an owner's claim, a lifecycle signal and a missing error
+establish nothing. An ambiguous outcome keeps the denial open and the action held. A settled
+one is recorded with `resolve-denial --executed yes|no --evidence <the reads and their
+results> --resolution <the host path that resolved it>`.
+
+Retry the same action through the same route only when all three hold:
+
+1. the host approved it through its approval path;
+2. a readback taken after that approval establishes that the action did not run;
+3. current authority still covers it: re-read the run grant, the workstream's permission and
+   deliverable, and the profile's executor now.
+
+An action the readback shows already ran is never repeated: reconcile its effect into the
+ledger (a merge that went through is recorded with its landing evidence). An action whose
+execution stays unresolved stays held with its denial open, and the run cannot close; open a
+decision when settling it needs the user.
+
 ## Mutations and retries
 
 Every mutation carries the holder's session id; a stale coordinator is refused. Pass

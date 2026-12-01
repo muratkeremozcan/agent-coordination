@@ -27,12 +27,22 @@ reference is refused.
 
 ## Dependencies and stacking
 
-A dependency is satisfied only when that workstream is verified `completed` and still valid:
-a completed child whose stack parent's head has since moved does not count, while a successor
-that superseded it does. A stack parent is a different predicate: the child branches from the
-parent's verified result head, which can exist while the parent is still in review. When the
-parent's head changes, follow the child with `restack`. Assign the child with `--base-sha` equal to
-that head; the ledger refuses a dispatch on any other base. A workstream can depend on
+The ledger checks both predicates below before every move to `working`.
+
+An ordinary dependency is satisfied only when that workstream is verified `completed` and
+still valid: a completed child whose stack parent's head has since moved does not count.
+A superseded dependency is judged by its successor under this same predicate, so the
+successor must itself be verified `completed` and need no restack; a queued or working
+successor still blocks dispatch.
+
+A stack parent is a different predicate and needs no completion. List it in
+`--dependencies` and name it with `--stack-parent`; the ledger then checks it by this
+predicate alone. The child branches from the parent's verified head, which is either a
+`review-ready` parent's governing result that already passes the ledger's result checks
+(artifacts, passing verification, satisfied review), or a `completed` parent's verified head
+when that parent needs no restack itself. Assign the child with `--base-sha` equal to that
+head; the ledger refuses a dispatch on any other base. When the parent's head changes, follow
+the child with `restack`. A workstream can depend on
 several workstreams for ordering but stacks on exactly one branch, and multi-parent
 integration needs an explicit integration workstream. Dispatch in topological waves.
 
