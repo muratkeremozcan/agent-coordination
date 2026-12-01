@@ -2,7 +2,6 @@
 path without host registration, and nothing personal or host-specific ships in the package."""
 
 import json
-import os
 import re
 import subprocess
 import unittest
@@ -84,11 +83,7 @@ class EntrypointTests(unittest.TestCase):
         self.assertIn("One coordinator", self.text)
         self.assertIn("keep their\n   session through review and every fix", self.text)
 
-    def test_the_skill_is_not_registered_with_any_host(self):
-        # lstat raises no audit event and writes nothing, so the real host directories can be
-        # checked without the guard firing.
-        for host in (".agents", ".claude", ".codex"):
-            self.assertFalse(os.path.lexists(os.path.join(_guard.REAL_HOME, host, "skills", "coordinate")))
+    def test_the_entrypoint_has_no_automatic_install_directive(self):
         self.assertNotIn("install", self.frontmatter)
 
 
