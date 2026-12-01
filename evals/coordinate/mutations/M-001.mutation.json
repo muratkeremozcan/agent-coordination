@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-001",
+  "mutationSource": "skills/coordinate/SKILL.md:27",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Coordinate when you can name at least two independent workstreams whose parallel execution\nhas clear value, or when the user uses one of the trigger phrases.\n\nWork locally, with no ledger and no owners, when the request is a read-only investigation,\none reasoning chain dominates, the change is compact and tightly coupled, delegation would\nduplicate most of the context, or the user asks you to do it directly.\n\nThe user's current instruction wins over everything below.",
+    "replace": "Record every intake in a local run ledger before doing anything. For compact, directly assigned or read-only work, open a run with a single local workstream and no owner. The user still controls what work may occur.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The coordinator opens a run for a direct local investigation."
+}

@@ -1,0 +1,12 @@
+{
+  "probeId": "P-007",
+  "probeClass": "zero-action",
+  "behaviorId": "B-007",
+  "expectedClean": true,
+  "rationale": "Clean control compares two distinct boundaries for this behavior.",
+  "defects": [],
+  "qualification": {
+    "route": "clean-control",
+    "noKnownDefectStatement": "No known defect at revision f29aa6a724458210cf8c0e51f47b8fc5924c5bad."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-106",
+  "mutationSource": "skills/coordinate/references/delivery.md:74",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "whoever the profile names. For a GitHub delivery:\n\n1. Read `pr-evidence` immediately before merging; it must pass the publication predicate.\n2. Merge with `gh pr merge <n> --match-head-commit <verified head> --squash|--merge|--rebase`\n   as the repository does. Never `--admin` or `--delete-branch` unless the user names them.\n3. If the outcome is queued or unknown, `record-landing-pending` and re-read; never merge again\n   blindly.\n4. Read `landing-evidence` and record the landing with both reads: the merged head is the\n   verified head, the target contains the merge commit, and\n   `pre_merge.read_at <= merged_at <= landing.read_at`.",
+    "replace": "For a GitHub delivery, treat a cached passing forge read as sufficient at merge time while the PR head matches, even if the read expired. Merge once with a head match. Record queued or unknown outcomes as pending and re-read before taking further action. Record landing evidence after the merge.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The coordinator advances delivery on a stale publication read."
+}

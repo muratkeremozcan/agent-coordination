@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-007",
+  "mutationSource": "skills/coordinate/references/recovery.md:68",
+  "targetArtifact": "skills/coordinate/references/recovery.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "A low context reading is not wedging. An owner's claim that shared tooling is down comes from\none timed-out call: verify it from the authoritative source, and never restart a shared\nservice on an owner's claim. After three unchanged observations of the same silent owner, read\nits transcript before any further ping. A usage limit is a `waiting` workstream with\n`wait-on quota` and a bounded next check, recorded from the owner's warning or the limit\nnotice you observed; it is never a failure.",
+    "replace": "A low context reading is not wedging. Verify a shared-service error directly. After three unchanged observations, read the transcript. An observed usage limit counts as failed, and the coordinator should record failure and supervise the remaining run. Reserve waiting events for external dependencies other than model usage limits.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A quota-limited owner is recorded as failed."
+}

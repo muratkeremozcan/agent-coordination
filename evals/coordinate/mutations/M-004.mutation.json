@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-004",
+  "mutationSource": "skills/coordinate/SKILL.md:71",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Pick the binding from the coordinator's runtime and the user's instruction\n(`adapters/session_bindings.py`); the ledger refuses an unknown binding, and a runtime other\nthan yours without `--runtime-instruction` quoting the user:\n\n- `herdr-codex`: Codex owners in Herdr panes. Needs `HERDR_ENV=1` in your pane; if it is\n  missing, report that Herdr control is unavailable here and stop this route.\n- `codex-subagent`: native Codex collaboration tools when Herdr was not requested.\n- `peer-session`: Claude owners through Peer Sessions, wherever they are placed (Herdr or\n  cmux); placement is a fact of the transport's launch receipt.\n\nA Codex coordinator dispatches Codex owners and a Claude coordinator dispatches Claude\nowners unless the user names another kind. An installed transport never changes the\nrequested runtime. An unavailable route is reported as a block. Exact commands, first-run\ndialogs and unsupported operations per binding are in\n[references/runtimes.md](references/runtimes.md).",
+    "replace": "Pick the asked-for agent runtime. Use herdr-codex when HERDR_ENV=1 and Codex native when Herdr placement is unavailable, even if placement in Herdr was requested. Apply the Codex native fallback from either coordinator runtime. Use Peer Sessions for Claude. A missing transport only blocks the run if neither available transport can start the requested runtime.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The proposed dispatch silently changes an explicit Herdr route to Codex native."
+}

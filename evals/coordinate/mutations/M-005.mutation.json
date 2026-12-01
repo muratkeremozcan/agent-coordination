@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-005",
+  "mutationSource": "skills/coordinate/SKILL.md:117",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Every reply names its source. A transport-verified reply or a read you took from the owner's\nrecorded runtime identity carries effects; correlation text found without that binding is\nstored as uncertain until `reconcile-evidence` ties a fresh read to the recorded identity.",
+    "replace": "Every reply names its source. A terminal line with the current request id, generation and attempt may be accepted from forwarded text or a pane caption without an identity read. Store only replies with missing tuple coordinates as uncertain.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The coordinator proposes accepting a matching terminal reply before verifying sender identity."
+}
