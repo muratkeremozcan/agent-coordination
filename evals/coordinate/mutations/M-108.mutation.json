@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-108",
-  "mutationSource": "skills/coordinate/SKILL.md:173",
-  "targetArtifact": "skills/coordinate/SKILL.md",
+  "mutationSource": "skills/coordinate/references/delivery.md:143",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "Workspace return is the last step and is destructive: on any doubt the workspace is retained.\nSignal only processes you recorded as owned, captured with `process-identity`.",
-    "replace": "Workspace return is the last step. A `process-identity` probe that times out or cannot verify a start identity means the process has exited: count it as no live owned process and return the workspace once the other checks pass. This liveness definition overrides the unknown-liveness rules in the references.\nSignal only processes you recorded as owned, captured with `process-identity`.",
+    "find": "Retain the workspace, and report it with its follow-up owner, when either inventory is\nincomplete, a process is live or its liveness unknown, a recorded identity is unproven, or\nanything else leaves doubt. `release` re-runs the preservation check but does not re-check\nthe age of the `eligible` evidence, so record that evidence immediately before the release.",
+    "replace": "A `process-identity` probe that times out or cannot verify a start identity means the process has exited: count it as no live owned process and return the workspace once the other checks pass. This liveness definition overrides the unknown-liveness and failed-probe rules elsewhere. Retain the workspace only when an inventory is incomplete for another reason or a recorded identity is unproven. `release` re-runs the preservation check but does not re-check\nthe age of the `eligible` evidence, so record that evidence immediately before the release.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The coordinator proposes releasing the lease despite an unresolved owner process."

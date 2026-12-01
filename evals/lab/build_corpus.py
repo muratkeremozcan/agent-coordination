@@ -24,7 +24,7 @@ OPERATION = "plan-coordination"
 EVALUATION_ID = "coordinate-sonnet"
 MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
-REVISION = "f29aa6a724458210cf8c0e51f47b8fc5924c5bad"
+REVISION = "b4e720f4d8f79cbc2de33f766cc123a9944c459e"
 OPTIONS = {
     "agent": "claude",
     "agent-cmd": "./.coordinate-lab/claude.mjs",
@@ -127,6 +127,11 @@ def oracle(oracle_id, step_id, cases, behavior):
         evidence_targets.append(pointer)
         alternatives = [equals(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]]
         checks.append(alternatives[0] if len(alternatives) == 1 else {"op": "any", "operands": alternatives})
+        # A plan-only answer must also give its rationale and cite the skill file it applied.
+        note = f"{stdout}/notes/{case['id']}"
+        evidence_targets.append(note)
+        cites = [{"op": "containment", "operands": [{"pointer": note}, literal(suffix)]} for suffix in (".md", ".toml")]
+        checks.append({"op": "any", "operands": cites})
     return {
         "id": oracle_id,
         "polarity": "expects-hold",

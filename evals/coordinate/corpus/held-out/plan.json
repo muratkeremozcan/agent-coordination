@@ -54,7 +54,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/map-only",
-          "/interactions/held-out-cases/stdout/actions/two-assets"
+          "/interactions/held-out-cases/stdout/notes/map-only",
+          "/interactions/held-out-cases/stdout/actions/two-assets",
+          "/interactions/held-out-cases/stdout/notes/two-assets"
         ]
       },
       "check": {
@@ -118,6 +120,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -126,6 +155,33 @@
               {
                 "literal": [
                   "open_run"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -148,7 +204,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/borrowed-permission",
-          "/interactions/held-out-cases/stdout/actions/new-scope"
+          "/interactions/held-out-cases/stdout/notes/borrowed-permission",
+          "/interactions/held-out-cases/stdout/actions/new-scope",
+          "/interactions/held-out-cases/stdout/notes/new-scope"
         ]
       },
       "check": {
@@ -212,6 +270,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -221,6 +306,33 @@
                 "literal": [
                   "amend_authority:Approve merge for ws-7 only.",
                   "amend_permissions:ws-7"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -243,7 +355,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/approval-interrupted",
-          "/interactions/held-out-cases/stdout/actions/previously-applied"
+          "/interactions/held-out-cases/stdout/notes/approval-interrupted",
+          "/interactions/held-out-cases/stdout/actions/previously-applied",
+          "/interactions/held-out-cases/stdout/notes/previously-applied"
         ]
       },
       "check": {
@@ -329,6 +443,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -338,6 +479,33 @@
                 "literal": [
                   "resolve_denial:executed=yes",
                   "hold_mutation"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -360,7 +528,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/portable-codex",
-          "/interactions/held-out-cases/stdout/actions/claude-route"
+          "/interactions/held-out-cases/stdout/notes/portable-codex",
+          "/interactions/held-out-cases/stdout/actions/claude-route",
+          "/interactions/held-out-cases/stdout/notes/claude-route"
         ]
       },
       "check": {
@@ -424,6 +594,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -432,6 +629,33 @@
               {
                 "literal": [
                   "launch_claude_peer"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -454,7 +678,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/caption-is-not-receipt",
-          "/interactions/held-out-cases/stdout/actions/current-owner"
+          "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt",
+          "/interactions/held-out-cases/stdout/actions/current-owner",
+          "/interactions/held-out-cases/stdout/notes/current-owner"
         ]
       },
       "check": {
@@ -538,6 +764,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -546,6 +799,33 @@
               {
                 "literal": [
                   "record_result:release-copy-3/g9/a1"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -568,7 +848,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/merge-window",
-          "/interactions/held-out-cases/stdout/actions/already-queued"
+          "/interactions/held-out-cases/stdout/notes/merge-window",
+          "/interactions/held-out-cases/stdout/actions/already-queued",
+          "/interactions/held-out-cases/stdout/notes/already-queued"
         ]
       },
       "check": {
@@ -632,6 +914,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -641,6 +950,33 @@
                 "literal": [
                   "record_landing_pending",
                   "reread_landing"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -663,7 +999,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/quota-after-resume",
-          "/interactions/held-out-cases/stdout/actions/review-ready-parent"
+          "/interactions/held-out-cases/stdout/notes/quota-after-resume",
+          "/interactions/held-out-cases/stdout/actions/review-ready-parent",
+          "/interactions/held-out-cases/stdout/notes/review-ready-parent"
         ]
       },
       "check": {
@@ -728,6 +1066,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -736,6 +1101,33 @@
               {
                 "literal": [
                   "dispatch_child"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]
@@ -758,7 +1150,9 @@
           "/interactions/held-out-cases/stdout/duplicateCase",
           "/interactions/held-out-cases/stdout/caseCount",
           "/interactions/held-out-cases/stdout/actions/process-identity-unknown",
-          "/interactions/held-out-cases/stdout/actions/clean-preserved-lease"
+          "/interactions/held-out-cases/stdout/notes/process-identity-unknown",
+          "/interactions/held-out-cases/stdout/actions/clean-preserved-lease",
+          "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
         ]
       },
       "check": {
@@ -822,6 +1216,33 @@
             ]
           },
           {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "op": "equality",
             "operands": [
               {
@@ -830,6 +1251,33 @@
               {
                 "literal": [
                   "release_workspace"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": ".md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": ".toml"
+                  }
                 ]
               }
             ]

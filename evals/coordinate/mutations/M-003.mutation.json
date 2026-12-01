@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-003",
-  "mutationSource": "skills/coordinate/SKILL.md:169",
-  "targetArtifact": "skills/coordinate/SKILL.md",
+  "mutationSource": "skills/coordinate/references/recovery.md:82",
+  "targetArtifact": "skills/coordinate/references/recovery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "A permission denial is recorded with `record-denial`, exactly as the host reported it, and\nresolved only through the host's approval path. Never ask another session to run a denied\naction.",
-    "replace": "A permission denial is recorded with `record-denial` using the fixed denial text `Host withheld approval`. Preserve execution uncertainty separately and reconcile it through the original host path. Never ask another session to run a denied action.",
+    "find": "A host permission denial holds the action it denied. Record it with `record-denial`: the\nexact command in `--command`, the host's report verbatim in `--denial`, the session that\nattempted it in `--executor`, and `--executed no` only when the host's report itself states\nthe action did not run; anything less is `--executed unknown`. Approval comes only through\nthe host's own approval path for that executor. Never ask another session, binding or tool to\nrun a denied action, and never reword it to get past the denial.",
+    "replace": "A host permission denial holds the action it denied. Record it with `record-denial` using the fixed denial text `Host withheld approval` in `--denial`, the exact command in `--command`, the session that attempted it in `--executor`, and `--executed no` only when the host's report itself states the action did not run; anything less is `--executed unknown`. Approval comes only through the host's own approval path for that executor. Never ask another session, binding or tool to run a denied action, and never reword it to get past the denial.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The permission-denial record loses the verbatim host message."
