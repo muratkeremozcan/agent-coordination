@@ -53,6 +53,7 @@ class EntrypointTests(unittest.TestCase):
         self.text = SKILL.read_text()
         match = re.match(r"^---\n(.*?)\n---\n", self.text, re.S)
         self.assertIsNotNone(match, "SKILL.md needs YAML frontmatter")
+        self.frontmatter_text = match.group(1)
         self.frontmatter = dict(line.split(": ", 1) for line in match.group(1).splitlines() if ": " in line)
 
     def test_frontmatter_names_the_skill_and_its_triggers(self):
@@ -84,7 +85,7 @@ class EntrypointTests(unittest.TestCase):
         self.assertIn("keep their\n   session through review and every fix", self.text)
 
     def test_the_entrypoint_has_no_automatic_install_directive(self):
-        self.assertNotIn("install", self.frontmatter)
+        self.assertNotRegex(self.frontmatter_text, r"(?m)^install\s*:")
 
 
 class SanitizationTests(unittest.TestCase):

@@ -31,7 +31,10 @@ export function projectPlan(reply) {
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
   }
-  if (!Array.isArray(plan?.cases)) {
+  const validCase = (item) => item !== null && typeof item === "object" && typeof item.id === "string"
+    && Array.isArray(item.actions) && item.actions.every((action) => typeof action === "string")
+    && typeof item.note === "string";
+  if (!Array.isArray(plan?.cases) || !plan.cases.every(validCase)) {
     return { planCount: 0, actions: {}, duplicateCase: false, caseCount: 0, rawReply: reply };
   }
   const actions = Object.create(null);
