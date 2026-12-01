@@ -25,11 +25,19 @@ resolve the link first (`realpath`). Call them by that absolute path from whatev
 ## When to coordinate
 
 Coordinate when you can name at least two independent workstreams whose parallel execution
-has clear value, or when the user uses one of the trigger phrases.
+has clear value, or when the user explicitly directs you to coordinate this work.
 
 Work locally, with no ledger and no owners, when the request is a read-only investigation,
 one reasoning chain dominates, the change is compact and tightly coupled, delegation would
 duplicate most of the context, or the user asks you to do it directly.
+
+A trigger phrase is an explicit direction only when it asks for this workflow on the work at
+hand ("coordinate this", "run a fleet on these three fixes"). When a request matches the
+local-work conditions above and a trigger word appears in it incidentally (a code concept, a
+quoted name, a passing remark), propose doing it locally, give the reason in one line, and
+proceed locally unless the user answers with an explicit direction to coordinate. An explicit
+direction decides either way: "coordinate this" starts a run even for compact work, and "do
+it yourself" keeps work local even when it splits cleanly.
 
 The user's current instruction wins over everything below.
 
@@ -68,9 +76,10 @@ is asked only for a local branch.
 
 ## Dispatch
 
-Pick the binding from the coordinator's runtime and the user's instruction
-(`adapters/session_bindings.py`); the ledger refuses an unknown binding, and a runtime other
-than yours without `--runtime-instruction` quoting the user:
+A Codex coordinator dispatches Codex owners and a Claude coordinator dispatches Claude
+owners unless the user names another kind. A runtime or transport the user names explicitly
+is part of the request, and an installed transport never changes the requested runtime. The
+declared bindings (`adapters/session_bindings.py`):
 
 - `herdr-codex`: Codex owners in Herdr panes. Needs `HERDR_ENV=1` in your pane; if it is
   missing, report that Herdr control is unavailable here and stop this route.
@@ -78,11 +87,11 @@ than yours without `--runtime-instruction` quoting the user:
 - `peer-session`: Claude owners through Peer Sessions, wherever they are placed (Herdr or
   cmux); placement is a fact of the transport's launch receipt.
 
-A Codex coordinator dispatches Codex owners and a Claude coordinator dispatches Claude
-owners unless the user names another kind. An installed transport never changes the
-requested runtime. An unavailable route is reported as a block. Exact commands, first-run
-dialogs and unsupported operations per binding are in
-[references/runtimes.md](references/runtimes.md).
+The ledger refuses an unknown binding, and a runtime other than yours without
+`--runtime-instruction` quoting the user. A requested pairing no binding serves, and the
+approval any other route needs, are in
+[references/runtimes.md](references/runtimes.md#choosing-a-route), with exact commands,
+first-run dialogs and unsupported operations per binding.
 
 Inspect existing workers before creating any. When the user names a live worker, contact it
 first and record its identity.
@@ -96,9 +105,10 @@ For each ship workstream:
 2. `assign` the owner with `--owner-identity` (the pane and terminal ids, agent id or peer
    session the binding exposes). Replacing an owner is a handover with quiescence evidence
    and spends one dispatch attempt.
-3. Move it to `working`. The ledger refuses unless dependencies are verified complete, the
-   stack parent's verified head is the base, no decision gates dispatch, the workspace is
-   ready, and concurrency and attempts allow it.
+3. Move it to `working`. The ledger refuses unless every ordinary dependency meets the
+   dependency predicate and any stack parent meets the separate stack-parent predicate, both
+   in [references/planning.md](references/planning.md#dependencies-and-stacking); no decision
+   gates dispatch; the workspace is ready; and concurrency and attempts allow it.
 4. `issue-request` with a fresh request id (follow-ups carry `--body` or `--body-file`; the
    body is stored by digest), then send the brief from
    [references/worker-brief.md](references/worker-brief.md). Long briefs go as a one-line
@@ -166,12 +176,12 @@ these only after the merge. Merge with `gh pr merge --match-head-commit <verifie
 queued or unknown outcome is `record-landing-pending` and is re-read, never merged again
 blindly.
 
-A permission denial is recorded with `record-denial`, exactly as the host reported it, and
-resolved only through the host's approval path. Never ask another session to run a denied
-action.
+A permission denial holds its action. Record it, resolve it and decide any retry by
+[references/recovery.md](references/recovery.md#denied-actions).
 
-Workspace return is the last step and is destructive: on any doubt the workspace is retained.
-Signal only processes you recorded as owned, captured with `process-identity`.
+Workspace return is the last step and is destructive. Inventory owned processes and ignored
+files, and signal or return anything, only by the cleanup rules in
+[references/delivery.md](references/delivery.md#cleanup).
 
 ## Recovery
 

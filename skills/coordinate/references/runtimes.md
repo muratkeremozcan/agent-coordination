@@ -4,9 +4,21 @@ Exact operations per binding, from the installed command help and the pinned tra
 the live CLI's help when a flag here and the installed version disagree, and record the
 version you used.
 
-## Herdr Codex (`herdr-codex`, Herdr 0.8.2)
+## Choosing a route
 
-Requires `HERDR_ENV=1` in the coordinator's pane.
+The default runtime, the weight of an explicit request, the declared bindings and their
+prerequisites are in [SKILL.md](../SKILL.md#dispatch). A requested runtime and transport
+pairing that none of those bindings serves is unsupported in the pinned binding set. Codex
+owners through Peer Sessions is one: `peer-session` carries Claude owners only. Report the
+pairing as unsupported, name the bindings that do exist, and dispatch nothing for the
+affected workstreams. A route that is unavailable here is reported the same way.
+
+Any other route, whether another transport for the same runtime or another runtime, needs
+the user's approval of that specific route. Open a decision with `open-decision --gates`
+set to dispatch for those workstreams, resolve it only with the user's words, and quote them
+in `assign --runtime-instruction` when the runtime changes.
+
+## Herdr Codex (`herdr-codex`, Herdr 0.8.2)
 
 - Place the owner: `herdr pane split --current --direction right --cwd <worktree> --no-focus`
   or `herdr workspace create --cwd <worktree> --label <owner> --no-focus`. Use the exact pane
@@ -63,8 +75,8 @@ can answer it. Read the pane before sending anything.
   record a `blocked` event naming the dialog.
 - Codex: the "hooks need review" prompt cannot be answered by key; start Codex owners without
   unreviewed hooks or report the block.
-- Any permission prompt for an action is a denial path: record it with `record-denial`, never
-  answer it for the user.
+- Any permission prompt for an action is a denial path. Never answer it for the user; handle it
+  as [recovery.md](recovery.md#denied-actions) describes.
 
 ## Unsupported operations
 
