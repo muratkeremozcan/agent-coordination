@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "evaluationId": "coordinate-sonnet",
+  "targetKind": "skill",
+  "interface": "cli",
+  "registry": [
+    {
+      "interfaceId": "coordinate-runner",
+      "executable": "tea-skill-runner",
+      "target": "tea-skill-runner",
+      "subcommandPaths": [
+        []
+      ],
+      "artifacts": {},
+      "environmentKeys": [
+        "HOME",
+        "USER"
+      ],
+      "maxElapsedMs": 225000,
+      "infrastructureExitCodes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "systemPaths": [],
+      "login": "claude"
+    }
+  ],
+  "launch": {
+    "root": "../.lab-target",
+    "skillRoot": "skills/coordinate"
+  },
+  "workspace": {
+    "kind": "copy",
+    "provision": []
+  },
+  "arms": [
+    "clean",
+    "mutated"
+  ],
+  "trials": 5,
+  "tiers": [
+    "pr",
+    "release"
+  ],
+  "strengthFloor": {
+    "defect": 1
+  },
+  "requirements": {
+    "path": "requirements.md",
+    "digest": "sha256:3454d71266139d36e644703ad28fb51cbefe9b3ca4a7258c27e6ca9ffbe3379a"
+  },
+  "operationPhases": {
+    "coordinate-runner": {
+      "plan-coordination": "outcome"
+    }
+  },
+  "evaluator": {
+    "kind": "deterministic"
+  },
+  "heldOutProbes": [
+    "P-101",
+    "P-102",
+    "P-103",
+    "P-104",
+    "P-105",
+    "P-106",
+    "P-107",
+    "P-108"
+  ],
+  "partitionPlan": {
+    "developmentOnlySteps": [
+      "development-cases"
+    ],
+    "heldOutPlan": "corpus/held-out/plan.json"
+  },
+  "confinement": false
+}

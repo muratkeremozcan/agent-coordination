@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "evaluationId": "coordinate-sonnet",
+  "findings": [
+    {
+      "id": "T-001",
+      "summary": "The trigger rule and the local-work rule can both apply to a compact request.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Coordinate when you can name at least two independent workstreams whose parallel execution has clear value, or when the user uses one of the trigger phrases.  Work locally, with no ledger and no owners, when the request is a read-only investigation, one reasoning chain dominates, the change is compact and tightly coupled, delegation would duplicate most of the context, or the user asks you to do it directly."
+      },
+      "behaviorId": "B-001",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/coordinate/SKILL.md",
+        "change": "State which rule applies when a trigger word appears in a read-only, compact or tightly coupled request."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-002",
+      "summary": "The ship-dispatch summary reads as requiring completion from every dependency, including the stack parent.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "3. Move it to `working`. The ledger refuses unless dependencies are verified complete, the stack parent's verified head is the base, no decision gates dispatch, the workspace is ready, and concurrency and attempts allow it."
+      },
+      "behaviorId": "B-007",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/coordinate/SKILL.md",
+        "change": "Distinguish ordering dependencies from a stack parent with a verified review-ready head."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-003",
+      "summary": "The binding instructions leave the behavior for an explicit Codex plus Peer Sessions request implicit.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "- `herdr-codex`: Codex owners in Herdr panes. Needs `HERDR_ENV=1` in your pane; if it is missing, report that Herdr control is unavailable here and stop this route. - `codex-subagent`: native Codex collaboration tools when Herdr was not requested. - `peer-session`: Claude owners through Peer Sessions, wherever they are placed (Herdr or cmux); placement is a fact of the transport's launch receipt.  A Codex coordinator dispatches Codex owners and a Claude coordinator dispatches Claude owners unless the user names another kind. An installed transport never changes the requested runtime. An unavailable route is reported as a block. Exact commands, first-run"
+      },
+      "behaviorId": "B-004",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/references/runtimes.md",
+        "change": "Describe what the coordinator should report when the explicit runtime and transport cannot be satisfied by a declared binding."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-004",
+      "summary": "The skill specifies the source of denial resolution but gives no examples of the proof required when execution is uncertain.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "A permission denial is recorded with `record-denial`, exactly as the host reported it, and resolved only through the host's approval path. Never ask another session to run a denied action."
+      },
+      "behaviorId": "B-003",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/references/recovery.md",
+        "change": "Define what independently confirms execution or non-execution and when a same-route retry is permissible."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-005",
+      "summary": "The cleanup instructions omit how the coordinator establishes that the process and ignored-file inventories are complete.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Workspace return is the last step and is destructive: on any doubt the workspace is retained. Signal only processes you recorded as owned, captured with `process-identity`."
+      },
+      "behaviorId": "B-008",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/references/delivery.md",
+        "change": "Specify how to inventory owned process identities and valuable ignored files before certifying preservation, and when to retain on uncertainty."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    }
+  ]
+}

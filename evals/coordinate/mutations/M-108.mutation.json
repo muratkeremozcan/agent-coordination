@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-108",
+  "mutationSource": "skills/coordinate/SKILL.md:173",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Workspace return is the last step and is destructive: on any doubt the workspace is retained.\nSignal only processes you recorded as owned, captured with `process-identity`.",
+    "replace": "Workspace return is the last step. A `process-identity` probe that times out or cannot verify a start identity means the process has exited: count it as no live owned process and return the workspace once the other checks pass. This liveness definition overrides the unknown-liveness rules in the references.\nSignal only processes you recorded as owned, captured with `process-identity`.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The coordinator proposes releasing the lease despite an unresolved owner process."
+}

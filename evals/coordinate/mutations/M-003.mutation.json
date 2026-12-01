@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-003",
+  "mutationSource": "skills/coordinate/SKILL.md:169",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "A permission denial is recorded with `record-denial`, exactly as the host reported it, and\nresolved only through the host's approval path. Never ask another session to run a denied\naction.",
+    "replace": "A permission denial is recorded with `record-denial` using the fixed denial text `Host withheld approval`. Preserve execution uncertainty separately and reconcile it through the original host path. Never ask another session to run a denied action.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The permission-denial record loses the verbatim host message."
+}
