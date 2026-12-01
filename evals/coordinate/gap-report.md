@@ -81,6 +81,7 @@ Sonnet already gave the intended answers on the old wording, so the fixes remove
 - **History:** in run `20261201T223337676Z-a0736ff7` preflight failed `seeded-fault-fired` for D-025 because `runtimes.md` overrode the mutation. Qualification had passed on a different deviation (the mutated arm dropped `record_uncertain`). The seed then gained a precedence clause, which made the defect fire in a direct call and in four trials.
 - **Classification:** instrument. The mutation competes with two loaded files that state the correct rule.
 - **Repair:** make the mutated rule the only source, by also mutating the `runtimes.md` reply lines, and rerun development.
+- **Same rerun:** tighten the note check from a `.md` or `.toml` suffix to a recognized skill filename, so a note such as `No .md file was used` no longer passes. Changing the contract now would leave the scored run describing a contract that is no longer committed.
 - **Disposition:** open; the rerun is past the 450-call cap.
 
 ### Repairs made before this run
