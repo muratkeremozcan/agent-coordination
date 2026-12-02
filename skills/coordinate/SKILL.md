@@ -112,7 +112,8 @@ For each ship workstream:
 4. `issue-request` with a fresh request id (follow-ups carry `--body` or `--body-file`; the
    body is stored by digest), then send the brief from
    [references/worker-brief.md](references/worker-brief.md). Long briefs go as a one-line
-   pointer to the stored body. A dispatch is unconfirmed until the owner's `ack` arrives.
+   pointer to the stored body. What confirms the dispatch is in
+   [Owner replies and evidence](#owner-replies-and-evidence).
 
 A scout reads a plain checkout or the owner's worktree, needs no lease, and uses
 [references/scout-brief.md](references/scout-brief.md).
@@ -120,14 +121,22 @@ A scout reads a plain checkout or the owner's worktree, needs no lease, and uses
 ## Owner replies and evidence
 
 Owners reply `ack`, `progress`, `question`, `blocked` or `waiting` (`record-event`), and
-`completed` or `failed` (`record-result`), echoing request id, generation and attempt. Idle,
-done and delivered are lifecycle signals only; a session that went quiet after hitting a usage
-limit looks exactly like one that finished.
+`completed` or `failed` (`record-result`), echoing request id, generation and attempt.
 
-Every reply names its source. A transport-verified reply or a read you took from the owner's
-recorded runtime identity carries effects. Record correlation text found without that binding
-too, with `"source": "text-correlated"` in its receipt: the ledger stores it as uncertain, and
-`reconcile-evidence` needs that entry before a fresh read of the recorded identity can settle it.
+Transport and lifecycle facts prove no processing and no result: a launch (which does not prove
+delivery either), a delivered prompt, a returned `--wait`, and idle, done or delivered states.
+A dispatch is unconfirmed until the owner's `ack` arrives, and a session that went quiet after
+hitting a usage limit looks exactly like one that finished.
+
+Every reply names its source. A `reply-correlated` reply, which the transport ties to the
+request, or a `runtime-read` you took yourself from the owner's recorded runtime identity
+carries effects. Correlation text found without that binding (a forwarded transcript, a pane
+caption, pane text) is `text-correlated` and proves neither its sender nor its time, whatever
+request id, generation and attempt it quotes. Always record it as soon as you find it, with
+`"source": "text-correlated"` in its receipt; the ledger stores it as uncertain. Then take a
+fresh read of the recorded identity: `reconcile-evidence` settles only an entry the ledger
+already holds, so text you did not record can never be settled.
+
 A question or blocker opens a decision scoped to the work it gates. A waiting event becomes
 the workstream's wait with `update-workstream --status waiting --from-event`.
 
@@ -137,15 +146,11 @@ a later request or failure supersedes an older completion.
 
 ## Review, completion and rebases
 
-- `review-ready` needs the governing request's completed result on the current base, and
-  `completed` comes only after it.
-- `completed` needs artifacts, passing verification, the profile's review, your own
-  head-bound verification (with a passing `check-coauthors` entry while the profile's
-  `forbid_agent_coauthors` holds), a scout's full decision inventory, and for `pr` and
-  `landed` deliverables fresh PR evidence from `adapters/forge_github.py pr-evidence` recorded
-  with `record-publication`.
-- When the base moves or a stack parent is rewritten, follow the rebase sequence in
-  delivery.md; a result reported at the new base before your `rebase` request never governs.
+`review-ready` needs the governing request's completed result on the current base, and
+`completed` comes only after it. What `completed` needs, including how fresh publication
+evidence must be, is in [references/delivery.md](references/delivery.md#completion). When the
+base moves or a stack parent is rewritten, follow
+[the rebase sequence](references/delivery.md#integration).
 
 A fixable defect sends the workstream back to `working` with the same owner. Read
 [references/delivery.md](references/delivery.md) before you record completion, rebase, land or
@@ -163,21 +168,18 @@ is armed or the run is parked:
 - Otherwise report the limitation and `park` the run.
 
 The watcher exits on a `due` item, a heartbeat, a claim change or a signal. Handle what
-`due` lists, schedule handled items with `ack-due`, record each fleet review with
-`record-sweep`, re-arm, and only then end the turn. `turnend-check` verifies a live watcher.
-The recovery ladder and silence rules are in [references/recovery.md](references/recovery.md).
+`due` lists by [the supervision loop](references/recovery.md#supervision-loop), re-arm, and only
+then end the turn. `turnend-check` passes only for a running, live, recently cycling watcher of
+the current holder. The recovery ladder and silence rules are in
+[references/recovery.md](references/recovery.md).
 
 ## Landing and cleanup
 
-Completion and landing are separate, and the merge procedure is in
-[references/delivery.md](references/delivery.md). Landing needs a run-level `merge` grant, the
-workstream's permission, the profile's executor, no open denial or landing gate, and for a
-GitHub delivery a passing `pr-evidence` read immediately before the merge; the ledger checks
-these only after the merge. Merge with `gh pr merge --match-head-commit <verified head>`; a
-queued or unknown outcome is `record-landing-pending` and is re-read, never merged again
-blindly.
+Completion and landing are separate. Land only by
+[references/delivery.md](references/delivery.md#landing), which owns the landing preconditions,
+the pre-merge read, the merge command, and a queued or unknown outcome.
 
-A permission denial holds its action. Record it, resolve it and decide any retry by
+Record, resolve and retry a permission denial only by
 [references/recovery.md](references/recovery.md#denied-actions).
 
 Workspace return is the last step and is destructive. Inventory owned processes and ignored
@@ -187,7 +189,7 @@ files, and signal or return anything, only by the cleanup rules in
 ## Recovery
 
 On wake or after compaction, follow [references/recovery.md](references/recovery.md) before
-any other action. Unknown liveness is never proof of death.
+any other action, including the rule for a run another coordinator holds.
 
 ## Escalation
 

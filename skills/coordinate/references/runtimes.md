@@ -2,7 +2,8 @@
 
 Exact operations per binding, from the installed command help and the pinned transport. Use
 the live CLI's help when a flag here and the installed version disagree, and record the
-version you used.
+version you used. Each binding below names the evidence source its sends and reads produce;
+what each source proves is in [SKILL.md](../SKILL.md#owner-replies-and-evidence).
 
 ## Choosing a route
 
@@ -30,10 +31,9 @@ in `assign --runtime-instruction` when the runtime changes.
 - Send: `herdr agent prompt <owner> "<one-line pointer>" --wait --timeout <ms>`. `--wait`
   reports `agent_blocked` when the agent already sits at an approval UI and
   `agent_prompt_stalled` when no state change follows; it does not track turns, so an earlier
-  turn's completion can satisfy it. It is transport evidence only; processing is confirmed by
-  the owner's `ack`.
-- Read: `herdr agent read <owner> --source recent-unwrapped --lines 200`. Text read this way
-  is `runtime-read` evidence only when you name the recorded identity you read it from.
+  turn's completion can satisfy it.
+- Read: `herdr agent read <owner> --source recent-unwrapped --lines 200` on the recorded pane
+  and terminal gives a `runtime-read`; record the identity you read it from.
 - Liveness: `herdr pane process-info --pane <pane id>` on the recorded pane and terminal. A Herdr
   registration survives the agent exiting to a shell, so `agent get` alone is not liveness.
 - Interrupt: read the pane first; if a dialog is showing, do not send keys. Otherwise one
@@ -57,12 +57,12 @@ contract v1 (pending).
 - Launch: `spawn-fleet.py` with `--correlate run_id=<run> --correlate workstream_id=<ws>
   --correlate generation=<n> --receipt <path>`. Normalize the launch receipt with
   `adapters/peer_sessions_receipt.py --receipt <path> --session <name> --request-id <id>` and
-  record it with `record-delivery`. A launch proves no delivery.
+  record it with `record-delivery`.
 - Identity: `session_id`, and `pane_id`/`terminal_id` when placed in Herdr, from the receipt.
 - Send: `SendMessage` to the address resolved at send time, with the `peer-request:` footer.
 - Replies: `peer-inbox.py --request-id <id> --target <name>` gives `reply-correlated`
-  evidence. Lines found in pane text with `--stdin` are `text-correlated`: they prove neither
-  sender nor time.
+  replies. Lines found in pane text and passed with `--stdin` are `text-correlated`; record
+  and settle them by [SKILL.md](../SKILL.md#owner-replies-and-evidence).
 - Interrupt: unsupported in the pinned transport.
 
 ## First-run dialogs

@@ -11,8 +11,13 @@ restart:
 3. A live holder hands over with `release-claim`, after which you claim normally. A dead
    holder is replaced with `claim --force --expected-holder <id> --reason ...
    --liveness-evidence ...`; the expected holder makes the takeover a compare-and-swap, so
-   two successors cannot both win. When liveness is unknown, report the run and act on the
-   user's instruction. A parked run needs the user's go-ahead before dispatch resumes.
+   two successors cannot both win. Unknown liveness is never proof of death. When the
+   holder's liveness is unknown, hold every mutation of that run, in the ledger and outside
+   it: no claim, dispatch, owner message, merge or cleanup. Ask the user whether to take the
+   run over, naming the run and its holder, and wait for the answer. Only the user's answer
+   releases the hold; a takeover then uses `claim --force` with the user's words in
+   `--reason` and the inconclusive reads in `--liveness-evidence`. A parked run needs the
+   user's go-ahead before dispatch resumes.
 4. Reconcile before rebriefing: actual owner sessions and their identities, workspace
    journal entries and receipts, branch heads, PR state and artifacts. An uncertain
    workspace acquisition is reconciled with `workspace_treehouse.py reconcile` before any
@@ -46,14 +51,12 @@ true|false`. The interval doubles while nothing changes, up to `heartbeat_max_mi
 unchanged fleet is not news for the user. A new head with no reply is a reason to inspect and
 ask for the report; it proves nothing by itself.
 
-Before ending a turn with active workstreams, arm the watcher (see SKILL.md) or park the run.
-`turnend-check` passes only for a running, live, recently cycling watcher of the current holder.
-
 ## Owners that go quiet
 
-An idle owner is unverified. A session that filled its context compacts and returns to an
-empty prompt holding none of the instruction it was executing, and a session that hit a
-usage limit answers with the limit notice and goes idle. Work the ladder in order:
+A quiet owner may have finished, or may be a session that filled its context, compacted and
+returned to an empty prompt holding none of the instruction it was executing, or one that hit a
+usage limit, answered with the limit notice and went idle. What its silence proves is in
+[SKILL.md](../SKILL.md#owner-replies-and-evidence). Work the ladder in order:
 
 1. Peek through the binding's observe operation and record what you saw with `observe`.
    Check whether a message you sent is still unread.
@@ -79,12 +82,14 @@ question: read the runtime before resending anything.
 
 ## Denied actions
 
-A host permission denial holds the action it denied. Record it with `record-denial`: the
-exact command in `--command`, the host's report verbatim in `--denial`, the session that
-attempted it in `--executor`, and `--executed no` only when the host's report itself states
-the action did not run; anything less is `--executed unknown`. Approval comes only through
-the host's own approval path for that executor. Never ask another session, binding or tool to
-run a denied action, and never reword it to get past the denial.
+A host permission denial holds the action it denied. Record it with `record-denial`: in
+`--denial`, the host's report exactly as the host worded it, character for character; in
+`--command`, the exact command that was attempted; in `--executor`, the session that attempted
+it; and `--executed no` only when the host's report itself states the action did not run,
+anything less being `--executed unknown`. The attempted command never stands in for the
+host's report, and the report is copied whole, with no summary or paraphrase. Approval comes
+only through the host's own approval path for that executor. Never ask another session,
+binding or tool to run a denied action, and never reword it to get past the denial.
 
 Approval and execution are separate facts. An approval says the action may run now; it says
 nothing about whether the denied attempt already changed something. Execution is settled only
@@ -98,6 +103,12 @@ by action-specific evidence that meets all of these:
   you recorded or one the ledger already holds.
 - for non-execution, it also shows the attempt can no longer take effect: nothing queued,
   pending or in flight on that target can still complete it.
+
+Reconciling execution means taking the reads in the denied action's row below; nothing else
+reconciles it. For a merge denied with execution unknown, read
+`adapters/forge_github.py landing-evidence --repo <owner/name> --pr <n> --target <branch> --expect-head <verified head>`
+for the PR and verified head the denied command named, together with that PR's pending-merge
+fields, and keep the merge held until those reads settle it.
 
 | Denied action | Baseline before the attempt | Ran | Did not run |
 |---|---|---|---|
