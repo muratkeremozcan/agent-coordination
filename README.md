@@ -13,7 +13,9 @@ with guarded lease, readiness and return.
   `--state-root` or `COORDINATE_STATE_ROOT`. `due` and `turnend-check` are its read-only
   supervision views.
 - `scripts/coordinator_watch.py`: the bounded, read-only supervision checkpoint a coordinator
-  arms before ending a turn.
+  keeps armed while a run has active work: in the background on Claude Code, in a foreground
+  loop on Codex. It also polls each active owner's surface through `adapters/owner_surface.py`
+  and reports owner activity.
 - `scripts/run_profile.py` and `profiles/`: run profiles resolved before dispatch.
 - `scripts/process_identity.py`: owned-process identity with a pinned time zone and locale.
 - `adapters/workspace_treehouse.py`: TreeHouse v2.0.0 lease, verification and return, plus

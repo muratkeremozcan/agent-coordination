@@ -37,8 +37,9 @@ Not consumed or not provable from a launch receipt: delivery of a brief (`delive
 `unknown`, or `blocked` at an approval UI), a request id (the coordinator supplies the brief's
 request), targeted interrupt, and sender or time provenance for `text-correlated` replies.
 Replies read with `peer-inbox.py --request-id --target` are `reply-correlated` evidence;
-correlation lines found in pane text are `text-correlated` and stay uncertain until
-`reconcile-evidence`.
+correlation lines found in pane text are `text-correlated`. The coordinator records them, the
+ledger stores them as uncertain, and only `reconcile-evidence` with a fresh read of the
+recorded identity settles them (the skill's "Owner replies and evidence" section).
 
 ## Fields and issuers
 

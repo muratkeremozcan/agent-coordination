@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import unittest
+from datetime import timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -477,6 +478,31 @@ class ReleaseTests(AdapterCase):
         (Path(receipt["path"]) / "late.txt").write_text("written after the check\n")
         with self.assertRaisesRegex(wt.AdapterError, "workspace retained"):
             self.release(led)
+        self.assertNotIn("return", [c["argv"][0] for c in self.calls()])
+
+    def test_eligible_evidence_older_than_the_profile_limit_keeps_the_workspace(self):
+        led, receipt = self.prepared()
+        self.mark_eligible(led, receipt)
+        # The example profile allows 12 hours; the evidence was recorded passing and is now stale.
+        later = wt.ledger._now() + timedelta(hours=13)
+        with mock.patch.object(wt.ledger, "_now", return_value=later):
+            with self.assertRaisesRegex(wt.AdapterError, r"no longer holds.*older than 12:00:00"):
+                self.release(led)
+        self.assertNotIn("return", [c["argv"][0] for c in self.calls()])
+        journal = json.loads((self.root / "workspaces" / f"{led.run_id}__ws-1.json").read_text())
+        self.assertEqual(journal["state"], "ready")
+        self.mark_eligible(led, receipt)
+        self.assertEqual(self.release(led)["state"], "returned")
+
+    def test_eligible_evidence_for_another_head_keeps_the_workspace(self):
+        led, receipt = self.prepared()
+        self.mark_eligible(led, receipt)
+        record = wt.ledger._load_snapshot(self.root, led.run_id)
+        ws = wt.ledger._find_workstream(record, "ws-1")
+        ws["cleanup_evidence"]["head_sha"] = self.base
+        with mock.patch.object(wt.ledger, "_load_snapshot", return_value=record):
+            with self.assertRaisesRegex(wt.AdapterError, "is not the verified head"):
+                self.release(led)
         self.assertNotIn("return", [c["argv"][0] for c in self.calls()])
 
     def test_a_failed_return_is_recorded_as_uncertain(self):
