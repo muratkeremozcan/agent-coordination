@@ -10,7 +10,8 @@
   Held-out run `20261202T222220574Z-7868bca4`, score `20261202T222955271Z-b3c03c3a`: P-101 to P-109 each caught 5 of 5.
 - **Clean controls:** 43 of 45 clean trials passed.
   The scoring policy tolerates one clean false positive in five trials (`cleanControlTolerance: 0.2`), and each of the two failures fell in a different probe (P-004 trial 2, P-006 trial 5).
-- **Why CONCERNS:** `success-indicator-separation` and `malformed-input` stay declined (G-001, G-002), and the run opted out of file-system confinement.
+- **Why CONCERNS:** the verdict basis is the two declined coverage gaps, `success-indicator-separation` and `malformed-input` (G-001, G-002).
+  The runs also opted out of file-system confinement, which `score` reports as a warning outside the verdict.
 - **Baseline:** accepted from the development run (`compare --accept`, 287 files under `baseline/`), with `baselineState: "accepted"` in the CI plan.
 - **CI:** the `pr` tier blocks on two TEA defects this evaluation is the first to reach (G-009); a TEA patch is in progress.
 - **Limits:** the evidence is plan-only, with no tool call or ledger write observed.
@@ -161,7 +162,7 @@ T-006's receipt in `target-findings.json` records P-005, P-025 and P-105 after t
   `oracle-agreement` exited 11 on 81 oracle outcomes eval-quality marked `disagrees`.
 - **Classification:** instrument, in TEA.
   Mutated trials run every step and judge every oracle, so ordinary drift on a behavior the mutation never touched reads as a disagreement, which eval-quality documents as diagnostic.
-  The same design spends 360 of about 430 run calls on steps no seeded verdict reads.
+  The same design spent 280 of its 320 mutated-trial calls (8 arms, 5 trials, 8 steps) on steps no seeded verdict reads.
 - **Repair:** a TEA change scopes mutated trials to the probe's own steps and reviews whether `replay` should pass a faithful reproduction.
 - **Disposition:** closed in round 4.
   TEA 4.9.1 counts oracle disagreement only on the probe's own oracles, and TEA 4.10.0 runs each mutated arm on its probe's steps alone, which cut a development run from about 430 calls to about 125.

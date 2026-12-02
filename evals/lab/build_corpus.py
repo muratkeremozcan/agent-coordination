@@ -760,7 +760,7 @@ def main():
                 }
             ],
             "trials": 5,
-            # One partition's run is about 430 target invocations at one behavior per call.
+            # A development run is about 125 target invocations once mutated arms run only their own step.
             "maxCalls": 200,
             "tiers": ["pr", "release"],
             "requirements": {"path": "requirements.md", "digest": args.requirements_digest},
