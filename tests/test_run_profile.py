@@ -27,12 +27,16 @@ class ProfileTests(unittest.TestCase):
         del data["delivery"]["forbid_agent_coauthors"]
         resolved = run_profile.validate_profile(data)
         self.assertEqual(resolved["supervision"]["result_window_minutes"], 90)
+        self.assertEqual(resolved["supervision"]["pane_owner_heartbeat_max_minutes"], 20)
+        self.assertEqual(resolved["supervision"]["user_wait_check_minutes"], 15)
         self.assertEqual(resolved["delivery"]["forbid_agent_coauthors"], True)
         self.assertEqual(resolved, run_profile.validate_profile(tomllib.loads(DEFAULT_PROFILE.read_text())))
 
     def test_newer_keys_are_validated_when_present(self):
         with self.assertRaises(run_profile.ProfileError):
             run_profile.validate_profile(mutated(supervision__ack_window_minutes=0))
+        with self.assertRaises(run_profile.ProfileError):
+            run_profile.validate_profile(mutated(supervision__user_wait_check_minutes=0))
         with self.assertRaises(run_profile.ProfileError):
             run_profile.validate_profile(mutated(supervision__surprise=1))
 

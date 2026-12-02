@@ -77,7 +77,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "adapters"))
 from process_identity import identity_is_live  # noqa: E402
-from run_profile import ProfileError, canonical_json, load_profile, validate_profile  # noqa: E402
+from run_profile import ProfileError, canonical_json, load_profile, optional_defaults, validate_profile  # noqa: E402
 from session_bindings import BINDINGS, check_session_receipt  # noqa: E402
 from state_root import StateRootError, check_not_protected, resolve_state_root, within_root  # noqa: E402
 
@@ -140,6 +140,10 @@ RESULT_OUTCOMES = {"completed", "failed"}
 EVIDENCE_SOURCES = {"reply-correlated", "runtime-read", "text-correlated", "coordinator-observed"}
 DECISION_GATES = {"dispatch", "completion", "landing"}
 DECISION_RESPONSIBILITY = {"user", "coordinator"}
+# Bindings whose owners live in a terminal pane, where the user can also type to them.
+PANE_BINDINGS = {name for name, binding in BINDINGS.items() if binding["transport"] != "native"}
+# Workstream states in which an owner is expected to act or to be acted on.
+OWNER_ACTIVE_STATUSES = {"working", "waiting", "blocked"}
 DECISION_PROVENANCE = {"user-words", "tactical", "moot"}
 DELIVERABLES = {"report", "local-branch", "published-branch", "pr", "landed"}
 FORGES = {"github", "none"}
@@ -2040,7 +2044,7 @@ def _op_issue_request(record: dict, op: dict) -> None:
                 raise _NoChange()
             raise CoordinatorError(f"request id {request_id} was already issued with different details")
     now = _now()
-    supervision = record["profile"]["supervision"]
+    supervision = _supervision_limits(record)
     ws["requests"].append(
         {
             **entry,
@@ -2119,6 +2123,7 @@ def _op_record_result(record: dict, op: dict) -> None:
             entry["status"] = _chain_status(ws, request, entry)
             if entry["status"] == "accepted":
                 request["result_at"] = now
+        _reset_sweep_backoff(record)
     ws["results"].append(entry)
     ws["updated_at"] = now
 
@@ -2238,6 +2243,7 @@ def _op_record_event(record: dict, op: dict) -> None:
         else:
             entry["status"] = "accepted"
             _apply_event_effects(record, ws, entry, op)
+        _reset_sweep_backoff(record)
     ws["events"].append(entry)
     ws["updated_at"] = _now_iso()
 
@@ -2335,19 +2341,76 @@ def _op_observe(record: dict, op: dict) -> None:
     current = (ws["owner_id"], ws["binding"], ws["assignment_generation"], ws["dispatch_attempts"])
     observed = (entry["owner"], entry["binding"], entry["generation"], entry["attempt"])
     entry["status"] = "accepted" if observed == current else "stale"
+    if entry["status"] == "accepted":
+        # An owner is presumed working once dispatched; a reading that departs from the last one is activity.
+        earlier = [
+            o["lifecycle"]
+            for o in ws["observations"]
+            if o["status"] == "accepted" and (o["owner"], o["binding"], o["generation"], o["attempt"]) == current
+        ]
+        if entry["lifecycle"] != (earlier[-1] if earlier else "working"):
+            _reset_sweep_backoff(record)
     ws["observations"].append(entry)
     ws["updated_at"] = entry["recorded_at"]
 
 
 def _op_ack_due(record: dict, op: dict) -> None:
-    """Schedule when a handled due item is next due, without resolving what it reports."""
+    """Schedule when a handled due item is next due, without resolving what it reports.
+
+    An item that waits on the user comes back within the user-wait bound however far ahead it
+    is scheduled: the user may answer in an owner's pane, where only a fresh read finds it.
+    """
     _require_active(record)
     key = _require_str(op, "key")
     when = _parse_when(op.get("next_check_at"), "next_check_at")
-    bound = timedelta(minutes=record["profile"]["supervision"]["max_wait_check_minutes"])
+    limits = _supervision_limits(record)
+    bound = timedelta(minutes=limits["max_wait_check_minutes"])
     if when <= _now() or when - _now() > bound + timedelta(seconds=CLOCK_SKEW_SECONDS):
         raise CoordinatorError(f"next_check_at must be in the future and within {bound}")
+    if _waits_on_user(record, key):
+        when = min(when, _now() + timedelta(minutes=limits["user_wait_check_minutes"]))
     record["supervision"]["due_acks"][key] = {"next_check_at": _iso(when), "note": op.get("note"), "at": _now_iso()}
+
+
+def _waits_on_user(record: dict, key: str) -> bool:
+    """Whether a due item's key names a workstream wait on the user or an overdue user decision.
+
+    A deferred decision keeps the time the user chose for it.
+    """
+    kind, _, rest = key.partition(":")
+    subject = rest.partition(":")[0]
+    if kind == "wait-check":
+        ws = next((w for w in record["workstreams"] if w["id"] == subject), None)
+        return bool(ws and ws.get("wait") and ws["wait"]["wait_on"] == "user")
+    if kind == "decision-overdue":
+        decision = next((d for d in record["decisions"] if d["id"] == subject), None)
+        return bool(decision and decision["responsibility"] == "user")
+    return False
+
+
+def _supervision_limits(record: dict) -> dict:
+    """The run's frozen supervision limits; a key added after the run started reads its default."""
+    return {**optional_defaults("supervision"), **record["profile"]["supervision"]}
+
+
+def _sweep_cap(record: dict) -> int:
+    """How far sweeps may back off now: less while an owner sits in a pane the user can type into."""
+    limits = _supervision_limits(record)
+    if any(w["status"] in OWNER_ACTIVE_STATUSES and w.get("binding") in PANE_BINDINGS for w in record["workstreams"]):
+        return min(limits["heartbeat_max_minutes"], limits["pane_owner_heartbeat_max_minutes"])
+    return limits["heartbeat_max_minutes"]
+
+
+def _reset_sweep_backoff(record: dict) -> None:
+    """Owner activity restarts the sweep backoff, so the next fleet review comes at the initial interval."""
+    supervision = record["supervision"]
+    if supervision["sweep_interval_minutes"] is None:
+        return
+    initial = min(_supervision_limits(record)["heartbeat_initial_minutes"], _sweep_cap(record))
+    soonest = _now() + timedelta(minutes=initial)
+    supervision["sweep_interval_minutes"] = initial
+    if supervision["next_sweep_at"] is None or datetime.fromisoformat(supervision["next_sweep_at"]) > soonest:
+        supervision["next_sweep_at"] = _iso(soonest)
 
 
 def _op_record_sweep(record: dict, op: dict) -> None:
@@ -2356,12 +2419,13 @@ def _op_record_sweep(record: dict, op: dict) -> None:
     changed = op.get("changed")
     if not isinstance(changed, bool):
         raise CoordinatorError("record-sweep needs --changed true or false")
-    supervision, limits = record["supervision"], record["profile"]["supervision"]
+    supervision, limits = record["supervision"], _supervision_limits(record)
     previous = supervision["sweep_interval_minutes"]
+    cap = _sweep_cap(record)
     if changed or previous is None:
-        interval = limits["heartbeat_initial_minutes"]
+        interval = min(limits["heartbeat_initial_minutes"], cap)
     else:
-        interval = min(previous * 2, limits["heartbeat_max_minutes"])
+        interval = min(previous * 2, cap)
     supervision["sweep_interval_minutes"] = interval
     supervision["next_sweep_at"] = _iso(_now() + timedelta(minutes=interval))
 
@@ -2420,11 +2484,15 @@ def _declared_wait(record: dict, ws: dict, op: dict) -> dict:
         )
     now = _now()
     next_check = _parse_when(op.get("next_check_at"), "next_check_at")
-    bound = timedelta(minutes=record["profile"]["supervision"]["max_wait_check_minutes"])
+    limits = _supervision_limits(record)
+    bound = timedelta(minutes=limits["max_wait_check_minutes"])
     if next_check <= now:
         raise CoordinatorError("next_check_at must be in the future")
     if next_check - now > bound + timedelta(seconds=CLOCK_SKEW_SECONDS):
         raise CoordinatorError(f"next_check_at is more than the profile's {bound} away; a wait is always rechecked")
+    if wait_on == "user":
+        # The user may answer in the owner's pane, so a wait on the user is reread on a short bound.
+        next_check = min(next_check, now + timedelta(minutes=limits["user_wait_check_minutes"]))
     until = op.get("until")
     return {
         "from_event": None,
@@ -3459,7 +3527,7 @@ def due_items(root: Path | None, record: dict, now: datetime | None = None) -> l
         return []
     items: list[dict] = []
     supervision = record["supervision"]
-    limits = record["profile"]["supervision"]
+    limits = _supervision_limits(record)
     for ws in record["workstreams"]:
         wid = ws["id"]
         governing = _governing_request(ws)
@@ -3481,11 +3549,10 @@ def due_items(root: Path | None, record: dict, now: datetime | None = None) -> l
                         _item("result-overdue", wid, rid, governing["expect_result_by"], "one report recovery left")
                     )
         if ws["status"] == "waiting" and ws.get("wait") and _passed(ws["wait"]["next_check_at"], now):
-            items.append(
-                _item(
-                    "wait-check", wid, ws["wait"]["declared_at"], ws["wait"]["next_check_at"], ws["wait"]["clears_when"]
-                )
-            )
+            detail = ws["wait"]["clears_when"]
+            if ws["wait"]["wait_on"] == "user":
+                detail += "; read the bound owner first: the user may have answered in its pane"
+            items.append(_item("wait-check", wid, ws["wait"]["declared_at"], ws["wait"]["next_check_at"], detail))
         if ws["status"] not in {"failed"} and _restack_required(record, ws) and not ws.get("superseded_by"):
             items.append(_item("restack-required", wid, str(ws.get("base_sha")), None, "stack parent head moved"))
         if ws.get("landing_pending") and not ws.get("landing"):
@@ -3520,6 +3587,10 @@ def due_items(root: Path | None, record: dict, now: datetime | None = None) -> l
         next_sweep = supervision["next_sweep_at"] or _iso(
             datetime.fromisoformat(record["created_at"]) + timedelta(minutes=limits["heartbeat_initial_minutes"])
         )
+        interval, cap = supervision["sweep_interval_minutes"], _sweep_cap(record)
+        if supervision["next_sweep_at"] and interval and interval > cap:
+            # Scheduled under a longer backoff before a pane owner became active: come back sooner.
+            next_sweep = _iso(datetime.fromisoformat(next_sweep) - timedelta(minutes=interval - cap))
         if _passed(next_sweep, now):
             items.append(_item("sweep", "run", "-", next_sweep, "review the fleet"))
     acks = supervision["due_acks"]
@@ -3540,6 +3611,13 @@ def turnend_status(root: Path, record: dict, session_id: str) -> dict:
         return {"ok": True, "reason": "run is parked", "parked": record["supervision"]["parked"]}
     if holder.get("session_id") != session_id:
         return {"ok": False, "reason": f"session {session_id!r} does not hold the run"}
+    if record.get("coordinator_runtime") == "codex":
+        return {
+            "ok": False,
+            "reason": "a Codex turn end is never a wake source: nothing re-invokes the session, so keep "
+            "re-arming the watcher in this turn, or park the run and tell the user nobody is watching it",
+            "active": active,
+        }
     path = watch_beacon_path(root, record["run_id"])
     try:
         beacon = json.loads(path.read_text(encoding="utf-8"))

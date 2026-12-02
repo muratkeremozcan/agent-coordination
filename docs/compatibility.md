@@ -94,8 +94,11 @@ On Claude Code 2.1.312, `scripts/coordinator_watch.py --max-wait 20 --interval 2
 run with one working workstream was started as a background task. While it ran,
 `turnend-check` reported `watched` (exit 0). It exited 20 seconds later with a `heartbeat`,
 the host re-invoked the session with the task's completion, the beacon read `retired`, and
-`turnend-check` then reported the run unwatched (exit 2). Codex hosts use a foreground
-watcher within their per-call limit; no Stop hook configuration ships with this package.
+`turnend-check` then reported the run unwatched (exit 2). A Codex host has no such wake path:
+nothing re-invokes a Codex session after its turn ends, so a Codex coordinator keeps a
+foreground watcher loop running within the host's per-call limit, and `turnend-check` refuses a
+Codex coordinator's turn end unless the run is parked or idle. No Stop hook configuration ships
+with this package.
 
 ## Ledger schema v2 (superseded)
 
