@@ -15,7 +15,7 @@
 
 ## What the target got wrong
 
-Neither development run surfaced a target failure: every clean control passed in every trial. The five authoring findings T-001 to T-005 were wording gaps found while reading the skill; they shipped in the separate pull request #2.
+No scored clean control failed on the skill's behavior: runs `20261201T172524848Z-9a0481ff` and `20261201T224624664Z-b6dfc6f5` passed every clean trial, and the one failed clean trial of `20261202T000210117Z-1ffb73d9` was unparsable. One unscored qualification clean arm (`20261202T004137015Z-60e4bbd7`) omitted `record_uncertain`; G-007 holds it as a possible target failure. The five authoring findings T-001 to T-005 were wording gaps found while reading the skill; they shipped in the separate pull request #2.
 
 ## Improvement opportunities
 
@@ -36,7 +36,7 @@ No change was applied in this pull request. #2 applied T-001 to T-005; round 2 m
 | Measure | Before (`f29aa6a`) | After (`b4e720f`) |
 | --- | --- | --- |
 | Clean development cases, one direct call each on the 22-case corpus | 22 of 22 | 22 of 22 |
-| Clean controls, scored | 8 of 8 probes, 5 of 5 trials (16-case corpus) | 8 of 8 probes, 5 of 5 trials (22-case corpus) |
+| Clean controls, scored | 8 of 8 probes, 5 of 5 trials, 16-case corpus (`20261201T172524848Z-9a0481ff`) | 8 of 8 probes, 5 of 5 trials, 22-case corpus (`20261201T224624664Z-b6dfc6f5`); 4 of 5 after the hint removal (`20261202T000210117Z-1ffb73d9`, one malformed reply) |
 
 Sonnet already gave the intended answers on the old wording, so the fixes remove ambiguity for readers and other models without a measured change for this model.
 
@@ -90,7 +90,10 @@ Sonnet already gave the intended answers on the old wording, so the fixes remove
   - `20261202T000210117Z-1ffb73d9`: one clean trial returned malformed JSON. Repaired with `--json-schema`.
   - `20261202T003012976Z-c053faa6`: the `quota` case hinted its answer, so M-007 did not fire on its fault leg. Hint removed.
   - `20261202T004137015Z-60e4bbd7`: P-025's qualification clean arm left out `record_uncertain` on `unbound-result` while its note said the reply is stored uncertain, and added the unlisted action `record_disposition` on `complete-pr`.
-- **Classification:** instrument. Each arm asks one call for 22 exact action sequences, and a run makes about 37 clean-sensitive calls (qualification clean and restored arms, preflight legs, five clean trials). A small per-case drift then stops most runs, and every stop restarts the whole partition.
+- **Classification:** split.
+  - **`complete-pr` with `record_disposition`:** instrument. The action is outside the listed vocabulary, and the schema does not constrain action names.
+  - **`unbound-result` without `record_uncertain`:** unclassified, possibly the target's. The skill stores an unbound reply as uncertain until `reconcile-evidence` ties a fresh read to the recorded identity, and the oracle accepts no equivalent for that state change. The note ("stored uncertain until a fresh read") states the rule but does not take the action. It is one occurrence in about 50 clean calls since the hint was removed, so it stays undecided until a split suite measures it per behavior.
+- **Run design:** each arm asks one call for 22 exact action sequences, and a run makes about 37 clean-sensitive calls (qualification clean and restored arms, preflight legs, five clean trials). A small per-case drift then stops most runs, and every stop restarts the whole partition.
 - **Repair options:** split the cases across interaction-plan steps or probes so one drift fails one behavior; constrain action names in the response schema; accept stated equivalents per case; or retry one intermittent clean-arm failure as recorded evidence, a TEA follow-up from #539.
 - **Disposition:** open. The remaining approved calls cannot cover another run.
 
