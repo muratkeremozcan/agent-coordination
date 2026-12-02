@@ -61,9 +61,9 @@ Process, in order:
    fixing that failure at once while the other checks run. Wait up to [N] minutes for the
    automated reviewer; if it never runs, say so explicitly.
 7. Rebase only when the host reports the change conflicting or behind. After a rebase, rerun
-   the focused gates and reply `completed` with the new base and head; when my `rebase` request
-   for that base arrives, answer it with the same report. [What else lands in parallel and the
-   landing order.]
+   the focused gates at once and reply `progress` with the new base, head and gate results,
+   then carry on with any open work; when my `rebase` request for that base arrives, answer it
+   with `completed` straight away. [What else lands in parallel and the landing order.]
 
 Questions: a `question` names your default and when you proceed on it, at least 30 minutes
 out unless I set another window. Keep doing all work the question does not block. If no answer

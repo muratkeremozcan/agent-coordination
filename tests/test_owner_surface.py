@@ -100,35 +100,67 @@ class HerdrPaneTests(unittest.TestCase):
         self.assertIn("unreadable", reading["fingerprint"])
         self.assertIn("exit 1", reading["detail"])
 
+    def test_a_malformed_identity_or_pane_record_is_unreadable_and_never_crashes(self):
+        fake = FakeSurfaces()
+        self.assertIn("unreadable", fingerprint(fake, ws(identity={"pane_id": 5})))
+        self.assertIn("unreadable", fingerprint(fake, ws(identity={"pane_id": "--help"})))
+        self.assertEqual(fake.calls, [])
+        fake.panes[PANE["pane_id"]] = "not a pane"  # type: ignore[assignment]
+        self.assertIn("unreadable", fingerprint(fake, ws()))
+        code, out = owner_surface.run_command(["echo", 5], 5)  # type: ignore[list-item]
+        self.assertEqual(code, 127, out)
+
     def test_an_owner_without_a_recorded_pane_is_unobservable_and_runs_nothing(self):
         fake = FakeSurfaces()
         self.assertIn("unobservable", fingerprint(fake, ws(identity={})))
         self.assertEqual(fake.calls, [])
 
 
+PEER = {"session_id": "s-1", "address": "worker-1"}
+
+
+def reply(msg_id: str, sender: str = "worker-1", at: str = "2026-01-01T10:30:00Z") -> dict:
+    return {"msgId": msg_id, "from": sender, "timestamp": at, "body": f"{sender} ack req-2 g1 a1"}
+
+
 class PeerSessionTests(unittest.TestCase):
-    def test_a_new_verified_reply_changes_the_surface(self):
+    def test_a_new_verified_reply_from_the_owner_changes_the_surface(self):
         fake = FakeSurfaces()
-        owner = ws("peer-session", identity={"session_id": "s-1"})
+        owner = ws("peer-session", identity=PEER)
         before = fingerprint(fake, owner, inbox=INBOX)
-        fake.replies.append({"msgId": "m-1", "from": "worker-1", "body": "worker-1 ack req-2 g1 a1"})
+        fake.replies += [reply("m-0", at="2026-01-01T09:30:00Z"), reply("m-x", sender="someone-else")]
+        self.assertEqual(fingerprint(fake, owner, inbox=INBOX), before)
+        fake.replies.append(reply("m-1"))
         self.assertNotEqual(fingerprint(fake, owner, inbox=INBOX), before)
         argv = fake.calls[-1]
         self.assertEqual(argv[argv.index("--session-id") + 1], INBOX["session"])
-        self.assertEqual(argv[argv.index("--from") + 1], "worker-1")
         self.assertEqual(argv[argv.index("--since") + 1], "2026-01-01T10:00:00+00:00")
 
-    def test_without_an_inbox_the_surface_is_unpolled_and_says_how_to_poll_it(self):
+    def test_one_inbox_read_serves_every_peer_owner_in_a_cycle(self):
         fake = FakeSurfaces()
-        reading = next(iter(read(fake, ws("peer-session", identity={"session_id": "s-1"})).values()))
+        other = {**ws("peer-session", identity={"session_id": "s-2", "address": "worker-2"}), "id": "ws-2"}
+        read(fake, ws("peer-session", identity=PEER), other, inbox=INBOX)
+        self.assertEqual(len(fake.calls), 1)
+
+    def test_without_an_inbox_or_an_address_the_surface_is_unpolled_and_says_why(self):
+        fake = FakeSurfaces()
+        reading = next(iter(read(fake, ws("peer-session", identity=PEER)).values()))
         self.assertIn("unpolled", reading["fingerprint"])
         self.assertIn("--peer-inbox", reading["detail"])
+        reading = next(iter(read(fake, ws("peer-session", identity={"session_id": "s-1"}), inbox=INBOX).values()))
+        self.assertIn("unpolled", reading["fingerprint"])
+        self.assertIn("address", reading["detail"])
         self.assertEqual(fake.calls, [])
+
+    def test_a_malformed_inbox_answer_is_unreadable(self):
+        fake = FakeSurfaces()
+        fake.replies = "not a list"  # type: ignore[assignment]
+        self.assertIn("unreadable", fingerprint(fake, ws("peer-session", identity=PEER), inbox=INBOX))
 
     def test_a_peer_owner_placed_in_herdr_also_reads_its_pane(self):
         fake = FakeSurfaces()
         fake.pane("working")
-        owner = ws("peer-session", identity={"session_id": "s-1", **PANE})
+        owner = ws("peer-session", identity={**PEER, **PANE})
         before = fingerprint(fake, owner, inbox=INBOX)
         fake.pane("idle")
         self.assertNotEqual(fingerprint(fake, owner, inbox=INBOX), before)
@@ -147,16 +179,42 @@ class CoverageTests(unittest.TestCase):
         surfaces = read(fake, ws(status="queued"), ws(status="completed"), ws(owner_id=None))
         self.assertEqual(surfaces, {})
 
-    def test_changes_name_only_a_known_surface_whose_fingerprint_moved(self):
+    def test_activity_names_only_a_known_surface_whose_fingerprint_moved(self):
         fake = FakeSurfaces()
         fake.pane("working")
-        baseline = {key: value["fingerprint"] for key, value in read(fake, ws()).items()}
-        self.assertEqual(owner_surface.changes(baseline, read(fake, ws())), [])
+        baseline: dict = {}
+        self.assertEqual(owner_surface.advance(baseline, read(fake, ws())), [])
+        self.assertEqual(owner_surface.advance(baseline, read(fake, ws())), [])
         fake.pane("idle")
-        (change,) = owner_surface.changes(baseline, read(fake, ws()))
+        (change,) = owner_surface.advance(baseline, read(fake, ws()))
         self.assertEqual((change["workstream"], change["binding"]), ("ws-1", "herdr-codex"))
         self.assertNotEqual(change["before"], change["after"])
-        self.assertEqual(owner_surface.changes({}, read(fake, ws())), [])
+
+    def test_a_probe_failure_is_no_activity_in_either_direction(self):
+        fake = FakeSurfaces()
+        fake.pane("working")
+        baseline: dict = {}
+        owner_surface.advance(baseline, read(fake, ws()))
+        fake.panes.clear()
+        self.assertEqual(owner_surface.advance(baseline, read(fake, ws())), [])
+        fake.pane("working")
+        self.assertEqual(owner_surface.advance(baseline, read(fake, ws())), [])
+        fresh: dict = {}
+        fake.panes.clear()
+        owner_surface.advance(fresh, read(fake, ws()))
+        fake.pane("idle")
+        self.assertEqual(owner_surface.advance(fresh, read(fake, ws())), [])
+        self.assertEqual(owner_surface.advance(fresh, read(fake, ws())), [])
+
+    def test_a_new_request_starts_a_fresh_baseline(self):
+        fake = FakeSurfaces()
+        fake.pane("idle")
+        baseline: dict = {}
+        owner_surface.advance(baseline, read(fake, ws()))
+        fake.pane("working")
+        owner = ws()
+        owner["requests"].append({"request_id": "req-3", "generation": 1, "issued_at": "2026-01-01T12:00:00+00:00"})
+        self.assertEqual(owner_surface.advance(baseline, read(fake, owner)), [])
 
 
 if __name__ == "__main__":

@@ -183,8 +183,8 @@ re-arm.
 
 `turnend-check` is the last command of every turn that ends while you hold a run. It passes
 only for a parked run, a run with no active workstream, or a running, live, recently cycling
-watcher of the current holder, and never for a Codex coordinator. When it fails, the turn does
-not end: re-arm, or park and tell the user. The recovery ladder and silence rules are in
+watcher of the current holder, and never for a Codex holder or one whose runtime the ledger does
+not know. When it fails, the turn does not end: re-arm, or park and tell the user. The recovery ladder and silence rules are in
 [references/recovery.md](references/recovery.md).
 
 ## Landing and cleanup

@@ -111,12 +111,18 @@ def watch(
                 outcome = (3, {"outcome": "claim-changed", "claimed_by": current})
                 break
             items = cs.due_items(root, record)
-            surfaces = owner_surface.read_owner_surfaces(record, runner=runner, inbox=inbox)
-            for key, reading in surfaces.items():
-                baseline.setdefault(key, last_seen.get(key, reading["fingerprint"]))
-            activity = owner_surface.changes(baseline, surfaces)
+            # Stamp the cycle before the owner probes too, so slow probes never make a live watcher look stale.
             beacon["last_cycle_at"] = cs._now_iso()
-            beacon["owner_surfaces"] = {key: reading["fingerprint"] for key, reading in surfaces.items()}
+            _write_beacon(path, beacon)
+            surfaces = owner_surface.read_owner_surfaces(record, runner=runner, inbox=inbox)
+            for key in surfaces.keys() & last_seen.keys():
+                baseline.setdefault(key, last_seen[key])
+            activity = owner_surface.advance(baseline, surfaces)
+            beacon["last_cycle_at"] = cs._now_iso()
+            beacon["owner_surfaces"] = {
+                key: reading["fingerprint"] if owner_surface.readable(reading["fingerprint"]) else baseline[key]
+                for key, reading in surfaces.items()
+            }
             _write_beacon(path, beacon)
             if items or activity:
                 kind = "due" if items else "owner-activity"

@@ -66,7 +66,9 @@ contract v1 (pending).
   --correlate generation=<n> --receipt <path>`. Normalize the launch receipt with
   `adapters/peer_sessions_receipt.py --receipt <path> --session <name> --request-id <id>` and
   record it with `record-delivery`.
-- Identity: `session_id`, and `pane_id`/`terminal_id` when placed in Herdr, from the receipt.
+- Identity: `session_id`, and `pane_id`/`terminal_id` when placed in Herdr, from the receipt,
+  plus the owner's peer name or `uds:` address as `address`, which the watcher matches replies
+  against.
 - Send: `SendMessage` to the address resolved at send time, with the `peer-request:` footer.
 - Replies: `peer-inbox.py --request-id <id> --target <name>` gives `reply-correlated`
   replies. Lines found in pane text and passed with `--stdin` are `text-correlated`; record

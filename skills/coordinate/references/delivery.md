@@ -74,8 +74,9 @@ hold until their turn. Bind review and test evidence to the exact head and base.
 base moves, follow the rebase sequence: `advance-base` with evidence, a `rebase` request, the
 owner's result at the new base. A result reported at the new base before your `rebase` request
 never governs. An owner rebases on its own when the host reports its change behind or
-conflicting, and reports `completed` at the new base; record `advance-base` and issue the
-`rebase` request at once, and the owner answers it with that report. A stacked child of a
+conflicting, reruns its gates and reports `progress` with the new base and head; record
+`advance-base` and issue the `rebase` request at once, and the owner answers it with
+`completed` straight away. A stacked child of a
 rewritten parent is followed with `restack`; a completed child whose parent moved stops
 satisfying its dependents and cannot land until a successor (`add-workstream --supersedes`)
 carries it.

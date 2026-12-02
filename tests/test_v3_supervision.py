@@ -291,6 +291,41 @@ class ParkingTests(SupervisionCase):
         proc.send_signal(signal.SIGTERM)
         proc.communicate(timeout=10)
 
+    def test_an_owner_identity_holds_only_strings(self):
+        ws = self.led.add()["workstreams"][-1]["id"]
+        err = self.led.refuse(
+            "assign",
+            "--id",
+            ws,
+            "--binding",
+            "herdr-codex",
+            "--owner-type",
+            "collaborator",
+            "--owner-id",
+            "w",
+            "--owner-identity",
+            json.dumps({"pane_id": 5}),
+        )
+        self.assertIn("non-empty strings", err)
+
+    def test_the_holder_names_its_own_runtime_and_an_unknown_one_is_never_trusted(self):
+        self.led = Ledger(self.root, runtime="claude")
+        self.working("peer-session")
+        self.led.do("release-claim", "--reason", "handing over")
+
+        def turnend(session: str) -> dict:
+            code, out, _ = cli(self.root, ["turnend-check", "--run-id", self.led.run_id, "--session-id", session])
+            self.assertEqual(code, 2)
+            return json.loads(out)
+
+        self.led.do("claim", session="successor-1")
+        self.assertIn("unknown", turnend("successor-1")["reason"])
+        self.led.do("claim", "--coordinator-runtime", "codex", session="successor-1")
+        self.assertEqual(self.led.snapshot()["claimed_by"]["runtime"], "codex")
+        self.assertIn("Codex", turnend("successor-1")["reason"])
+        self.led.do("claim", "--coordinator-runtime", "claude", session="successor-1")
+        self.assertIn("watch beacon", turnend("successor-1")["reason"])
+
     def test_a_parked_run_passes_turnend_check_and_unparks(self):
         self.working()
         code, out, _ = cli(self.root, ["turnend-check", "--run-id", self.led.run_id, "--session-id", SESSION])
@@ -471,6 +506,31 @@ class WatcherTests(SupervisionCase):
             code, report = coordinator_watch.watch(self.root, record["run_id"], SESSION, 30, 0.05)
         self.assertEqual((code, report["outcome"]), (0, "due"))
         self.assertEqual([a["workstream"] for a in report["owner_activity"]], ["ws-1"])
+
+    def test_the_beacon_is_stamped_before_the_owner_probes(self):
+        self.working()
+        self.led.do("record-sweep", "--changed", "true")
+        record = self.led.snapshot()
+        clock = {"now": "2026-01-01T00:00:00+00:00"}
+        seen = []
+
+        def due(root, record):
+            clock["now"] = f"2026-01-01T00:00:0{len(seen) + 1}+00:00"
+            return []
+
+        def surfaces(record, runner=None, inbox=None):
+            seen.append((clock["now"], self.beacon()["last_cycle_at"]))
+            return {}
+
+        with (
+            mock.patch.object(coordinator_watch.cs, "_now_iso", lambda: clock["now"]),
+            mock.patch.object(coordinator_watch.cs, "due_items", due),
+            mock.patch.object(coordinator_watch.owner_surface, "read_owner_surfaces", surfaces),
+        ):
+            coordinator_watch.watch(self.root, record["run_id"], SESSION, 0.25, 0.1)
+        self.assertGreater(len(seen), 1)
+        for now, stamped in seen:
+            self.assertEqual(stamped, now)
 
     def test_the_watcher_returns_a_heartbeat_at_max_wait(self):
         self.working()

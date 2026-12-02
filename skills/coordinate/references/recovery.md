@@ -4,7 +4,8 @@ The ledger is current state; a compacted summary is not. After any compaction, w
 restart:
 
 1. `list` the state root and `snapshot` each active run; run `due` for each.
-2. Claim each run. Claiming a run you already hold is a no-op. If another session holds it,
+2. Claim each run, naming your runtime with `claim --coordinator-runtime codex|claude`.
+   Claiming a run you already hold changes nothing except a runtime it did not know. If another session holds it,
    check that session's liveness through its recorded binding (`herdr pane process-info` for
    `herdr-codex`, the host agent list for `codex-subagent`, the peer address lookup for
    `peer-session`).

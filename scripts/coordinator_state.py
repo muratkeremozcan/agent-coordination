@@ -649,7 +649,7 @@ def _new_run_record(
         "revision": 1,
         # Claimed by its creator from the instant it exists, so no second session can
         # claim a run its creator is still dispatching into.
-        "claimed_by": {"session_id": session_id, "claimed_at": now, "generation": 1},
+        "claimed_by": {"session_id": session_id, "claimed_at": now, "generation": 1, "runtime": coordinator_runtime},
         "claim_history": [{"event": "claim", "session_id": session_id, "generation": 1, "at": now}],
     }
 
@@ -1754,6 +1754,9 @@ def _op_assign(record: dict, op: dict) -> None:
         unknown = sorted(set(identity) - set(BINDINGS[binding]["identity_fields"]) - {"agent_id", "address"})
         if unknown:
             raise CoordinatorError(f"binding {binding!r} exposes no identity field(s) {unknown}")
+        malformed = sorted(k for k, v in identity.items() if not isinstance(v, str) or not v.strip())
+        if malformed:
+            raise CoordinatorError(f"owner_identity field(s) {malformed} must be non-empty strings")
     owner_type = _require_str(op, "owner_type")
     owner_id = _require_str(op, "owner_id")
     handover = None
@@ -3189,10 +3192,17 @@ def _op_claim(record: dict, op: dict) -> None:
     """
     _require_active(record)
     session_id = _require_str(op, "session_id")
+    runtime = op.get("runtime")
+    if runtime is not None and runtime not in COORDINATOR_RUNTIMES:
+        raise CoordinatorError(f"runtime must be one of {sorted(COORDINATOR_RUNTIMES)}")
     current = record.get("claimed_by")
     now = _now_iso()
     if current and current["session_id"] == session_id:
-        raise _NoChange()
+        # The holder may name its runtime late (a migrated run, or a claim made without it).
+        if runtime is None or current.get("runtime") == runtime:
+            raise _NoChange()
+        current["runtime"] = runtime
+        return
     generation = (current["generation"] if current else record["claim_history"][-1]["generation"]) + 1
     event = {"event": "claim", "session_id": session_id, "generation": generation, "at": now}
     if current:
@@ -3216,7 +3226,7 @@ def _op_claim(record: dict, op: dict) -> None:
                 "liveness_evidence": _require_str(op, "liveness_evidence"),
             }
         )
-    record["claimed_by"] = {"session_id": session_id, "claimed_at": now, "generation": generation}
+    record["claimed_by"] = {"session_id": session_id, "claimed_at": now, "generation": generation, "runtime": runtime}
     record["claim_history"].append(event)
 
 
@@ -3611,11 +3621,20 @@ def turnend_status(root: Path, record: dict, session_id: str) -> dict:
         return {"ok": True, "reason": "run is parked", "parked": record["supervision"]["parked"]}
     if holder.get("session_id") != session_id:
         return {"ok": False, "reason": f"session {session_id!r} does not hold the run"}
-    if record.get("coordinator_runtime") == "codex":
+    # The holder's own runtime decides; a successor of another kind names it when it claims.
+    runtime = holder.get("runtime") if "runtime" in holder else record.get("coordinator_runtime")
+    if runtime == "codex":
         return {
             "ok": False,
             "reason": "a Codex turn end is never a wake source: nothing re-invokes the session, so keep "
             "re-arming the watcher in this turn, or park the run and tell the user nobody is watching it",
+            "active": active,
+        }
+    if runtime is None:
+        return {
+            "ok": False,
+            "reason": "the holder's runtime is unknown, so no watcher can be trusted to wake it; "
+            "name it with claim --coordinator-runtime",
             "active": active,
         }
     path = watch_beacon_path(root, record["run_id"])
@@ -3976,6 +3995,7 @@ def build_parser() -> argparse.ArgumentParser:
     cm.add_argument("--expected-holder", default=None)
     cm.add_argument("--reason", default=None)
     cm.add_argument("--liveness-evidence", default=None)
+    cm.add_argument("--coordinator-runtime", choices=sorted(COORDINATOR_RUNTIMES), default=None)
 
     rc = sub.add_parser("release-claim")
     _add_run_mutators(rc)
@@ -4365,6 +4385,7 @@ def _single_op(args: argparse.Namespace) -> dict:
             "expected_holder": args.expected_holder,
             "reason": args.reason,
             "liveness_evidence": args.liveness_evidence,
+            "runtime": args.coordinator_runtime,
         }
     if command == "release-claim":
         return {**base, "op": command, "reason": args.reason}
