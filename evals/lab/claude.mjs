@@ -46,6 +46,7 @@ function run() {
       "--print", "--output-format", "json", "--model", model, "--effort", "medium",
       "--safe-mode", "--restricted", "--tools", "", "--strict-mcp-config",
       "--setting-sources", "", "--no-session-persistence",
+      "--json-schema", JSON.stringify(planSchema),
     ];
     const child = spawnSync(sandbox, ["-p", profile, config.claude, ...args], {
       cwd: scratch,
@@ -73,7 +74,9 @@ function run() {
     if (typeof reply.result !== "string" || !Object.hasOwn(reply.modelUsage ?? {}, model)) {
       throw new Error("Claude did not return a response with the pinned Sonnet model");
     }
-    reply.result = JSON.stringify({ ...projectPlan(reply.result), transportAttempts: 1 });
+    // The CLI validates structured output against the schema; free text stays the fallback.
+    const text = reply.structured_output === undefined ? reply.result : JSON.stringify(reply.structured_output);
+    reply.result = JSON.stringify({ ...projectPlan(text), transportAttempts: 1 });
     process.stdout.write(`${JSON.stringify(reply)}\n`);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
