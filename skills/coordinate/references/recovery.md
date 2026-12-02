@@ -45,10 +45,18 @@ Handle each item, then either resolve what it reports or schedule its next look 
 `ack-due --key <key> --next-check-at <bounded>`. A scheduled item stays quiet until then and
 resurfaces on time, so the watcher never loops on it.
 
+A wait on the user, and an overdue decision the user owns, come back within
+`user_wait_check_minutes` however far ahead you set them. On each, read the bound owner before
+anything else: the user may have answered in the owner's pane, and the owner may be working
+again.
+
 On a `sweep`, review the whole fleet: compare each working branch or PR head with the last
 recorded result, re-check queued work for readiness, and record `record-sweep --changed
-true|false`. The interval doubles while nothing changes, up to `heartbeat_max_minutes`. An
-unchanged fleet is not news for the user. A new head with no reply is a reason to inspect and
+true|false`. The interval doubles while nothing changes, up to `heartbeat_max_minutes`, or up to
+`pane_owner_heartbeat_max_minutes` while an owner in a Herdr pane or a Peer Session has a
+working, waiting or blocked workstream. An owner event or result you record, or an observation
+whose lifecycle differs from the last one, restarts it at the initial interval. An unchanged
+fleet is not news for the user. A new head with no reply is a reason to inspect and
 ask for the report; it proves nothing by itself.
 
 ## Owners that go quiet

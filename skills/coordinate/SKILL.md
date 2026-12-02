@@ -138,8 +138,10 @@ request id, generation and attempt it quotes. Always record it as soon as you fi
 fresh read of the recorded identity: `reconcile-evidence` settles only an entry the ledger
 already holds, so text you did not record can never be settled.
 
-A question or blocker opens a decision scoped to the work it gates. A waiting event becomes
-the workstream's wait with `update-workstream --status waiting --from-event`.
+A question or blocker opens a decision scoped to the work it gates. An owner's question names
+its default and when it proceeds on it, and the owner keeps doing the work the question does not
+block; answer before then, or expect the owner to have proceeded on that default. A waiting event
+becomes the workstream's wait with `update-workstream --status waiting --from-event`.
 
 Only the latest substantive request governs. Its first accepted terminal result is canonical;
 a different reply in the same recovery chain is a conflict until `reconcile-result` picks one;
@@ -164,14 +166,25 @@ is armed or the run is parked:
 
 - Claude Code: run `scripts/coordinator_watch.py` as a background task; its exit re-invokes
   the session. Arriving peer messages also wake you.
-- Codex: run the watcher in the foreground within the host's per-call limit, re-arming after
-  each checkpoint; collaborator results arrive through `wait_agent`.
-- Otherwise report the limitation and `park` the run.
+- Codex: a Codex turn end is never a wake source, because nothing re-invokes the session after
+  it. Stay in the turn: run the watcher in the foreground with `--max-wait` just under the
+  host's per-call limit, handle what it reports, and re-arm it at once; collaborator results
+  arrive through `wait_agent` in the same loop. To end the turn anyway, `park` the run and tell
+  the user in one line that nobody is watching it until they return.
+- Otherwise report the limitation, `park` the run and tell the user the same.
 
-The watcher exits on a `due` item, a heartbeat, a claim change or a signal. Handle what
-`due` lists by [the supervision loop](references/recovery.md#supervision-loop), re-arm, and only
-then end the turn. `turnend-check` passes only for a running, live, recently cycling watcher of
-the current holder. The recovery ladder and silence rules are in
+The watcher exits on a `due` item, `owner-activity`, a heartbeat, a claim change or a signal.
+`owner-activity` means a bound owner's surface changed: a Herdr pane's agent state or idle text,
+or a new verified peer reply (what each binding exposes is in
+[references/runtimes.md](references/runtimes.md)). It is a lifecycle fact, so it proves nothing
+by itself: read the bound owner through its binding and record what that read shows. Handle
+what `due` lists by [the supervision loop](references/recovery.md#supervision-loop), then
+re-arm.
+
+`turnend-check` is the last command of every turn that ends while you hold a run. It passes
+only for a parked run, a run with no active workstream, or a running, live, recently cycling
+watcher of the current holder, and never for a Codex coordinator. When it fails, the turn does
+not end: re-arm, or park and tell the user. The recovery ladder and silence rules are in
 [references/recovery.md](references/recovery.md).
 
 ## Landing and cleanup
@@ -194,7 +207,10 @@ any other action, including the rule for a run another coordinator holds.
 
 ## Escalation
 
-Resolve tactical choices yourself inside the run's authority and record the rationale.
+Resolve tactical choices yourself inside the run's authority and record the rationale. Read the
+run's recorded authority before asking the user to approve an action: a grant recorded for this
+run is not asked for again, and an approval the user already gave in this run is recorded with
+`amend-authority` and used.
 Open a decision only for scope expansion, product behavior, a durable architecture
 commitment, a destructive or irreversible action, a security or privacy choice, an external
 action under the user's identity, authority the run does not hold, or a genuinely subjective
