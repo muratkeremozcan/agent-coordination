@@ -125,8 +125,9 @@ done and delivered are lifecycle signals only; a session that went quiet after h
 limit looks exactly like one that finished.
 
 Every reply names its source. A transport-verified reply or a read you took from the owner's
-recorded runtime identity carries effects; correlation text found without that binding is
-stored as uncertain until `reconcile-evidence` ties a fresh read to the recorded identity.
+recorded runtime identity carries effects. Record correlation text found without that binding
+too, with `"source": "text-correlated"` in its receipt: the ledger stores it as uncertain, and
+`reconcile-evidence` needs that entry before a fresh read of the recorded identity can settle it.
 A question or blocker opens a decision scoped to the work it gates. A waiting event becomes
 the workstream's wait with `update-workstream --status waiting --from-event`.
 
