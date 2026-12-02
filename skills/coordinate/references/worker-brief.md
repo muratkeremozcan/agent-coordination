@@ -55,12 +55,22 @@ Process, in order:
    [Repository-specific changelog and tracker rules.]
 6. The pull request is yours until every check is green and every automated review finding
    is fixed or answered with a stated reason and its thread resolved. Wait on CI or a
-   reviewer with one blocking command that returns on a state change (`gh pr checks --watch`),
-   re-issued when the host's per-call limit passes; never spend turns on sleep-then-check.
-   Wait up to [N] minutes for the automated reviewer; if it never runs, say so explicitly.
-7. Rebase only when the host reports the change conflicting or behind. After a rebase, reply
-   `progress` with the new base and head, then wait for my rebase request before reporting
-   completion. [What else lands in parallel and the landing order.]
+   reviewer with one blocking command that returns on a state change, re-issued when the
+   host's per-call limit passes; never spend turns on sleep-then-check. For CI that command is
+   `gh pr checks <pr> --watch --fail-fast`, which returns on the first failed check: start
+   fixing that failure at once while the other checks run. Wait up to [N] minutes for the
+   automated reviewer; if it never runs, say so explicitly.
+7. Rebase only when the host reports the change conflicting or behind. After a rebase, rerun
+   the focused gates at once and reply `progress` with the new base, head and gate results,
+   then carry on with any open work; when my `rebase` request for that base arrives, answer it
+   with `completed` straight away. [What else lands in parallel and the landing order.]
+
+Questions: a `question` names your default and when you proceed on it, at least 30 minutes
+out unless I set another window. Keep doing all work the question does not block. If no answer
+arrives by then, proceed on your default and say so in your next reply. A default never widens
+this brief: for anything it does not grant (scope, a public interface, security or data
+handling, cost, a destructive step), the default is to leave it out and report it. After a
+`blocked` reply, likewise keep doing everything the blocker does not stop.
 
 Scope: only this workspace and branch. Do not merge, release, touch other workspaces, or read
 or write coordinator state other than your own instruction files. Never run `git worktree`,
@@ -78,7 +88,7 @@ the limit lands.
 Reply, first line exactly one of:
 - `[name] ack [request id] g[n] a[a]`
 - `[name] progress [request id] g[n] a[a]: <text>`
-- `[name] question [request id] g[n] a[a] [key=<slug>]: <text>`
+- `[name] question [request id] g[n] a[a] [key=<slug>] default=<what you will do> proceeds-at=<+Nm>: <text>`
 - `[name] blocked [request id] g[n] a[a] [key=<slug>]: <text>`
 - `[name] waiting [request id] g[n] a[a] wait-on=<party> clears-when=<text> next-check=<+Nm> [until=<iso>]`
 - `[name] completed [request id] g[n] a[a]: <PR or artifact> | head <sha> | base <sha> | checks: <command=exit ...> | review: <reviewer=status ...>`
@@ -101,8 +111,10 @@ The scope clause keeps the owner inside its workspace and keeps the ledger singl
 admin-surface sentence exists because workers have removed other workspaces with a well-meant
 cleanup loop.
 
-Decisions already made saves the most time: an owner that finds an ambiguity stops and asks,
-which costs a round trip.
+Decisions already made saves the most time: every ambiguity the brief leaves open costs a
+question. A question carries a default and a deadline because an owner that stops to ask sits
+idle until someone answers, and nobody may be watching; with both, the work goes on and an
+answer, when it comes, corrects it.
 
 Precedent teaches the house style faster than any description of it.
 

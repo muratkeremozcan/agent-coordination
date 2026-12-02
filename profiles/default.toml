@@ -57,6 +57,11 @@ decision_overdue_minutes = 30
 # Fleet sweeps start at the initial interval and double while nothing changes.
 heartbeat_initial_minutes = 10
 heartbeat_max_minutes = 120
+# While an owner in a pane (Herdr or Peer Sessions) is working, waiting or blocked, sweeps back
+# off no further than this.
+pane_owner_heartbeat_max_minutes = 20
+# A wait on the user, or an open decision, is rechecked at least this often.
+user_wait_check_minutes = 15
 
 [limits]
 max_active_workstreams = 3

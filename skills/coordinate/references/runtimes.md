@@ -39,6 +39,9 @@ in `assign --runtime-instruction` when the runtime changes.
   recorded alongside it.
 - Liveness: `herdr pane process-info --pane <pane id>` on the recorded pane and terminal. A Herdr
   registration survives the agent exiting to a shell, so `agent get` alone is not liveness.
+- Watch: the watcher reads `herdr pane get <pane id>` for the agent status and terminal id, and
+  the pane's recent text while the agent is not working. It needs the owner identity recorded
+  with `assign` and a `herdr` on its path (`COORDINATE_HERDR_BIN` names another one).
 - Interrupt: read the pane first; if a dialog is showing, do not send keys. Otherwise one
   `herdr agent send-keys <owner> esc`. The interrupt stays unconfirmed until a later read shows
   an idle composer. Ctrl+C on an idle composer can exit the session, so it is never used.
@@ -47,8 +50,10 @@ in `assign --runtime-instruction` when the runtime changes.
 ## Codex native (`codex-subagent`)
 
 `spawn_agent`, `send_message`, `wait_agent` (bounded timeout), `interrupt_agent`. Record the
-returned agent id as identity. A subagent assigned to a workstream may edit its workspace;
-planning or review helpers the coordinator starts for itself stay read-only.
+returned agent id as identity. Nothing outside the host shows a collaborator's state, so the
+watcher reads nothing for it; call `wait_agent` in the same loop as the watcher. A subagent
+assigned to a workstream may edit its workspace; planning or review helpers the coordinator
+starts for itself stay read-only.
 
 ## Claude through Peer Sessions (`peer-session`)
 
@@ -61,11 +66,16 @@ contract v1 (pending).
   --correlate generation=<n> --receipt <path>`. Normalize the launch receipt with
   `adapters/peer_sessions_receipt.py --receipt <path> --session <name> --request-id <id>` and
   record it with `record-delivery`.
-- Identity: `session_id`, and `pane_id`/`terminal_id` when placed in Herdr, from the receipt.
+- Identity: `session_id`, and `pane_id`/`terminal_id` when placed in Herdr, from the receipt,
+  plus the owner's peer name or `uds:` address as `address`, which the watcher matches replies
+  against.
 - Send: `SendMessage` to the address resolved at send time, with the `peer-request:` footer.
 - Replies: `peer-inbox.py --request-id <id> --target <name>` gives `reply-correlated`
   replies. Lines found in pane text and passed with `--stdin` are `text-correlated`; record
   and settle them by [SKILL.md](../SKILL.md#owner-replies-and-evidence).
+- Watch: give the watcher `--peer-inbox <checkout>/scripts/peer-inbox.py` and `--inbox-session`
+  set to the session that receives the owners' replies; it then polls the verified replies from
+  each owner. An owner placed in Herdr is also read through its pane, as for `herdr-codex`.
 - Interrupt: unsupported in the pinned transport.
 
 ## First-run dialogs

@@ -82,6 +82,8 @@ _OPTIONAL: dict[str, dict[str, tuple[object, object]]] = {
         "decision_overdue_minutes": (int, 30),
         "heartbeat_initial_minutes": (int, 10),
         "heartbeat_max_minutes": (int, 120),
+        "pane_owner_heartbeat_max_minutes": (int, 20),
+        "user_wait_check_minutes": (int, 15),
     },
     "delivery": {
         "evidence_max_age_minutes": (int, 30),
@@ -90,6 +92,11 @@ _OPTIONAL: dict[str, dict[str, tuple[object, object]]] = {
 }
 
 _REQUIRED_SECTIONS = set(_SCHEMA)
+
+
+def optional_defaults(section: str) -> dict[str, object]:
+    """The defaults a profile gets for a section's later keys; a run frozen before a key existed reads these."""
+    return {key: default for key, (_, default) in _OPTIONAL.get(section, {}).items()}
 
 
 class ProfileError(Exception):

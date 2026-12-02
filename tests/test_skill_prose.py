@@ -179,6 +179,13 @@ RULE_OWNERS = {
     "Reconciling execution means": "recovery.md",
     "character for character": "recovery.md",
     "text you did not record can never be settled": "SKILL.md",
+    "never a wake source": "SKILL.md",
+    "owner-activity": "SKILL.md",
+    "recorded authority before": "SKILL.md",
+    "pane_owner_heartbeat_max_minutes": "recovery.md",
+    "user_wait_check_minutes": "recovery.md",
+    "--fail-fast": "worker-brief.md",
+    "proceed on your default": "worker-brief.md",
 }
 
 
