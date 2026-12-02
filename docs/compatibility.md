@@ -51,8 +51,9 @@ Changed rules:
   chain's first accepted terminal result is canonical, a differing recovery reply is a
   `conflict` until `reconcile-result`, and a later request, failure, base advance or intent
   amendment supersedes an older result.
-- Replies carry their owner and source. Text-correlated replies are `uncertain` until
-  `reconcile-evidence` binds them to the assignment's recorded runtime identity.
+- Replies carry their owner and source. Text-correlated replies are recorded and stored
+  `uncertain` until `reconcile-evidence` binds them to the assignment's recorded runtime
+  identity.
 - Readiness and attempt admission are separate: a same-owner resume works at the cap, and a
   replacement spends exactly one attempt. Every start, resume and running replacement checks
   local-edit authority, open edit denials and dispatch gates; a parked run admits no new
@@ -122,7 +123,9 @@ Changed transitions:
 - `-> completed` needs that result's evidence, the review policy and coordinator
   verification entries that name a command, exit 0 and, for ship work, the result head.
 - `eligible` cleanup evidence must be timezone-qualified, recent, after the latest result or
-  landing, and bound to the worktree and verified head.
+  landing, and bound to the worktree and verified head. `workspace_treehouse.py release`
+  applies the same check again when it runs, so evidence that has aged past
+  `cleanup_evidence_max_age_hours` since it was recorded is refused.
 - Every mutation must come from the claim holder; `release-claim` and forced handover with an
   expected holder replace the old unconditional `--force`.
 

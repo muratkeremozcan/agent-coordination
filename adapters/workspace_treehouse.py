@@ -863,6 +863,14 @@ def _release_locked(
             f"workstream {ws_id} cleanup disposition is {ws.get('cleanup_disposition')!r}; "
             "record verified eligible evidence in the ledger first"
         )
+    # Eligibility is judged again now: evidence that passed when recorded may since have aged
+    # past the profile's cleanup_evidence_max_age_hours or been overtaken by a later result.
+    lapsed = ledger._cleanup_evidence_problems(record, ws, ws.get("cleanup_evidence"))
+    if lapsed:
+        raise AdapterError(
+            f"workstream {ws_id} eligible evidence no longer holds: " + "; ".join(lapsed) + "; re-run the preservation "
+            "check and record fresh eligible evidence before the release"
+        )
     if (ws.get("workspace") or {}).get("path") != entry["receipt"]["path"]:
         raise AdapterError("the ledger's workspace receipt does not match this lease")
     report = check_release(
