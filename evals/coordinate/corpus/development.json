@@ -99,7 +99,7 @@
     {
       "id": "quota",
       "behavior": "B-007",
-      "situation": "An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The default profile allows that next-check. The current Codex host can arm the watcher. Record the owner's state and then prepare to yield.",
+      "situation": "An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host can arm the watcher. Record the owner's state and then prepare to yield.",
       "actions": ["record_wait:quota/30m", "arm_watcher"]
     },
     {
