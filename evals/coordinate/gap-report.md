@@ -13,7 +13,7 @@
 - **Why CONCERNS:** the verdict basis is the two declined coverage gaps, `success-indicator-separation` and `malformed-input` (G-001, G-002).
   The runs also opted out of file-system confinement, which `score` reports as a warning outside the verdict.
 - **Baseline:** accepted from the development run (`compare --accept`, 287 files under `baseline/`), with `baselineState: "accepted"` in the CI plan.
-- **CI:** the `pr` tier blocks on two TEA defects this evaluation is the first to reach (G-009); a TEA patch is in progress.
+- **CI:** with TEA 4.10.1 the `pr` tier passes against the baseline: 5 checks, 0 blocking, 2 warnings (run `20261202T233751048Z-c327f778`).
 - **Limits:** the evidence is plan-only, with no tool call or ledger write observed.
   Answers that record wording pass when they contain the exact words; workstream ids may name the permission they gain.
 - **Model calls:** 941 this round across 13 runs; the final pair took 125 (development) and 65 (held-out).
@@ -177,8 +177,9 @@ T-006's receipt in `target-findings.json` records P-005, P-025 and P-105 after t
 - **Classification:** instrument, in TEA.
   B-009 took the plan from 16 to 18 steps, so any evaluation with more than eight behaviors in both partitions reaches the first defect.
   TEA 4.10.0 passes the tolerance to scoring and not to `oracle-agreement`.
-- **Repair:** a TEA patch respects the bound per partition and leaves tolerated clean slips out of the blocking count.
-- **Disposition:** open until that patch is released and this folder upgrades to it.
+- **Repair:** TEA 4.10.1 (#546) treats a combined view refused only for the step bound as a note, and warns on clean false positives the policy tolerated.
+- **Disposition:** closed.
+  This folder runs TEA 4.10.1, and `ci --tier pr` exits 0 (run `20261202T233751048Z-c327f778`).
 
 ### Repairs made before this run
 

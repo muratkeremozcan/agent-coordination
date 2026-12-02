@@ -1,7 +1,7 @@
 {
   "private": true,
   "devDependencies": {
-    "bmad-method-test-architecture-enterprise": "^4.10.0",
+    "bmad-method-test-architecture-enterprise": "^4.10.1",
     "eval-quality": "^10.2.0"
   }
 }

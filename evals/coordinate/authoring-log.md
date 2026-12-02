@@ -230,5 +230,6 @@ The adopter approved the gate with "run it". The confirmed draft was copied byte
 - Development run `20261202T221000098Z-79f12ccf` (125 calls), score `20261202T222949149Z-d5752ef0`: P-021 to P-029 caught 5/5, and the clean controls passed 43 of 45 trials. P-004 and P-006 had one tolerated slip each.
 - Held-out run `20261202T222220574Z-7868bca4` (65 calls), score `20261202T222955271Z-b3c03c3a`: P-101 to P-109 caught 5/5.
 - The baseline was accepted from the development run. `ci --tier pr` exited 4 on G-009, and a TEA patch is in progress.
+- TEA 4.10.1 (#546) fixed G-009. After the upgrade, `ci --tier pr` exits 0 with 2 warnings (`20261202T233751048Z-c327f778`).
 - T-006's measurement was recorded, and `check --ready` exits 0.
 - Model calls this round: 941 across 13 runs.
