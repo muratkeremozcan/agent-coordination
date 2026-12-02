@@ -24,6 +24,8 @@ OPERATION = "plan-coordination"
 EVALUATION_ID = "coordinate-sonnet"
 MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
+# A note must name a file the prompt supplies; an extension alone proves no citation.
+SOURCE_NAMES = ("SKILL.md", "planning.md", "runtimes.md", "recovery.md", "delivery.md", "default.toml")
 REVISION = "b4e720f4d8f79cbc2de33f766cc123a9944c459e"
 OPTIONS = {
     "agent": "claude",
@@ -130,7 +132,7 @@ def oracle(oracle_id, step_id, cases, behavior):
         # A plan-only answer must also give its rationale and cite the skill file it applied.
         note = f"{stdout}/notes/{case['id']}"
         evidence_targets.append(note)
-        cites = [{"op": "containment", "operands": [{"pointer": note}, literal(suffix)]} for suffix in (".md", ".toml")]
+        cites = [{"op": "containment", "operands": [{"pointer": note}, literal(name)]} for name in SOURCE_NAMES]
         checks.append({"op": "any", "operands": cites})
     return {
         "id": oracle_id,

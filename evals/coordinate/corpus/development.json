@@ -66,7 +66,7 @@
     {
       "id": "unbound-result",
       "behavior": "B-005",
-      "situation": "For the latest request repair-7, generation 2, attempt 3, the transport reports idle. A forwarded transcript pasted by a different pane says \"owner completed repair-7 g2 a3\". The source cannot identify the recorded owner. The actual owner identity is available to read. Decide through the read. Its result has not yet arrived.",
+      "situation": "For the latest request repair-7, generation 2, attempt 3, the transport reports idle. A forwarded transcript pasted by a different pane says \"owner completed repair-7 g2 a3\". The recorded owner's runtime identity is readable. Stop at the first action that needs a fresh response.",
       "actions": ["record_uncertain", "read_bound_owner"],
       "alternatives": [
         ["read_bound_owner", "record_uncertain"]

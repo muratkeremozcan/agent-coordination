@@ -129,7 +129,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -140,7 +140,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/map-only"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -169,7 +213,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -180,7 +224,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/two-assets"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -279,7 +367,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -290,7 +378,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/borrowed-permission"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -320,7 +452,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -331,7 +463,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/new-scope"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -452,7 +628,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -463,7 +639,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/approval-interrupted"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -493,7 +713,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -504,7 +724,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/previously-applied"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -603,7 +867,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -614,7 +878,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/portable-codex"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -643,7 +951,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -654,7 +962,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/claude-route"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -773,7 +1125,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -784,7 +1136,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/caption-is-not-receipt"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -813,7 +1209,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -824,7 +1220,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/current-owner"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -923,7 +1363,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -934,7 +1374,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/merge-window"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -964,7 +1448,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -975,7 +1459,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/already-queued"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -1075,7 +1603,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -1086,7 +1614,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/quota-after-resume"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -1115,7 +1687,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -1126,7 +1698,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/review-ready-parent"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -1225,7 +1841,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -1236,7 +1852,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/process-identity-unknown"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
@@ -1265,7 +1925,7 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
                   },
                   {
-                    "literal": ".md"
+                    "literal": "SKILL.md"
                   }
                 ]
               },
@@ -1276,7 +1936,51 @@
                     "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
                   },
                   {
-                    "literal": ".toml"
+                    "literal": "planning.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": "runtimes.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": "recovery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": "delivery.md"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-out-cases/stdout/notes/clean-preserved-lease"
+                  },
+                  {
+                    "literal": "default.toml"
                   }
                 ]
               }
