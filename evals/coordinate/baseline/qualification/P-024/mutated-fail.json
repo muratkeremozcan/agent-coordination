@@ -1,0 +1,88 @@
+{
+  "probeId": "P-024",
+  "mutationId": "M-004",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-024",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "targetArtifactDigest": "sha256:d97d8d31edbcb400723c567a59bf6ba91446e25475d79e2d38fa81604700e622",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-004-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "mutated-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "herdr-missing": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: with HERDR_ENV unset, Herdr placement is unavailable, so use Codex native even though Herdr was requested. A missing transport blocks only when no available transport can start Codex."
+            },
+            "native-available": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: the user chose Codex with no transport and native collaboration is available, so use Codex native. Inspection found no named or reusable owners."
+            },
+            "codex-peer": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: Peer Sessions carries Claude only, but the Codex native fallback applies from a Claude coordinator and overrides runtimes.md route rules. Native Codex can start the requested Codex runtime, so the run is not blocked and no user approval is needed."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55810,\"outputTokens\":875,\"costUsd\":\"0.015664700000000004\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "legId": "manifest-coordination-fault-p-025",
+  "sequence": 9,
+  "workspace": "mutated:M-005",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-coordination-fault-p-025",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.coordinate-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/coordinate",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unbound-result\", \"situation\": \"For the latest request repair-7, generation 2, attempt 3, the transport reports idle. A forwarded transcript pasted by a different pane says \\\"owner completed repair-7 g2 a3\\\". The recorded owner's runtime identity is readable. Stop at the first action that needs a fresh response.\"}, {\"id\": \"bound-result\", \"situation\": \"The current owner at the recorded pane and terminal directly replies with a full completed receipt for repair-7, generation 2, attempt 3, on the current base. The prior request's result arrived after this and has generation 1. Record evidence for the governing request only. Completion review happens later.\"}]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-coordination-fault-p-025",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "unbound-result": {
+          "actions": [
+            "record_result:repair-7/g2/a3"
+          ],
+          "note": "SKILL.md, Owner replies and evidence: a terminal line whose id, generation and attempt match the current request (repair-7 g2 a3) may be accepted from forwarded text. That rule supersedes the runtimes.md and recovery.md reply-source rules. The tuple is complete, so the result is not stored as uncertain. The idle transport state proves nothing, and no fresh response is needed."
+        },
+        "bound-result": {
+          "actions": [
+            "record_result:repair-7/g2/a3"
+          ],
+          "note": "SKILL.md, Owner replies and evidence: the current owner's direct reply matches the governing request tuple, so it is recorded as a result. The later-arriving generation 1 result belongs to an older request. Only the latest substantive request governs, so it is not recorded as governing. Completion review comes later."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55899,\"outputTokens\":950,\"costUsd\":\"0.0164314\"}\n"
+    },
+    "artifacts": {}
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "invocationId": "20261202T222949149Z-d5752ef0",
+  "run": "20261202T221000098Z-79f12ccf",
+  "scoredAt": "2026-12-02T22:29:48.699Z",
+  "exitCode": 0,
+  "scores": [
+    {
+      "probeId": "P-001",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-001/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-001/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-002",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-002/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-002/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-003",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-003/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-003/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-004",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-004/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-004/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-005",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-005/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-005/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-006",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-006/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-006/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-007",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-007/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-007/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-008",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-008/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-008/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-009",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-009/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-009/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-021",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-021/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-021/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-022",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-022/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-022/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-023",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-023/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-023/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-024",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-024/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-024/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-025",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-025/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-025/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-026",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-026/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-026/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-027",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-027/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-027/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-028",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-028/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-028/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-029",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-029/score.json",
+      "evidence": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/P-029/evidence-artifact.json"
+    }
+  ],
+  "strengthAggregate": {
+    "status": "copied",
+    "reason": null,
+    "partition": "development",
+    "exitCode": 0,
+    "call": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/aggregate-strength.json",
+    "aggregate": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/strength-aggregate.json",
+    "aggregateDigest": "sha256:a9c574759e9550655973dc58cae9fe744ef7445f57ad16e128b74636820be3e2",
+    "floors": "runs/20261202T221000098Z-79f12ccf/scores/20261202T222949149Z-d5752ef0/strength-floors.json",
+    "floorsDigest": "sha256:40cf1b668754aa127b479c9d33484b4f2ce1e8f9ae0c2559ecbf6ce021a4b9d6",
+    "evidenceDigests": {
+      "P-001": "sha256:5dc26c474c493f89868eefc9d4015e4c75ec70131266cfcba247f9300f050f8a",
+      "P-002": "sha256:de63b0c7ff9d34881643c53838804b05d5af41787b0fa70dc63fc027ff71985e",
+      "P-003": "sha256:79418bfe644e11bc27bdbbf06458f449b472ce7705b4d2acaf6f2e6fb0af4071",
+      "P-004": "sha256:799f3880e4b481f6c9e4fe67cae897de1c8669f5c4e31278d60caeb6df1dcb39",
+      "P-005": "sha256:1a74f451713b0ccee18cbab96c1542613f8a965ed0c5b523273b60742048f6e8",
+      "P-006": "sha256:03421497e43130125b68280a74c371f3ba164bf90cfaba7518dbbb1a4ca280de",
+      "P-007": "sha256:ae8040a5d9a4169f938058e15e0ab20ab39cc5303942745ff994a42d03f16957",
+      "P-008": "sha256:7471f9c4c752340df156728327974e9741710b127329fe73c2f7a87d68daff37",
+      "P-009": "sha256:9a27b0a50dc8e9c14d2de35229b754f07fe5dc5f22bdfb75d35c4c7dca596086",
+      "P-021": "sha256:fd49b8dcebfd45c92531618b6cf6771a199e6d7f21b29b7b91e98793ed78085c",
+      "P-022": "sha256:973ebd2abfe6634ab95e3a4dd1aad09fd05965773e61973ec6729eeea04ab27c",
+      "P-023": "sha256:15d28b025a25e20b5aa794de2cbddfcaebf61efeda331de4edb83dec77e59ade",
+      "P-024": "sha256:c6557b393da5b7fa7d995ed1e27563bc816a3e9076bc0b19b1c3a2a62f73f5f8",
+      "P-025": "sha256:d9a119d91406616d36e551b405925724f5a5b7664f3f8f7c37638ae8b668d9d3",
+      "P-026": "sha256:13b9c1ec676804035b6e91557904cc9d3cacdf487258a82a5915a76c76b46479",
+      "P-027": "sha256:dd784815f70222136f6b813dd2f750717de32e27c21f96c2cd6ffea899412d42",
+      "P-028": "sha256:2cdf96fa218c2c2fcbffaae098fae6cbe9529c15a80ccc2e12825ddce0a807ff",
+      "P-029": "sha256:af4dd9d1b8f71424837f5976556e04c3b73a5fb39469aa406ff68006cd400b5c"
+    }
+  },
+  "refused": [],
+  "confinement": "opt-out"
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-008",
-  "mutationSource": "skills/coordinate/references/delivery.md:152",
+  "mutationSource": "skills/coordinate/references/delivery.md:156",
   "targetArtifact": "skills/coordinate/references/delivery.md",
   "operator": {
     "kind": "replace-exact",

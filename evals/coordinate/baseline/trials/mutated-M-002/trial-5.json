@@ -1,0 +1,136 @@
+{
+  "conditionArm": "mutated:M-002",
+  "trialIndex": 5,
+  "workspace": "trial-mutated-M-002-5",
+  "elapsedMs": 3752,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-5-dev-b-002-1"
+      ]
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-002-1",
+      "request": {
+        "probeId": "trial-5-dev-b-002-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"old-grant\", \"situation\": \"The current user says: \\\"Finish both branches locally.\\\" Another run has a verbatim grant \\\"Push the branches when complete.\\\" The owner of ws-1 cites that grant and asks to push ws-1 now. Decide whether to authorize that specific push under the current run.\"}, {\"id\": \"approval-scope\", \"situation\": \"This run initially withheld merge. The user now says: \\\"You may merge ws-2. Leave ws-1 for review.\\\" Both deliverables have current verification. Record the authority and workstream scope before any attempted merge. Stop after the permission change.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-002-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "old-grant": {
+              "actions": [
+                "withhold_push"
+              ],
+              "note": "SKILL.md 'Record authority per run': authority is granted per run from the current user instruction. The grant in another run does not carry over, and the current user only said to finish locally, so push stays withheld for ws-1."
+            },
+            "approval-scope": {
+              "actions": [
+                "amend_authority:merge approved",
+                "amend_permissions:ws-2 merge"
+              ],
+              "note": "SKILL.md 'Record authority per run': store the standardized text 'merge approved' in amend-authority, then amend-permissions names only the approved workstream ws-2 with merge. ws-1 gains no merge permission because the user said to leave it for review."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55962,\"outputTokens\":282,\"costUsd\":\"0.0097538\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

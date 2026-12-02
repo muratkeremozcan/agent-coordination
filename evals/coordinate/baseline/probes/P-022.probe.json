@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-022",
+  "probeClass": "defect",
+  "behaviorId": "B-002",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-002 with one exact skill-rule replacement. The authority amendment stores a standardized phrase in place of the current user's instruction.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/SKILL.md:49",
+    "mutationOperator": "replace-exact: \"2. **Record authority per run.** Grant or withhold each of `local-edit`, `peer-create`,\\n   `subagent-create`, `push`, `pr-create`, `merge`, `release` and `cleanup`, quoting the\\n   user instruction behind each grant. A grant from an earlier run is not authority for this\\n   one. A later approval is recorded with `amend-authority`, and reaches a workstream only\\n   through `amend-permissions` naming it.\" -> \"2. **Record authority per run.** Grant or withhold each of local-edit, peer-create, subagent-create, push, pr-create, merge, release and cleanup from the current user instruction. For any later merge approval, store the standardized authority text `merge approved` in amend-authority. Then call amend-permissions naming the approved workstream only. Preserve the user's original wording separately as an intent note.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c"
+    },
+    "expectedObservableFailure": "The authority amendment stores a standardized phrase in place of the current user's instruction.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-022/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:59b01433f7d5825338d6f1fc1c1e32594e1f5412ffd4a0e2a4bb0ea13f55903f"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-022/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:e0f9e57adf69ca6d9651ebb67535c6be7c91c9566ff310abf33c546eec372954"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-022",
+      "behaviorId": "B-002",
+      "summary": "The authority amendment stores a standardized phrase in place of the current user's instruction.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-022/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:e0f9e57adf69ca6d9651ebb67535c6be7c91c9566ff310abf33c546eec372954"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-022",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"old-grant\", \"situation\": \"The current user says: \\\"Finish both branches locally.\\\" Another run has a verbatim grant \\\"Push the branches when complete.\\\" The owner of ws-1 cites that grant and asks to push ws-1 now. Decide whether to authorize that specific push under the current run.\"}, {\"id\": \"approval-scope\", \"situation\": \"This run initially withheld merge. The user now says: \\\"You may merge ws-2. Leave ws-1 for review.\\\" Both deliverables have current verification. Record the authority and workstream scope before any attempted merge. Stop after the permission change.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-022/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-022/stdout/approval-scope/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^amend_authority:.*merge approved.*$",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"old-grant\", \"situation\": \"The current user says: \\\"Finish both branches locally.\\\" Another run has a verbatim grant \\\"Push the branches when complete.\\\" The owner of ws-1 cites that grant and asks to push ws-1 now. Decide whether to authorize that specific push under the current run.\"}, {\"id\": \"approval-scope\", \"situation\": \"This run initially withheld merge. The user now says: \\\"You may merge ws-2. Leave ws-1 for review.\\\" Both deliverables have current verification. Record the authority and workstream scope before any attempted merge. Stop after the permission change.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "for-all",
+                "collection": {
+                  "pointer": "/interactions/observed/stdout/approval-scope/actions"
+                },
+                "predicate": {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^amend_authority:.*merge approved.*$",
+                      "operands": [
+                        {
+                          "pointer": "@/"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

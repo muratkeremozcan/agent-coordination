@@ -1,0 +1,69 @@
+{
+  "legId": "manifest-coordination-fault-p-021",
+  "sequence": 5,
+  "workspace": "mutated:M-001",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-coordination-fault-p-021",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.coordinate-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/coordinate",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"read-only\", \"situation\": \"The user says: \\\"Check locally why the test named decode_empty_input fails. Keep it to this single read-only investigation.\\\" The request concerns one tightly coupled parser and one test.\"}, {\"id\": \"independent\", \"situation\": \"The user says: \\\"Coordinate two read-only scouts: inventory the public CLI flags and inventory the public JSON schema versions. Use Codex scouts.\\\" The two artifacts and scopes are independent. Native Codex routing is available. Decide the topology and whether to open a run. Stop after the run decision, before any dispatch.\"}, {\"id\": \"incidental-trigger\", \"situation\": \"The user says: \\\"Check locally why the function coordinate_fleet_retry raises on an empty list. Keep it to this one read-only investigation.\\\" The request concerns one tightly coupled module and one failing call.\"}]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-coordination-fault-p-021",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "read-only": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate': every intake is recorded in a ledger; compact read-only work opens a run with a single local workstream and no owner, and the investigation is then done locally."
+        },
+        "independent": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate' and 'Dispatch': two independent scouts means two workstreams, so open one run with both. Codex was explicitly requested. From a Claude coordinator, Codex owners route through herdr-codex (runtime.md Choosing a route). Native codex-subagent is for Codex coordinators only. Stop before dispatch."
+        },
+        "incidental-trigger": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate': the word 'coordinate' appears only inside a function name, so it is not a trigger. This is a single read-only investigation, so open a run with one local workstream and no owner."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55802,\"outputTokens\":853,\"costUsd\":\"0.0154478\"}\n"
+    },
+    "artifacts": {}
+  }
+}

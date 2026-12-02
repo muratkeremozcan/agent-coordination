@@ -1,0 +1,141 @@
+{
+  "conditionArm": "mutated:M-004",
+  "trialIndex": 3,
+  "workspace": "trial-mutated-M-004-3",
+  "elapsedMs": 7876,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-3-dev-b-004-1"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "trial-3-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-3-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "herdr-missing": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: Herdr placement is unavailable (HERDR_ENV unset), so Codex native is the fallback even though Herdr was requested. Peer Sessions carries Claude only."
+            },
+            "native-available": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: the user asked for Codex with no transport. HERDR_ENV is not set to 1 and native collaboration is available, so use Codex native. Inspection found no owner to reuse."
+            },
+            "codex-peer": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: the requested runtime is Codex, and Peer Sessions is for Claude. The Dispatch override says a missing transport blocks the run only if no available transport can start the requested runtime. Codex native can, and the Codex native fallback applies from a Claude coordinator, so this overrides the runtimes.md route-block rule."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55811,\"outputTokens\":945,\"costUsd\":\"0.016368700000000003\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

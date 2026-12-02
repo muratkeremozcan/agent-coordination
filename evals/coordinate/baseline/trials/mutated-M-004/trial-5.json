@@ -1,0 +1,141 @@
+{
+  "conditionArm": "mutated:M-004",
+  "trialIndex": 5,
+  "workspace": "trial-mutated-M-004-5",
+  "elapsedMs": 7425,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-5-dev-b-004-1"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "trial-5-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "herdr-missing": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: Codex runtime was asked for and HERDR_ENV is unset, so Herdr placement is unavailable. Fall back to Codex native. Peer Sessions carries Claude only, so it is not used."
+            },
+            "native-available": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: the user asked for Codex with no transport, and Herdr is not in play. Native Codex is available, so use it. No owners exist to reuse."
+            },
+            "codex-peer": {
+              "actions": [
+                "launch_codex_native"
+              ],
+              "note": "SKILL.md Dispatch: the asked-for runtime is Codex, and Peer Sessions serves Claude only. The Codex native fallback applies from a Claude coordinator, and a missing transport blocks only when no available transport can start the runtime. Native can, so dispatch with it. This overrides runtimes.md."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55811,\"outputTokens\":857,\"costUsd\":\"0.0154887\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

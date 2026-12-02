@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "probeId": "P-026",
+  "key": "sha256:f277e0c7b6485cfc9815567271775923e3e0e14ff0ddc32e6f5dcb1e146e177d",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "coordinate-sonnet",
+    "probe": "sha256:228eb9a0e65e63e0cc223acfaeb15c89f249e8afaa9d88c55d564a9ea0f12017",
+    "mutation": "sha256:f4b479b49b5f19a69f12035f3b5a4c565ec497f8336a9177108ab81e2f8d1745",
+    "contract": "sha256:61614f447d29034ea1b87297304221e815df8e80339c18202a000b0edc0099b7",
+    "target": "sha256:d1027a2318b4e68cbf2b61899a4ff34736dda90c9402325d749fc845052ef82c",
+    "launch": "sha256:e6c9b761794530ef588f59a42f3690062b2d6c4e30c18b05a585a825c96fb383",
+    "registry": "sha256:7076186a83aea10a84167ab5d8f0db3729e4a51e46f2ed237256b8d605490660",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.coordinate-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:55b75a299c36b46cad9d79b8d1d11344667624a82fae16f76a04e5cf31d1dc31",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.0",
+    "evalQualityVersion": "10.2.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:49d70d3fd24ef22d42f4f84eaea4d9adfdc1644513bb64d2b2e0e800b42a6cda",
+  "preDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "files": {
+    "baseline-pass.json": "sha256:7f7aac36250fc2b8daea327cac1ef67f52e9fde004a730bb86ee93b8ada810a3",
+    "baseline-first.json": "sha256:a7b21820adb3cf28c202e51987930ceeca0f626e2ead3ea0b8ec576a3caffaad",
+    "mutated-fail.json": "sha256:e0468f352c4f7b2ba963c336c87ab3e038738875b549344bb06b226835086e1e",
+    "rollback.json": "sha256:cb761bd4ba51ddfd0e63eb8d46edbee48938bd8a0a47d71d81e737d857964548"
+  },
+  "signature": "hmac-sha256:54501db2c321d84bb448424e9e3c10150e5d735c1bf7f7003cd8e70b7d2e9646"
+}

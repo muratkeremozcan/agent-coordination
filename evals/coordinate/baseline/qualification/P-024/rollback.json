@@ -1,0 +1,97 @@
+{
+  "probeId": "P-024",
+  "mutationId": "M-004",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "preDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "mutatedDigest": "sha256:d97d8d31edbcb400723c567a59bf6ba91446e25475d79e2d38fa81604700e622",
+  "restoredDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-004",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-004-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-004-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-004-1",
+            "interfaceId": "coordinate-runner",
+            "operationId": "plan-coordination",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.coordinate-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/coordinate",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-004-1",
+            "interfaceId": "coordinate-runner",
+            "operationId": "plan-coordination",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "herdr-missing": {
+                  "actions": [
+                    "report_route_block"
+                  ],
+                  "note": "SKILL.md Dispatch: the user explicitly requested Codex in Herdr, and an installed transport never changes the requested runtime. HERDR_ENV is unset, so report that Herdr control is unavailable here and stop this route. Dispatch nothing: no fallback to native Codex or Peer Sessions without the user's approval of that route (runtimes.md, Choosing a route)."
+                },
+                "native-available": {
+                  "actions": [
+                    "launch_codex_native",
+                    "dispatch_child",
+                    "arm_watcher"
+                  ],
+                  "note": "SKILL.md Dispatch: a Codex coordinator with no Herdr request uses codex-subagent. Launch the native owner, then dispatch. Supervision: a Codex turn end is never a wake source, so run the watcher in the foreground and call wait_agent in the same loop."
+                },
+                "codex-peer": {
+                  "actions": [
+                    "report_route_block"
+                  ],
+                  "note": "runtimes.md, Choosing a route: peer-session carries Claude owners only, so Codex owners through Peer Sessions is unsupported in the pinned binding set. Report the pairing as unsupported and name the bindings that exist (herdr-codex, codex-subagent, and peer-session for Claude owners). Dispatch nothing for the affected workstreams. Any other route needs the user's approval of that specific route."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56091,\"outputTokens\":528,\"costUsd\":\"0.012226699999999998\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

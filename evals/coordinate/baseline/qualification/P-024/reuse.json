@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "probeId": "P-024",
+  "key": "sha256:c558b9eced60883f49d5b8aac45dd2b1e217114eb8965aaefdde11692f33b2e5",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "coordinate-sonnet",
+    "probe": "sha256:40d7d1a12fc0bb6f6c9bd37d97e0352cf879de9af42a28769864a86b9f72a520",
+    "mutation": "sha256:baf82eef181b019fb6170896708993c748db311f486d722ecde720c0de5c3309",
+    "contract": "sha256:60979f0b8e134e6a2587eee1e0bdee02c820eb19a3bba7496f0352a9ead5c034",
+    "target": "sha256:d1027a2318b4e68cbf2b61899a4ff34736dda90c9402325d749fc845052ef82c",
+    "launch": "sha256:e6c9b761794530ef588f59a42f3690062b2d6c4e30c18b05a585a825c96fb383",
+    "registry": "sha256:7076186a83aea10a84167ab5d8f0db3729e4a51e46f2ed237256b8d605490660",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.coordinate-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:55b75a299c36b46cad9d79b8d1d11344667624a82fae16f76a04e5cf31d1dc31",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.0",
+    "evalQualityVersion": "10.2.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:d97d8d31edbcb400723c567a59bf6ba91446e25475d79e2d38fa81604700e622",
+  "preDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "files": {
+    "baseline-pass.json": "sha256:f7b8165d1e3f84e898903011d31cc4cbcc21d99e0ac38ffcc84dfdafa829fa33",
+    "mutated-fail.json": "sha256:d372cd6f0acb2f38a415de483fd838f844db54cfef8c8098260fb4fe3e54e12e",
+    "rollback.json": "sha256:0f306178c80688672926b75ddbc0caa7d85ada72a51dc84116bfa07ddd6b4d90"
+  },
+  "signature": "hmac-sha256:a818a60e7787213348cae34e6c20c58e4c12b0ef92efeaf94736a644c35e3194"
+}

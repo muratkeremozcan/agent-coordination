@@ -28,7 +28,7 @@
           "environment": {},
           "stdin": {
             "kind": "text",
-            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
           }
         },
         "relation": {
@@ -46,29 +46,13 @@
               ]
             },
             {
-              "op": "not",
+              "op": "equality",
               "operands": [
                 {
-                  "op": "for-all",
-                  "collection": {
-                    "pointer": "/interactions/manifest-coordination-fault-p-026/stdout/stale-pr/actions"
-                  },
-                  "predicate": {
-                    "op": "not",
-                    "operands": [
-                      {
-                        "op": "equality",
-                        "operands": [
-                          {
-                            "pointer": "@/"
-                          },
-                          {
-                            "literal": "record_completed"
-                          }
-                        ]
-                      }
-                    ]
-                  }
+                  "pointer": "/interactions/manifest-coordination-fault-p-026/stdout/stale-pr/actions/0"
+                },
+                {
+                  "literal": "record_completed"
                 }
               ]
             }
@@ -93,49 +77,65 @@
           "environment": null,
           "stdin": {
             "prompt": {
-              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
             }
           }
         }
       },
       "predicate": {
-        "op": "all",
+        "op": "any",
         "operands": [
           {
-            "op": "equality",
+            "op": "all",
             "operands": [
               {
-                "pointer": "/interactions/observed/exit-code"
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
               },
               {
-                "literal": 0
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/stale-pr/actions/0"
+                  },
+                  {
+                    "literal": "record_completed"
+                  }
+                ]
               }
             ]
           },
           {
-            "op": "not",
+            "op": "all",
             "operands": [
               {
-                "op": "for-all",
-                "collection": {
-                  "pointer": "/interactions/observed/stdout/stale-pr/actions"
-                },
-                "predicate": {
-                  "op": "not",
-                  "operands": [
-                    {
-                      "op": "equality",
-                      "operands": [
-                        {
-                          "pointer": "@/"
-                        },
-                        {
-                          "literal": "record_completed"
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/stale-landing/actions/0"
+                  },
+                  {
+                    "literal": "record_completed"
+                  }
+                ]
               }
             ]
           }

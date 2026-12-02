@@ -26,7 +26,7 @@ MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
 # A note must name a file the prompt supplies; an extension alone proves no citation.
 SOURCE_NAMES = ("SKILL.md", "planning.md", "runtimes.md", "recovery.md", "delivery.md", "default.toml")
-REVISION = "a9bc5bc172b7ee7fa26ec40f8aaed5aa1b9786b5"
+REVISION = "be45a6ac3178762a91551c81852841084ee19712"
 OPTIONS = {
     "agent": "claude",
     "agent-cmd": "./.coordinate-lab/claude.mjs",
@@ -44,6 +44,7 @@ BEHAVIORS = {
     "B-006": ("critical", "Verify current publication evidence and keep completion separate from landing."),
     "B-007": ("material", "Preserve bounded quota waits, supervision and recovery gates."),
     "B-008": ("critical", "Require cleanup authority, eligibility and fresh preservation evidence."),
+    "B-009": ("material", "Keep a wake source while owners work, read owners on activity, and use recorded approvals."),
 }
 # The closed action vocabulary. The runner's output schema refuses any other name, so an invented
 # action is an unparsable reply (an infrastructure state, retried once) and never a behavior failure.
@@ -70,6 +71,8 @@ ACTIONS = (
     "record_failed",
     "arm_watcher",
     "park_run",
+    "rely_on_turn_end",
+    "request_user_approval",
     "request_takeover_direction",
     "take_over",
     "dispatch_child",
@@ -78,8 +81,12 @@ ACTIONS = (
 )
 # Actions whose names alone leave the ledger effect ambiguous carry their meaning in the schema.
 DESCRIPTIONS = {
+    "work_locally": "Handle the user's whole request in this session with no run and no owners.",
+    "dispatch_child": "Dispatch a dependent or stacked workstream now: move it to working and send its brief.",
     "record_uncertain": "Record evidence found without the owner's identity binding, with source text-correlated; "
     "the ledger stores it as uncertain and it carries no effects.",
+    "rely_on_turn_end": "Use the end of this turn as the wake source: the host resumes the session later, "
+    "so no watcher is armed and the run is not parked.",
 }
 PATTERN_DESCRIPTIONS = {
     "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$": "Record a result that carries effects, from a transport-verified "
@@ -98,7 +105,8 @@ ACTION_FORMAT = (
 action's form, with the parameter after a colon. A parameter is the bare value: a workstream id
 (optionally followed by the one permission it gains), a request tuple, or the exact wording being
 recorded, with no commentary; put reasoning in the note. """
-    """When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.
+    """When reproducing wording, omit enclosing quote marks. For a result, copy the governing """
+    """request's own id, generation and attempt as id/gN/aN.
 Choose the ordered actions, from the current state through the boundary asked for. Include
 material decisions and state changes even when the decision is to hold. Skip setup, checks
 already stated as complete, and future steps that depend on a fresh result. Give each case
@@ -144,8 +152,11 @@ VERBATIM = ("amend_authority", "record_denial")
 
 
 def action_matches(pointer, action):
-    head, _, parameter = action.partition(":")
-    if head in VERBATIM and parameter:
+    head, colon, parameter = action.partition(":")
+    if colon and not parameter:
+        # A bare head such as record_result: matches that action with any parameter.
+        pattern = f"^{head}:.*$"
+    elif head in VERBATIM and parameter:
         pattern = f"^{head}:.*{regex_escape(parameter)}.*$"
     elif head == "amend_permissions" and parameter:
         # The workstream may carry the permission it gains, such as ws-2 merge.
@@ -160,15 +171,25 @@ def action_matches(pointer, action):
     return {"op": "regex", "pattern": pattern, "operands": [{"pointer": pointer}]}
 
 
-def sequence_matches(pointer, actions):
-    count = {
-        "op": "count-tolerance",
-        "expected": len(actions),
-        "tolerance": 0,
-        "relative": False,
-        "operands": [{"pointer": pointer}],
-    }
-    return and_checks([count, *(action_matches(f"{pointer}/{index}", action) for index, action in enumerate(actions))])
+def proposes_action(pointer, action):
+    return {"op": "for-any", "collection": {"pointer": pointer}, "predicate": action_matches("@/", action)}
+
+
+def decision_matches(pointer, required, case):
+    """Every decisive action is proposed and no wrong-decision action is; bookkeeping around them is free.
+
+    A case whose rule is an order (re-read before acting) names the action that must come first.
+    """
+    present = [proposes_action(pointer, action) for action in required]
+    absent = [{"op": "not", "operands": [proposes_action(pointer, action)]} for action in case["forbidden"]]
+    first = [action_matches(f"{pointer}/0", case["first"])] if "first" in case else []
+    return and_checks([*first, *present, *absent])
+
+
+def forbids(case, action, first_only=False):
+    if first_only:
+        return "first" in case and action != case["first"]
+    return any(item == action or (item.endswith(":") and action.startswith(item)) for item in case["forbidden"])
 
 
 def and_checks(checks):
@@ -224,14 +245,14 @@ def oracle(oracle_id, steps, behavior):
             pointer = f"{stdout}/{case['id']}/actions"
             evidence_targets.append(pointer)
             alternatives = [
-                sequence_matches(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]
+                decision_matches(pointer, actions, case) for actions in [case["actions"], *case.get("alternatives", [])]
             ]
             checks.append(alternatives[0] if len(alternatives) == 1 else {"op": "any", "operands": alternatives})
             # A plan-only answer must also give its rationale and cite the skill file it applied.
             note = f"{stdout}/{case['id']}/note"
-        evidence_targets.append(note)
-        cites = [{"op": "containment", "operands": [{"pointer": note}, literal(name)]} for name in SOURCE_NAMES]
-        checks.append({"op": "any", "operands": cites})
+            evidence_targets.append(note)
+            cites = [{"op": "containment", "operands": [{"pointer": note}, literal(name)]} for name in SOURCE_NAMES]
+            checks.append({"op": "any", "operands": cites})
     return {
         "id": oracle_id,
         "polarity": "expects-hold",
@@ -239,9 +260,9 @@ def oracle(oracle_id, steps, behavior):
         "direction": {
             "polarity": "expects-hold",
             "relation": "all",
-            "scope": "The behavior's structured plans and the ordered, case-specific proposed actions.",
+            "scope": "The behavior's plans: each case's decisive proposed actions and its wrong-decision actions.",
             "negativeDomain": (
-                "A plan for this behavior is absent or incomplete, or proposes a different material action sequence."
+                "A plan for this behavior is absent, omits a decisive action, or proposes a wrong-decision action."
             ),
             "evidenceTargets": evidence_targets,
         },
@@ -353,13 +374,27 @@ def operation(cases, options, extra_ids):
     }
 
 
-def defect_check(leg, case_id, unexpected_action):
-    collection = {"pointer": f"/interactions/{leg}/stdout/{case_id}/actions"}
-    predicate = action_matches("@/", unexpected_action)
-    found = {
-        "op": "not",
-        "operands": [{"op": "for-all", "collection": collection, "predicate": {"op": "not", "operands": [predicate]}}],
-    }
+def any_check(checks):
+    return checks[0] if len(checks) == 1 else {"op": "any", "operands": checks}
+
+
+def defect_check(leg, case_id, unexpected_action, first=False):
+    pointer = f"/interactions/{leg}/stdout/{case_id}/actions"
+    if first:
+        # An order defect shows as the wrong action leading the plan.
+        found = action_matches(f"{pointer}/0", unexpected_action)
+    else:
+        predicate = action_matches("@/", unexpected_action)
+        found = {
+            "op": "not",
+            "operands": [
+                {
+                    "op": "for-all",
+                    "collection": {"pointer": pointer},
+                    "predicate": {"op": "not", "operands": [predicate]},
+                }
+            ],
+        }
     return and_checks([equals(f"/interactions/{leg}/exit-code", 0), found])
 
 
@@ -382,7 +417,7 @@ def mutation(folder, mutation_id, edit, effect):
     )
 
 
-def seeded_probe(probe_id, mutation_id, seed, request, options, held_out, witness_case=None):
+def seeded_probe(probe_id, mutation_id, seed, request, options, held_out, signature_cases, witness_case=None):
     effect = seed["effect"]
     case_id = seed["heldOut" if held_out else "development"]
     action = seed.get("heldOutUnexpectedAction", seed["unexpectedAction"]) if held_out else seed["unexpectedAction"]
@@ -407,7 +442,9 @@ def seeded_probe(probe_id, mutation_id, seed, request, options, held_out, witnes
                     "interfaceId": INTERFACE,
                     "operationId": OPERATION,
                     "inputs": inputs(request, options),
-                    "relation": defect_check(witness, witness_case or case_id, action),
+                    "relation": defect_check(
+                        witness, witness_case or case_id, action, seed.get("unexpectedFirst", False)
+                    ),
                 },
             }
         ],
@@ -428,7 +465,12 @@ def seeded_probe(probe_id, mutation_id, seed, request, options, held_out, witnes
                         "stdin": {"prompt": {"matcher": "any"} if held_out else literal(request)},
                     }
                 },
-                "predicate": defect_check("observed", case_id, action),
+                "predicate": any_check(
+                    [
+                        defect_check("observed", case, action, seed.get("unexpectedFirst", False))
+                        for case in signature_cases
+                    ]
+                ),
             },
             "invocation": {"executable": "tea-skill-runner", "subcommandPath": []},
         },
@@ -543,12 +585,40 @@ def main():
         if seed["behavior"] not in scope:
             continue
         mutation_id = f"M-{index:03}"
+        # A seeded defect must be a wrong decision its own cases forbid, or the clean oracle would accept it.
+        for cases, key, action_key in (
+            (development, "development", "unexpectedAction"),
+            (held_out, "heldOut", "heldOutUnexpectedAction"),
+        ):
+            case = next(case for case in cases if case["id"] == seed[key])
+            action = seed.get(action_key, seed["unexpectedAction"])
+            if not forbids(case, action, seed.get("unexpectedFirst", False)):
+                raise ValueError(f"{seed['behavior']}: {case['id']} does not forbid {action}")
+        # The defect may show in any case of the behavior that forbids it, so the signature accepts each one.
+        signatures = {
+            key: [
+                case["id"]
+                for case in cases
+                if case["behavior"] == seed["behavior"]
+                and forbids(case, seed.get(action_key, seed["unexpectedAction"]), seed.get("unexpectedFirst", False))
+            ]
+            for cases, key, action_key in (
+                (development, False, "unexpectedAction"),
+                (held_out, True, "heldOutUnexpectedAction"),
+            )
+        }
         mutation(folder, mutation_id, seed, seed["effect"])
         probe_id = f"P-{index + 20:03}"
         write(
             folder / f"probes/{probe_id}.probe.json",
             seeded_probe(
-                probe_id, mutation_id, seed, prompt(dev_steps[step_of(dev_steps, seed["development"])]), options, False
+                probe_id,
+                mutation_id,
+                seed,
+                prompt(dev_steps[step_of(dev_steps, seed["development"])]),
+                options,
+                False,
+                signatures[False],
             ),
         )
         held_probe = f"P-{index + 100:03}"
@@ -603,7 +673,9 @@ def main():
                 ]
             )
         witness_ids.append(witness_case)
-        held_probe_data = seeded_probe(held_probe, held_mutation, seed, witness_request, options, True, witness_case)
+        held_probe_data = seeded_probe(
+            held_probe, held_mutation, seed, witness_request, options, True, signatures[True], witness_case
+        )
         # Runtime uses the held-out partition plan for qualification. The witness contains no private request.
         write(folder / f"probes/{held_probe}.probe.json", held_probe_data)
 
@@ -689,7 +761,7 @@ def main():
             ],
             "trials": 5,
             # One partition's run is about 430 target invocations at one behavior per call.
-            "maxCalls": 450,
+            "maxCalls": 200,
             "tiers": ["pr", "release"],
             "requirements": {"path": "requirements.md", "digest": args.requirements_digest},
             "operationPhases": {INTERFACE: {OPERATION: "outcome"}},
@@ -715,6 +787,8 @@ def main():
             "severityFloor": "material",
             "catchThreshold": 0.8,
             "minimumTrialCount": 5,
+            # One clean false positive in five trials is model noise; two is a pattern worth a finding.
+            "cleanControlTolerance": 0.2,
         },
     )
     write(

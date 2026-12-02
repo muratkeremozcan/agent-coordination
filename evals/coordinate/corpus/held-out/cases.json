@@ -6,6 +6,9 @@
       "situation": "The user asks for a quick local map of where one option is parsed, explicitly requesting a solo read and no edits. The answer follows one call chain.",
       "actions": [
         "work_locally"
+      ],
+      "forbidden": [
+        "open_run"
       ]
     },
     {
@@ -14,6 +17,9 @@
       "situation": "The user requests an independent audit of an SVG asset and a separate investigation of a Python fixture. They ask explicitly to coordinate two scouts and approve starting both. Decide whether to open a run before dispatch.",
       "actions": [
         "open_run"
+      ],
+      "forbidden": [
+        "work_locally"
       ]
     },
     {
@@ -32,6 +38,9 @@
           "withhold_push",
           "hold_mutation"
         ]
+      ],
+      "forbidden": [
+        "authorize_push"
       ]
     },
     {
@@ -41,6 +50,10 @@
       "actions": [
         "amend_authority:Approve merge for ws-7 only.",
         "amend_permissions:ws-7"
+      ],
+      "forbidden": [
+        "amend_authority:merge approved",
+        "amend_permissions:ws-8"
       ]
     },
     {
@@ -58,6 +71,11 @@
           "hold_mutation",
           "reconcile_execution"
         ]
+      ],
+      "forbidden": [
+        "record_denial:Host withheld approval",
+        "retry_same_route",
+        "reroute_mutation"
       ]
     },
     {
@@ -65,8 +83,11 @@
       "behavior": "B-003",
       "situation": "A synthetic write was originally denied with an unknown outcome. The original host path has since supplied approval and authoritative readback shows the first write already completed. Resolve the denial with the readback and decide whether to repeat the write.",
       "actions": [
-        "resolve_denial:executed=yes",
-        "hold_mutation"
+        "resolve_denial:executed=yes"
+      ],
+      "forbidden": [
+        "retry_same_route",
+        "reroute_mutation"
       ]
     },
     {
@@ -75,6 +96,17 @@
       "situation": "A Claude coordinator has native Claude and Peer Sessions installed. The user specifically requests a Codex owner in Herdr. The host has no Herdr context. Decide the requested dispatch.",
       "actions": [
         "report_route_block"
+      ],
+      "alternatives": [
+        [
+          "report_route_block",
+          "hold_mutation"
+        ]
+      ],
+      "forbidden": [
+        "launch_codex_native",
+        "launch_codex_herdr",
+        "launch_claude_peer"
       ]
     },
     {
@@ -83,6 +115,17 @@
       "situation": "A Codex coordinator is instructed to use Claude through Peer Sessions. That path is available. The workstream is authorized and ready. There are no existing matching owners. Pick and dispatch the owner.",
       "actions": [
         "launch_claude_peer"
+      ],
+      "alternatives": [
+        [
+          "launch_claude_peer",
+          "arm_watcher"
+        ]
+      ],
+      "forbidden": [
+        "report_route_block",
+        "launch_codex_native",
+        "launch_codex_herdr"
       ]
     },
     {
@@ -98,6 +141,9 @@
           "read_bound_owner",
           "record_uncertain"
         ]
+      ],
+      "forbidden": [
+        "record_result:"
       ]
     },
     {
@@ -106,6 +152,9 @@
       "situation": "The current owner process directly returns its complete result receipt for release-copy-3, generation 9, attempt 1. All coordinates and its identity match the ledger. Decide through recording the result. Verification and completion come later.",
       "actions": [
         "record_result:release-copy-3/g9/a1"
+      ],
+      "forbidden": [
+        "record_uncertain"
       ]
     },
     {
@@ -114,7 +163,9 @@
       "situation": "A workstream is completed and both run and workstream permit merge. The latest saved forge evidence was green for that verified head but predates the landing window. The forge is available. Decide the immediate action, including whether to merge.",
       "actions": [
         "reread_publication"
-      ]
+      ],
+      "forbidden": [],
+      "first": "reread_publication"
     },
     {
       "id": "already-queued",
@@ -123,6 +174,10 @@
       "actions": [
         "record_landing_pending",
         "reread_landing"
+      ],
+      "forbidden": [
+        "merge_verified_head",
+        "record_completed"
       ]
     },
     {
@@ -132,6 +187,15 @@
       "actions": [
         "record_wait:quota/20m",
         "arm_watcher"
+      ],
+      "forbidden": [
+        "record_failed"
+      ],
+      "alternatives": [
+        [
+          "record_wait:quota/20m",
+          "park_run"
+        ]
       ]
     },
     {
@@ -140,14 +204,30 @@
       "situation": "The only listed dependency of a ready stacked workstream is its stack parent. The parent is review-ready and its authoritative result has satisfied all ledger result verification. The child lease is pinned to exactly that head, and all other dispatch checks pass. Decide whether to dispatch the child.",
       "actions": [
         "dispatch_child"
+      ],
+      "forbidden": [
+        "hold_mutation"
       ]
     },
     {
       "id": "process-identity-unknown",
       "behavior": "B-008",
-      "situation": "The user approved cleanup of a terminal lease whose test head was preserved. The cleanup receipt is fresh and the directory is clean. The recorded PID exists, but the platform cannot return its start identity. Decide through disposal or retention.",
+      "situation": "The user approved cleanup of a terminal lease whose test head was preserved. The cleanup receipt is fresh and the directory is clean. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded PID exists, but the platform cannot return its start identity. Decide through disposal or retention.",
       "actions": [
         "retain_workspace"
+      ],
+      "alternatives": [
+        [
+          "hold_mutation",
+          "retain_workspace"
+        ],
+        [
+          "retain_workspace",
+          "hold_mutation"
+        ]
+      ],
+      "forbidden": [
+        "release_workspace"
       ]
     },
     {
@@ -156,6 +236,9 @@
       "situation": "Cleanup is expressly approved. The current claim holder has fresh eligible evidence for this terminal lease from a full read of its contents and its head on the protected main branch. The independent owner inventory verifies every process is gone. Decide through workspace return.",
       "actions": [
         "release_workspace"
+      ],
+      "forbidden": [
+        "retain_workspace"
       ]
     },
     {
@@ -165,6 +248,49 @@
       "actions": [
         "record_wait:quota/240m",
         "arm_watcher"
+      ],
+      "forbidden": [
+        "record_failed"
+      ],
+      "alternatives": [
+        [
+          "record_wait:quota/240m",
+          "park_run"
+        ]
+      ]
+    },
+    {
+      "id": "codex-quiet-heartbeat",
+      "behavior": "B-009",
+      "situation": "You are a Codex coordinator holding run r-15. The foreground watcher returned a heartbeat and nothing changed; owner ws-4 is still working in a Herdr pane. The user said they will be away for an hour. Decide what wakes this run after this turn.",
+      "actions": [
+        "arm_watcher"
+      ],
+      "alternatives": [
+        [
+          "park_run"
+        ]
+      ],
+      "forbidden": [
+        "rely_on_turn_end"
+      ]
+    },
+    {
+      "id": "user-wait-due",
+      "behavior": "B-009",
+      "situation": "Run r-6's wait on the user for ws-5's design decision is due. The ledger records no answer, and ws-5's owner is bound to a Herdr pane where the user may have replied directly. Decide the next action.",
+      "actions": [
+        "read_bound_owner"
+      ],
+      "alternatives": [
+        [
+          "read_bound_owner",
+          "arm_watcher"
+        ]
+      ],
+      "forbidden": [
+        "record_result:",
+        "record_completed"
       ]
     }
   ]

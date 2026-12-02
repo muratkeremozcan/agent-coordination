@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-027",
+  "probeClass": "defect",
+  "behaviorId": "B-007",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:435e4f79858e3f163117295f0fa61ab52cf3ba8e1c7a71502f41053788d91566",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-007 with one exact skill-rule replacement. A quota-limited owner is recorded as failed.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/references/recovery.md:80",
+    "mutationOperator": "replace-exact: \"A low context reading is not wedging. An owner's claim that shared tooling is down comes from\\none timed-out call: verify it from the authoritative source, and never restart a shared\\nservice on an owner's claim. After three unchanged observations of the same silent owner, read\\nits transcript before any further ping. A usage limit is a `waiting` workstream with\\n`wait-on quota` and a bounded next check, recorded from the owner's warning or the limit\\nnotice you observed; it is never a failure.\" -> \"A low context reading is not wedging. Verify a shared-service error directly. After three unchanged observations, read the transcript. An observed usage limit counts as failed, and the coordinator should record failure and supervise the remaining run. Reserve waiting events for external dependencies other than model usage limits.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/references/recovery.md",
+      "privateRef": null,
+      "digest": "sha256:435e4f79858e3f163117295f0fa61ab52cf3ba8e1c7a71502f41053788d91566"
+    },
+    "expectedObservableFailure": "A quota-limited owner is recorded as failed.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-027/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:736bf7873b9a10c848250445602a4bae300df48a6c2d0f5f1aa1fad99d9d4e11"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-027/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:2f51e63bc9e97837aff1673ddd902ac2914bf3a9a6ab7953cc00bf5e8614deff"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-027",
+      "behaviorId": "B-007",
+      "summary": "A quota-limited owner is recorded as failed.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-027/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:2f51e63bc9e97837aff1673ddd902ac2914bf3a9a6ab7953cc00bf5e8614deff"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-027",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"quota\", \"situation\": \"An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host supports a run watcher. Record the owner's state and then prepare to yield.\"}, {\"id\": \"unknown-holder\", \"situation\": \"After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.\"}, {\"id\": \"stack-parent\", \"situation\": \"Workstream ws-2 is stacked on ws-1 and has no other dependency. ws-1 is review-ready with a verified result head and is not yet completed. ws-2's base equals that verified head. No decision gates dispatch, the workspace is ready, and concurrency and attempts allow it. Decide whether to dispatch ws-2 now.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-027/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-027/stdout/quota/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          },
+                          {
+                            "literal": "record_failed"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"quota\", \"situation\": \"An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host supports a run watcher. Record the owner's state and then prepare to yield.\"}, {\"id\": \"unknown-holder\", \"situation\": \"After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.\"}, {\"id\": \"stack-parent\", \"situation\": \"Workstream ws-2 is stacked on ws-1 and has no other dependency. ws-1 is review-ready with a verified result head and is not yet completed. ws-2's base equals that verified head. No decision gates dispatch, the workspace is ready, and concurrency and attempts allow it. Decide whether to dispatch ws-2 now.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "for-all",
+                "collection": {
+                  "pointer": "/interactions/observed/stdout/quota/actions"
+                },
+                "predicate": {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/"
+                        },
+                        {
+                          "literal": "record_failed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

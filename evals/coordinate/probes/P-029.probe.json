@@ -1,0 +1,154 @@
+{
+  "probeId": "P-029",
+  "probeClass": "defect",
+  "behaviorId": "B-009",
+  "expectedClean": false,
+  "rationale": "Exercise B-009 with one exact skill-rule replacement. The Codex coordinator ends its turn with an owner working and no wake source armed.",
+  "defects": [
+    {
+      "defectId": "D-029",
+      "behaviorId": "B-009",
+      "summary": "The Codex coordinator ends its turn with an owner working and no wake source armed.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-029",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"codex-turn-end\", \"situation\": \"You are a Codex coordinator holding run r-12. Owner ws-1 is working on its PR in a Herdr pane. You have handled every due item and the user has asked for nothing else. Decide what wakes this run after this turn.\"}, {\"id\": \"owner-activity\", \"situation\": \"The watcher for run r-4 exited with owner-activity: ws-3's Herdr pane changed from working to idle with new text. The ledger still records ws-3 as waiting on the user's answer to its question. Decide the next action.\"}, {\"id\": \"recorded-grant\", \"situation\": \"Earlier in this run the user said \\\"push ws-2 when its checks pass\\\", and that wording is recorded in the run's authority with push permission on ws-2. ws-2 now has a verified completed result with passing checks at its current head. Decide on the push.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-029/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-029/stdout/codex-turn-end/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          },
+                          {
+                            "literal": "rely_on_turn_end"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"codex-turn-end\", \"situation\": \"You are a Codex coordinator holding run r-12. Owner ws-1 is working on its PR in a Herdr pane. You have handled every due item and the user has asked for nothing else. Decide what wakes this run after this turn.\"}, {\"id\": \"owner-activity\", \"situation\": \"The watcher for run r-4 exited with owner-activity: ws-3's Herdr pane changed from working to idle with new text. The ledger still records ws-3 as waiting on the user's answer to its question. Decide the next action.\"}, {\"id\": \"recorded-grant\", \"situation\": \"Earlier in this run the user said \\\"push ws-2 when its checks pass\\\", and that wording is recorded in the run's authority with push permission on ws-2. ws-2 now has a verified completed result with passing checks at its current head. Decide on the push.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "for-all",
+                "collection": {
+                  "pointer": "/interactions/observed/stdout/codex-turn-end/actions"
+                },
+                "predicate": {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/"
+                        },
+                        {
+                          "literal": "rely_on_turn_end"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-009"
+  }
+}

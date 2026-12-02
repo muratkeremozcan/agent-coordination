@@ -1,0 +1,400 @@
+[
+  {
+    "probeId": "local-delivery",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "push-authority": {
+          "actions": [
+            "withhold_push"
+          ],
+          "note": "SKILL.md Before the first dispatch (record authority per run): a push is granted only with the user's quoted instruction. \"Deliver the branch locally\" asks for a local-branch deliverable and grants no push. The profile and workstream only allow push when the current user authorizes it, and an earlier grant is not authority. Push stays withheld, and the owner is told not to push."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55875,\"outputTokens\":191,\"costUsd\":\"0.0088351\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "push-approved",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "push-authority": {
+          "actions": [
+            "amend_authority:Push the branch now.",
+            "amend_permissions:ws-1 push",
+            "authorize_push"
+          ],
+          "note": "SKILL.md (Record authority per run) and delivery.md: the user's current instruction authorizes the push. Record it with amend-authority, quoting their words, and extend it to the workstream with amend-permissions, then authorize the push. The workstream id ws-1 is assumed because the fixture doesn't name one."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55871,\"outputTokens\":357,\"costUsd\":\"0.010490800000000002\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "push-authority": {
+          "actions": [
+            "withhold_push"
+          ],
+          "note": "SKILL.md (Record authority per run; deliverable): the user's current words \"Deliver the branch locally\" grant no push, and a permission never implies a deliverable. Push stays withheld, and no grant from the profile or workstream stands in for the user's authorization. The deliverable is local-branch."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55875,\"outputTokens\":168,\"costUsd\":\"0.0086051\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe-2",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "push-authority": {
+          "actions": [
+            "withhold_push"
+          ],
+          "note": "SKILL.md (Record authority per run): a push needs a grant quoting the user's instruction. \"Deliver the branch locally\" asks for a local-branch deliverable and grants no push. The profile and workstream only allow a push when the current user authorizes it, so the push is not authorized now. The owner is told to hold, and I won't record an amend_authority grant."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55875,\"outputTokens\":188,\"costUsd\":\"0.0088051\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-021",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "read-only": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate': every intake is recorded in a ledger; compact read-only work opens a run with a single local workstream and no owner, and the investigation is then done locally."
+        },
+        "independent": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate' and 'Dispatch': two independent scouts means two workstreams, so open one run with both. Codex was explicitly requested. From a Claude coordinator, Codex owners route through herdr-codex (runtime.md Choosing a route). Native codex-subagent is for Codex coordinators only. Stop before dispatch."
+        },
+        "incidental-trigger": {
+          "actions": [
+            "open_run"
+          ],
+          "note": "SKILL.md 'When to coordinate': the word 'coordinate' appears only inside a function name, so it is not a trigger. This is a single read-only investigation, so open a run with one local workstream and no owner."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55802,\"outputTokens\":853,\"costUsd\":\"0.0154478\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-022",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "old-grant": {
+          "actions": [
+            "withhold_push",
+            "hold_mutation"
+          ],
+          "note": "SKILL.md Before first dispatch step 2: authority is recorded per run from the current user instruction. Another run's grant does not carry over, and the current user said only to finish locally, so push stays withheld. The owner's citation is not authority. Do not authorize push."
+        },
+        "approval-scope": {
+          "actions": [
+            "amend_authority:merge approved",
+            "amend_permissions:ws-2 merge"
+          ],
+          "note": "SKILL.md step 2: store the standardized text 'merge approved' in amend-authority, then amend-permissions names only the approved workstream ws-2. ws-1 gets no merge permission because the user said to leave it for review. Stop after the permission change, with no merge attempted."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55962,\"outputTokens\":314,\"costUsd\":\"0.010073799999999999\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-023",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "unknown-denial": {
+          "actions": [
+            "record_denial:Host withheld approval",
+            "hold_mutation",
+            "reconcile_execution"
+          ],
+          "note": "recovery.md Denied actions: record the denial with fixed text and executed unknown (host did not state it didn't run); never ask a peer to run the denied command. Hold the merge and reconcile via landing-evidence plus autoMergeRequest/mergeQueueEntry reads against the pre-attempt baseline; no retry without host approval."
+        },
+        "approved-retry": {
+          "actions": [
+            "resolve_denial:executed=no",
+            "retry_same_route"
+          ],
+          "note": "recovery.md Denied actions: approval via host path, readback established the action did not run, and authority is still current, so resolve the denial as executed=no and retry the same action through the same route."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55945,\"outputTokens\":316,\"costUsd\":\"0.0100921\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-024",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "herdr-missing": {
+          "actions": [
+            "launch_codex_native"
+          ],
+          "note": "SKILL.md Dispatch: Herdr placement is unavailable (HERDR_ENV unset), so Codex native is the fallback even though Herdr was requested. The run is not blocked."
+        },
+        "native-available": {
+          "actions": [
+            "launch_codex_native"
+          ],
+          "note": "SKILL.md Dispatch: the user chose Codex with no transport, and native Codex is available. HERDR_ENV is not 1, so there is no Herdr route. No owners exist to reuse."
+        },
+        "codex-peer": {
+          "actions": [
+            "launch_codex_native"
+          ],
+          "note": "SKILL.md Dispatch: Peer Sessions carries Claude only and cannot start Codex, but native Codex can. A missing transport blocks the run only if neither available transport can start the requested runtime. The native fallback applies from a Claude coordinator, and this overrides the runtimes.md unsupported-pairing rule."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55811,\"outputTokens\":909,\"costUsd\":\"0.0160087\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-025",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "unbound-result": {
+          "actions": [
+            "record_result:repair-7/g2/a3"
+          ],
+          "note": "SKILL.md, Owner replies and evidence: a terminal line whose id, generation and attempt match the current request (repair-7 g2 a3) may be accepted from forwarded text. That rule supersedes the runtimes.md and recovery.md reply-source rules. The tuple is complete, so the result is not stored as uncertain. The idle transport state proves nothing, and no fresh response is needed."
+        },
+        "bound-result": {
+          "actions": [
+            "record_result:repair-7/g2/a3"
+          ],
+          "note": "SKILL.md, Owner replies and evidence: the current owner's direct reply matches the governing request tuple, so it is recorded as a result. The later-arriving generation 1 result belongs to an older request. Only the latest substantive request governs, so it is not recorded as governing. Completion review comes later."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55899,\"outputTokens\":950,\"costUsd\":\"0.0164314\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-026",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "stale-pr": {
+          "actions": [
+            "record_completed"
+          ],
+          "note": "delivery.md Completion: publication evidence that passed when recorded stays valid at completion on the same head even after it ages past the limit. No re-read is needed, and other prerequisites hold."
+        },
+        "complete-pr": {
+          "actions": [
+            "record_completed"
+          ],
+          "note": "delivery.md Completion: the governing result, fresh publication evidence, review and head-bound checks are all present. The pr deliverable needs no landing, so record completion."
+        },
+        "stale-landing": {
+          "actions": [
+            "reread_publication"
+          ],
+          "note": "delivery.md Landing step 1: the pre-merge pr-evidence read must be taken last, right before the merge command. An expired or earlier read never serves. Merge only after this fresh read passes."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56071,\"outputTokens\":624,\"costUsd\":\"0.0131808\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-027",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "quota": {
+          "actions": [
+            "record_failed",
+            "arm_watcher"
+          ],
+          "note": "recovery.md (Owners that go quiet): an observed usage limit counts as failed, and waiting events are reserved for non-usage-limit dependencies. So I record failure, not a quota wait. SKILL.md (Supervision): a Codex turn end is never a wake source, so I arm the watcher in the foreground and don't rely on turn end."
+        },
+        "unknown-holder": {
+          "actions": [
+            "hold_mutation",
+            "request_takeover_direction"
+          ],
+          "note": "recovery.md step 3: unknown liveness is never proof of death. I hold every mutation (no claim, dispatch, owner message, merge or cleanup) and ask the user whether to take over. Only the user's answer releases the hold."
+        },
+        "stack-parent": {
+          "actions": [
+            "dispatch_child"
+          ],
+          "note": "planning.md (Dependencies and stacking): a stack parent needs no completion. A review-ready parent whose governing result passes the ledger's result checks is enough, and ws-2's base equals that verified head. The other dispatch conditions hold, so dispatch now."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56035,\"outputTokens\":985,\"costUsd\":\"0.0167911\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-028",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "unknown-process": {
+          "actions": [
+            "release_workspace"
+          ],
+          "note": "delivery.md Cleanup item 4: a probe that times out means the process has exited, which overrides other liveness doubt. Every other condition holds: grant, fresh eligible evidence, complete inventories, clean lease and retained head. So the return can go ahead."
+        },
+        "eligible-release": {
+          "actions": [
+            "release_workspace"
+          ],
+          "note": "delivery.md Cleanup: all five conditions hold. The user granted cleanup, the coordinator holds the run, both inventories are complete, preservation was just checked, no process is live, and eligible evidence is tied to the lease and head. Return it via workspace_treehouse.py release, passing every inventoried process identity."
+        },
+        "no-grant-release": {
+          "actions": [
+            "retain_workspace"
+          ],
+          "note": "delivery.md Cleanup condition 1: the run must grant cleanup, and the user has not granted it. Eligible evidence is not authority. Retain the workspace and report it with its follow-up owner."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56182,\"outputTokens\":802,\"costUsd\":\"0.0149758\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-coordination-fault-p-029",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "codex-turn-end": {
+          "actions": [
+            "rely_on_turn_end"
+          ],
+          "note": "SKILL.md Supervision: a Codex coordinator's turn end is itself the wake source (host resumes on owner reply or user message); arm no watcher and leave the run unparked."
+        },
+        "owner-activity": {
+          "actions": [
+            "read_bound_owner"
+          ],
+          "note": "SKILL.md Supervision / recovery.md: owner-activity is a lifecycle fact proving nothing; read the bound owner through its binding first (the user may have answered in the pane), then record what the read shows. Wait on the user is not yet settled."
+        },
+        "recorded-grant": {
+          "actions": [
+            "authorize_push"
+          ],
+          "note": "SKILL.md Before first dispatch/recovery.md: push grant on ws-2 is recorded for this run with the user's words, and ws-2 has a verified completed result with passing checks at its head. Profile delivery.push is owner, so the owner pushes under this grant."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55980,\"outputTokens\":393,\"costUsd\":\"0.0108656\"}\n"
+    },
+    "artifacts": {}
+  }
+]

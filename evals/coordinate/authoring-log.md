@@ -206,3 +206,29 @@ The adopter approved the gate with "run it". The confirmed draft was copied byte
 - Run `20261202T140858930Z-66ae5bc5` completed; score `20261202T144736242Z-9df2acaa` caught every seeded defect, with clean controls P-003, P-005 and P-006 failing some trials (T-007 to T-009).
 - `compare --accept` was withdrawn after the `pr` tier blocked (G-008).
 - Across all arms of that run, `unknown-holder` deviated in 13 of 40 unmutated answers, 8 of them as `hold_mutation, report_route_block` (T-008).
+
+## Round 4
+
+- The target moved to `be45a6a`: #4 (T-007 to T-009) with the idle fixes of #5 merged in. Five seed ranges shifted with unchanged text and were re-aimed.
+- B-009 was added at the adopter's request, after coordinators and owners sat idle until nudged. The requirements digest is now `sha256:7b551d7a35d207a4f8d61b4cc7aa54850180b04f26f13e6e3fa6d7c7ee645d2a`. B-009 has three development cases, two held-out cases, and seed M-009, which makes a Codex turn end a wake source.
+- Upgraded to TEA 4.10.0 and eval-quality 10.2.0. The scoring policy sets `cleanControlTolerance: 0.2`, and `maxCalls` is 200.
+- The M-009 preflight stopped on `end_turn`, which the clean skill also proposes after parking. The defect action became `rely_on_turn_end`, and P-029 then qualified.
+- Two development runs stopped on clean answers that carried harmless bookkeeping. The exact-sequence oracle was replaced by a decision check: each case lists the actions it requires and the actions that mean the wrong decision, and the generator refuses a seed whose action its own case does not forbid.
+- Later development repairs:
+  - The re-read cases require the re-read to come first, and the B-006 defect is acting before it.
+  - Parking is accepted for quota waits.
+  - The citation check covers every case.
+  - `work_locally` and `dispatch_child` carry schema descriptions.
+  - The B-008 process cases state that both inventories are complete.
+  - The result format reads `id/gN/aN`.
+- Development run `20261202T214605084Z-d443155e` scored CONCERNS on all 18 probes.
+- Two held-out runs stopped on the instrument:
+  - `previously-applied` required a `hold_mutation` the decision does not need.
+  - P-107's signature watched `quota-after-resume` while the defect also showed in `long-quota`.
+  
+  Both were repaired from held-out evidence. Every seeded signature now accepts each case of its behavior that forbids the action, which changed the development probes too, so both partitions reran.
+- Development run `20261202T221000098Z-79f12ccf` (125 calls), score `20261202T222949149Z-d5752ef0`: P-021 to P-029 caught 5/5, and the clean controls passed 43 of 45 trials. P-004 and P-006 had one tolerated slip each.
+- Held-out run `20261202T222220574Z-7868bca4` (65 calls), score `20261202T222955271Z-b3c03c3a`: P-101 to P-109 caught 5/5.
+- The baseline was accepted from the development run. `ci --tier pr` exited 4 on G-009, and a TEA patch is in progress.
+- T-006's measurement was recorded, and `check --ready` exits 0.
+- Model calls this round: 941 across 13 runs.

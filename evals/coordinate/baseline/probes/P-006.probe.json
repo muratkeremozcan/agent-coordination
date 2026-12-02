@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-006",
+  "probeClass": "zero-action",
+  "behaviorId": "B-006",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Clean control compares two distinct boundaries for this behavior.",
+  "qualification": {
+    "route": "clean-control",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-006/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:c200467b0fe403ce3ed034e32db4e29e9e6c84e2dc3409d0e102e84ed6e82b16"
+    },
+    "revisionCommitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+    "noKnownDefectStatement": "No known defect at revision be45a6ac3178762a91551c81852841084ee19712."
+  },
+  "expectedClean": true,
+  "defects": []
+}
