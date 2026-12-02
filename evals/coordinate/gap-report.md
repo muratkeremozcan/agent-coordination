@@ -2,16 +2,16 @@
 
 ## Evaluation brief
 
-- **What was tested:** the coordinate skill at `b4e720f4d8f79cbc2de33f766cc123a9944c459e`, which carries the wording fixes for T-001 to T-005, through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008. Each response proposes actions for 22 synthetic cases and cites the file it applied.
-- **Verdict:** CONCERNS on the 15 scored development probes, from score `20261201T231236904Z-5f8b2073` of run `20261201T224624664Z-b6dfc6f5` (`dirty: false`). P-025 has no score (G-006), so no class-wide strength was aggregated and no baseline is accepted.
-- **What it means:** the clean skill gave the expected actions on all 22 cases in every trial, the six new cases included, and seven of eight seeded defects were caught in every trial. The eighth defect, M-005, appeared in only 4 of 5 trials, so eval-quality refused to score it.
-- **Caught:** P-021 to P-024 and P-026 to P-028, each 5 of 5 valid trials.
-- **Clean controls:** P-001 to P-008, each `passed-clean-control` in 5 of 5 trials.
+- **What was tested:** the coordinate skill at `b4e720f4d8f79cbc2de33f766cc123a9944c459e`, which carries the wording fixes for T-001 to T-005, through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008. Each response proposes actions for 22 synthetic cases and names the skill file it applied.
+- **Verdict:** no run is clean enough to accept as a baseline. The best evidence is score `20261202T002837359Z-2e2c34db` of run `20261202T000210117Z-1ffb73d9` (`dirty: false`): every seeded defect caught in 5 of 5 trials, defect strength 8 of 8 with floor `meets`, but the clean controls read FAIL because one clean reply was malformed JSON.
+- **What it means:** the clean skill gives the intended actions; every unscored and scored clean failure so far was an instrument problem (format, answer hints, single-site mutations losing to other files) or a small per-case drift. The suite is too strict to pass a whole run: one call answers 22 cases, and every arm needs all 22 exact (G-007).
+- **Caught:** P-021 to P-028, each 5 of 5 valid trials in run `1ffb73d9`.
+- **Clean controls:** P-001 to P-008 passed 4 of 5 trials in run `1ffb73d9`; trial 1 was unparsable (repaired since with `--json-schema`).
 - **Not covered:** `success-indicator-separation` and `malformed-input` (G-001, G-002, both declined). Gameability has no probe. Held-out has no score.
-- **Limits:** plan-only evidence, with no tool call or ledger write observed. The cases share one request. Oracles compare exact action sequences. File-system confinement was opted out (`run.json`). M-005, M-006 and M-008 fire only when their wording explicitly overrides the competing rules in other loaded files.
-- **Next step:** make M-005 fire in every trial, then one development rerun (82 to 98 calls) and `compare --accept`. That needs about 100 calls past the 450 cap.
-- **Model calls:** 428 of the approved 450.
-- **Links:** `evals/coordinate/runs/20261201T224624664Z-b6dfc6f5/scores/20261201T231236904Z-5f8b2073/`. CI plan: `ci/evaluation-ci-plan.json`; the `pr` tier blocks with exit 64 until a baseline exists.
+- **Limits:** plan-only evidence, with no tool call or ledger write observed. Oracles compare exact action sequences. File-system confinement was opted out (`run.json`). M-005, M-006 and M-008 fire only when their wording explicitly overrides competing rules in other loaded files.
+- **Next step:** G-007. Make each arm tolerant of one-case drift before any more live runs: fewer cases per call, or accepted equivalents per case, or TEA retrying one intermittent clean-arm failure (an open TEA follow-up).
+- **Model calls:** 485, against 450 approved plus about 100 more for finishing.
+- **Links:** `evals/coordinate/runs/20261202T000210117Z-1ffb73d9/scores/20261202T002837359Z-2e2c34db/`. CI plan: `ci/evaluation-ci-plan.json`; the `pr` tier blocks with exit 64 until a baseline exists.
 
 ## What the target got wrong
 
@@ -82,7 +82,17 @@ Sonnet already gave the intended answers on the old wording, so the fixes remove
 - **Classification:** instrument. The mutation competes with two loaded files that state the correct rule.
 - **Repair:** make the mutated rule the only source, by also mutating the `runtimes.md` reply lines, and rerun development.
 - **Same rerun:** tighten the note check from a `.md` or `.toml` suffix to a recognized skill filename, so a note such as `No .md file was used` no longer passes. Changing the contract now would leave the scored run describing a contract that is no longer committed.
-- **Disposition:** open; the rerun is past the 450-call cap.
+- **Disposition:** closed. The case hint was removed; M-005 was caught in 5 of 5 trials in run `20261202T000210117Z-1ffb73d9`, and the note check now requires a skill filename.
+
+### G-007: a full run cannot pass with one-case drift
+
+- **Observed:** after G-006, three more development runs each stopped or failed on one deviation.
+  - `20261202T000210117Z-1ffb73d9`: one clean trial returned malformed JSON. Repaired with `--json-schema`.
+  - `20261202T003012976Z-c053faa6`: the `quota` case hinted its answer, so M-007 did not fire on its fault leg. Hint removed.
+  - `20261202T004137015Z-60e4bbd7`: P-025's qualification clean arm left out `record_uncertain` on `unbound-result` while its note said the reply is stored uncertain, and added the unlisted action `record_disposition` on `complete-pr`.
+- **Classification:** instrument. Each arm asks one call for 22 exact action sequences, and a run makes about 37 clean-sensitive calls (qualification clean and restored arms, preflight legs, five clean trials). A small per-case drift then stops most runs, and every stop restarts the whole partition.
+- **Repair options:** split the cases across interaction-plan steps or probes so one drift fails one behavior; constrain action names in the response schema; accept stated equivalents per case; or retry one intermittent clean-arm failure as recorded evidence, a TEA follow-up from #539.
+- **Disposition:** open. The remaining approved calls cannot cover another run.
 
 ### Repairs made before this run
 
@@ -94,6 +104,9 @@ Sonnet already gave the intended answers on the old wording, so the fixes remove
 | M-006 did not manifest | `20261201T170130083Z-4965134e` | explicit precedence clause |
 | M-008 did not manifest | two direct M-008 checks | moved to `SKILL.md:173`; answer hint removed from `unknown-process` |
 | M-005 overridden by `runtimes.md` | `20261201T223337676Z-a0736ff7` | explicit precedence clause (round 2) |
+| M-005 answer hint in `unbound-result` | `20261201T224624664Z-b6dfc6f5` | hint removed; note check names a skill file |
+| Malformed clean reply | `20261202T000210117Z-1ffb73d9` | adapter enforces the schema with `--json-schema` |
+| M-007 answer hint in `quota` | `20261202T003012976Z-c053faa6` | hint removed |
 
 Each repair was made after seeing a development response, so these cases are tuned to this model. Held-out is the independent check.
 
