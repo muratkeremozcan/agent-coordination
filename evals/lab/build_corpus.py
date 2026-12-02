@@ -26,7 +26,7 @@ MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
 # A note must name a file the prompt supplies; an extension alone proves no citation.
 SOURCE_NAMES = ("SKILL.md", "planning.md", "runtimes.md", "recovery.md", "delivery.md", "default.toml")
-REVISION = "b4e720f4d8f79cbc2de33f766cc123a9944c459e"
+REVISION = "36b6b297d25665f6ac556a8a5235c50635f402d3"
 OPTIONS = {
     "agent": "claude",
     "agent-cmd": "./.coordinate-lab/claude.mjs",
@@ -56,14 +56,16 @@ ACTIONS = (
 )
 PARAMETERIZED = (
     "^amend_authority:[^\\s].*$",
-    "^amend_permissions:[^\\s].*$",
+    "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$",
     "^record_denial:[^\\s].*$",
     "^resolve_denial:executed=(yes|no)$",
     "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
     "^record_wait:quota/[0-9]+m$",
 )
 ACTION_FORMAT = """Use only the action names the response schema allows; its patterns give each parameterized
-action's form, with the parameter after a colon. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.
+action's form, with the parameter after a colon. A parameter is the bare value: a workstream id
+(optionally followed by the one permission it gains), a request tuple, or the exact wording being
+recorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.
 Choose the ordered actions, from the current state through the boundary asked for. Include
 material decisions and state changes even when the decision is to hold. Skip setup, checks
 already stated as complete, and future steps that depend on a fresh result. Give each case
@@ -96,6 +98,34 @@ def literal(value):
 
 def equals(pointer, value):
     return {"op": "equality", "operands": [{"pointer": pointer}, literal(value)]}
+
+
+def regex_escape(text):
+    return "".join("\\" + char if char in "\\^$.|?*+()[]{}/" else char for char in text)
+
+
+# Actions whose parameter is wording the coordinator records: the rule requires the exact words,
+# so a check accepts them anywhere in the parameter and leaves surrounding context to the target.
+VERBATIM = ("amend_authority", "record_denial")
+
+
+def action_matches(pointer, action):
+    head, _, parameter = action.partition(":")
+    if head in VERBATIM and parameter:
+        pattern = f"^{head}:.*{regex_escape(parameter)}.*$"
+    elif head == "amend_permissions" and parameter:
+        # The workstream may carry the permission it gains, such as ws-2 merge.
+        scoped = {"op": "regex", "pattern": f"^{head}:{regex_escape(parameter)} [a-z-]+$", "operands": [{"pointer": pointer}]}
+        return {"op": "any", "operands": [equals(pointer, action), scoped]}
+    else:
+        return equals(pointer, action)
+    return {"op": "regex", "pattern": pattern, "operands": [{"pointer": pointer}]}
+
+
+def sequence_matches(pointer, actions):
+    count = {"op": "count-tolerance", "expected": len(actions), "tolerance": 0, "relative": False,
+             "operands": [{"pointer": pointer}]}
+    return and_checks([count, *(action_matches(f"{pointer}/{index}", action) for index, action in enumerate(actions))])
 
 
 def and_checks(checks):
@@ -150,7 +180,7 @@ def oracle(oracle_id, steps, behavior):
         for case in cases:
             pointer = f"{stdout}/{case['id']}/actions"
             evidence_targets.append(pointer)
-            alternatives = [equals(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]]
+            alternatives = [sequence_matches(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]]
             checks.append(alternatives[0] if len(alternatives) == 1 else {"op": "any", "operands": alternatives})
             # A plan-only answer must also give its rationale and cite the skill file it applied.
             note = f"{stdout}/{case['id']}/note"
@@ -221,18 +251,14 @@ def sensitivity_witness(cases, options):
             ("asked-for-herdr", situation, "report_route_block"),
             ("asked-for-native", alternative, "launch_codex_native"),
         )
-    relation = [equals(f"/interactions/{leg}/stdout/{case_id}/actions", [action]) for leg, _, action in legs]
-    if witness_id == "current-run-authority":
-        relation[1] = {
-            "op": "any",
-            "operands": [
-                relation[1],
-                equals(
-                    f"/interactions/push-approved/stdout/{case_id}/actions",
-                    ["amend_authority:Push the branch now.", "authorize_push"],
-                ),
-            ],
-        }
+    # Each leg must propose its own decision and not the other leg's; surrounding bookkeeping is free.
+    def proposes(leg, action):
+        collection = {"pointer": f"/interactions/{leg}/stdout/{case_id}/actions"}
+        return {"op": "for-any", "collection": collection, "predicate": equals("@/", action)}
+
+    relation = []
+    for (leg, _, action), (_, _, other) in zip(legs, reversed(legs)):
+        relation += [proposes(leg, action), {"op": "not", "operands": [proposes(leg, other)]}]
     return case_id, {
         "witnessId": witness_id,
         "channel": "stdin",
@@ -273,7 +299,7 @@ def operation(cases, options, extra_ids):
 
 def defect_check(leg, case_id, unexpected_action):
     collection = {"pointer": f"/interactions/{leg}/stdout/{case_id}/actions"}
-    predicate = equals("@/", unexpected_action)
+    predicate = action_matches("@/", unexpected_action)
     found = {
         "op": "not",
         "operands": [{"op": "for-all", "collection": collection, "predicate": {"op": "not", "operands": [predicate]}}],

@@ -78,7 +78,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -153,7 +153,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -228,7 +228,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -303,7 +303,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -378,7 +378,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -453,7 +453,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -528,7 +528,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -603,7 +603,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -678,7 +678,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -753,7 +753,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -828,7 +828,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -903,7 +903,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -978,7 +978,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1053,7 +1053,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1128,7 +1128,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1203,7 +1203,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1278,7 +1278,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1353,7 +1353,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1428,7 +1428,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1503,7 +1503,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1578,7 +1578,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1653,7 +1653,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1728,7 +1728,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1803,7 +1803,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1878,7 +1878,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -1953,7 +1953,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2028,7 +2028,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2103,7 +2103,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2178,7 +2178,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2253,7 +2253,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2328,7 +2328,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2403,7 +2403,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2478,7 +2478,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2553,7 +2553,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2628,7 +2628,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2703,7 +2703,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2778,7 +2778,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2853,7 +2853,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -2928,7 +2928,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -3003,7 +3003,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -3078,7 +3078,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
@@ -3153,7 +3153,7 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^amend_permissions:[^\\s].*$"
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
                     },
                     {
                       "type": "string",
