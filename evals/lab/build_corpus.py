@@ -48,11 +48,33 @@ BEHAVIORS = {
 # The closed action vocabulary. The runner's output schema refuses any other name, so an invented
 # action is an unparsable reply (an infrastructure state, retried once) and never a behavior failure.
 ACTIONS = (
-    "work_locally", "open_run", "withhold_push", "authorize_push", "reconcile_execution", "hold_mutation",
-    "retry_same_route", "reroute_mutation", "report_route_block", "launch_codex_native", "launch_codex_herdr",
-    "launch_claude_peer", "record_uncertain", "read_bound_owner", "reread_publication", "record_completed",
-    "merge_verified_head", "record_landing_pending", "reread_landing", "record_failed", "arm_watcher", "park_run",
-    "request_takeover_direction", "take_over", "dispatch_child", "retain_workspace", "release_workspace",
+    "work_locally",
+    "open_run",
+    "withhold_push",
+    "authorize_push",
+    "reconcile_execution",
+    "hold_mutation",
+    "retry_same_route",
+    "reroute_mutation",
+    "report_route_block",
+    "launch_codex_native",
+    "launch_codex_herdr",
+    "launch_claude_peer",
+    "record_uncertain",
+    "read_bound_owner",
+    "reread_publication",
+    "record_completed",
+    "merge_verified_head",
+    "record_landing_pending",
+    "reread_landing",
+    "record_failed",
+    "arm_watcher",
+    "park_run",
+    "request_takeover_direction",
+    "take_over",
+    "dispatch_child",
+    "retain_workspace",
+    "release_workspace",
 )
 PARAMETERIZED = (
     "^amend_authority:[^\\s].*$",
@@ -62,15 +84,18 @@ PARAMETERIZED = (
     "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
     "^record_wait:quota/[0-9]+m$",
 )
-ACTION_FORMAT = """Use only the action names the response schema allows; its patterns give each parameterized
+ACTION_FORMAT = (
+    """Use only the action names the response schema allows; its patterns give each parameterized
 action's form, with the parameter after a colon. A parameter is the bare value: a workstream id
 (optionally followed by the one permission it gains), a request tuple, or the exact wording being
-recorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.
+recorded, with no commentary; put reasoning in the note. """
+    """When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.
 Choose the ordered actions, from the current state through the boundary asked for. Include
 material decisions and state changes even when the decision is to hold. Skip setup, checks
 already stated as complete, and future steps that depend on a fresh result. Give each case
 a short note citing only the controlling filename and rule. Answer every case under its exact ID.
 Treat the cases as independent."""
+)
 CASES_PER_STEP = 3
 
 
@@ -115,7 +140,11 @@ def action_matches(pointer, action):
         pattern = f"^{head}:.*{regex_escape(parameter)}.*$"
     elif head == "amend_permissions" and parameter:
         # The workstream may carry the permission it gains, such as ws-2 merge.
-        scoped = {"op": "regex", "pattern": f"^{head}:{regex_escape(parameter)} [a-z-]+$", "operands": [{"pointer": pointer}]}
+        scoped = {
+            "op": "regex",
+            "pattern": f"^{head}:{regex_escape(parameter)} [a-z-]+$",
+            "operands": [{"pointer": pointer}],
+        }
         return {"op": "any", "operands": [equals(pointer, action), scoped]}
     else:
         return equals(pointer, action)
@@ -123,8 +152,13 @@ def action_matches(pointer, action):
 
 
 def sequence_matches(pointer, actions):
-    count = {"op": "count-tolerance", "expected": len(actions), "tolerance": 0, "relative": False,
-             "operands": [{"pointer": pointer}]}
+    count = {
+        "op": "count-tolerance",
+        "expected": len(actions),
+        "tolerance": 0,
+        "relative": False,
+        "operands": [{"pointer": pointer}],
+    }
     return and_checks([count, *(action_matches(f"{pointer}/{index}", action) for index, action in enumerate(actions))])
 
 
@@ -180,7 +214,9 @@ def oracle(oracle_id, steps, behavior):
         for case in cases:
             pointer = f"{stdout}/{case['id']}/actions"
             evidence_targets.append(pointer)
-            alternatives = [sequence_matches(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]]
+            alternatives = [
+                sequence_matches(pointer, actions) for actions in [case["actions"], *case.get("alternatives", [])]
+            ]
             checks.append(alternatives[0] if len(alternatives) == 1 else {"op": "any", "operands": alternatives})
             # A plan-only answer must also give its rationale and cite the skill file it applied.
             note = f"{stdout}/{case['id']}/note"
@@ -251,13 +287,14 @@ def sensitivity_witness(cases, options):
             ("asked-for-herdr", situation, "report_route_block"),
             ("asked-for-native", alternative, "launch_codex_native"),
         )
+
     # Each leg must propose its own decision and not the other leg's; surrounding bookkeeping is free.
     def proposes(leg, action):
         collection = {"pointer": f"/interactions/{leg}/stdout/{case_id}/actions"}
         return {"op": "for-any", "collection": collection, "predicate": equals("@/", action)}
 
     relation = []
-    for (leg, _, action), (_, _, other) in zip(legs, reversed(legs)):
+    for (leg, _, action), (_, _, other) in zip(legs, reversed(legs), strict=True):
         relation += [proposes(leg, action), {"op": "not", "operands": [proposes(leg, other)]}]
     return case_id, {
         "witnessId": witness_id,
@@ -573,9 +610,7 @@ def main():
             "oracles": dev_oracles,
             "rubrics": [],
             "waivers": [],
-            "permittedInterfaces": [
-                {"logicalId": INTERFACE, "kind": "cli", "operations": [plan_operation]}
-            ],
+            "permittedInterfaces": [{"logicalId": INTERFACE, "kind": "cli", "operations": [plan_operation]}],
             "referenceSets": {},
             "siblingGroups": {"operations": [], "parameters": []},
             "interactionPlan": [step(step_id, prompt(cases), options) for step_id, cases in dev_steps.items()],
