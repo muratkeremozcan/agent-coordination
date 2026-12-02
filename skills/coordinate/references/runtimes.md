@@ -10,7 +10,9 @@ what each source proves is in [SKILL.md](../SKILL.md#owner-replies-and-evidence)
 The default runtime, the weight of an explicit request, the declared bindings and their
 prerequisites are in [SKILL.md](../SKILL.md#dispatch). A requested runtime and transport
 pairing that none of those bindings serves is unsupported in the pinned binding set. Codex
-owners through Peer Sessions is one: `peer-session` carries Claude owners only. Report the
+owners through Peer Sessions is one: `peer-session` carries Claude owners only. The transport
+is the control channel; placement is separate, so Claude owners placed in Herdr panes still go
+through `peer-session`. Report the
 pairing as unsupported, name the bindings that do exist, and dispatch nothing for the
 affected workstreams. A route that is unavailable here is reported the same way.
 
@@ -32,8 +34,9 @@ in `assign --runtime-instruction` when the runtime changes.
   reports `agent_blocked` when the agent already sits at an approval UI and
   `agent_prompt_stalled` when no state change follows; it does not track turns, so an earlier
   turn's completion can satisfy it.
-- Read: `herdr agent read <owner> --source recent-unwrapped --lines 200` on the recorded pane
-  and terminal gives a `runtime-read`; record the identity you read it from.
+- Read: `herdr agent read <owner> --source recent-unwrapped --lines 200`. It is a
+  `runtime-read` only when taken from the recorded pane and terminal, with that identity
+  recorded alongside it.
 - Liveness: `herdr pane process-info --pane <pane id>` on the recorded pane and terminal. A Herdr
   registration survives the agent exiting to a shell, so `agent get` alone is not liveness.
 - Interrupt: read the pane first; if a dialog is showing, do not send keys. Otherwise one

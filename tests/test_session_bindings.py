@@ -106,6 +106,15 @@ class BindingResolutionTests(unittest.TestCase):
             resolve_binding(coordinator_runtime="codex", transport="herdr", env={})
         self.assertEqual(resolve_binding(coordinator_runtime="codex", transport="native"), "codex-subagent")
 
+    def test_with_no_transport_named_a_codex_coordinator_keeps_native_codex(self):
+        self.assertEqual(resolve_binding(coordinator_runtime="codex", env={"HERDR_ENV": "1"}), "codex-subagent")
+
+    def test_an_unavailable_unnamed_route_reports_every_reason(self):
+        with self.assertRaises(BindingUnavailable) as caught:
+            resolve_binding(coordinator_runtime="claude", explicit_kind="codex", env={})
+        self.assertIn("codex-subagent needs a codex coordinator", str(caught.exception))
+        self.assertIn("herdr-codex needs HERDR_ENV=1", str(caught.exception))
+
     def test_an_unknown_transport_is_refused(self):
         with self.assertRaisesRegex(BindingUnavailable, "unknown transport 'tmux'"):
             resolve_binding(coordinator_runtime="claude", transport="tmux")

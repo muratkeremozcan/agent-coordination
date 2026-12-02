@@ -83,7 +83,8 @@ declared bindings (`adapters/session_bindings.py`):
 
 - `herdr-codex`: Codex owners in Herdr panes. Needs `HERDR_ENV=1` in your pane; if it is
   missing, report that Herdr control is unavailable here and stop this route.
-- `codex-subagent`: native Codex collaboration tools when Herdr was not requested.
+- `codex-subagent`: native Codex collaboration tools, from a Codex coordinator only, when
+  Herdr was not requested. A Claude coordinator's Codex owners go through `herdr-codex`.
 - `peer-session`: Claude owners through Peer Sessions, wherever they are placed (Herdr or
   cmux); placement is a fact of the transport's launch receipt.
 
@@ -175,15 +176,15 @@ the current holder. The recovery ladder and silence rules are in
 
 ## Landing and cleanup
 
-Completion and landing are separate. Land only by
+Completion and landing are separate steps. Land only by
 [references/delivery.md](references/delivery.md#landing), which owns the landing preconditions,
 the pre-merge read, the merge command, and a queued or unknown outcome.
 
 Record, resolve and retry a permission denial only by
 [references/recovery.md](references/recovery.md#denied-actions).
 
-Workspace return is the last step and is destructive. Inventory owned processes and ignored
-files, and signal or return anything, only by the cleanup rules in
+Workspace return is the last step. Inventory owned processes and ignored files, and signal or
+return anything, only by the cleanup rules in
 [references/delivery.md](references/delivery.md#cleanup).
 
 ## Recovery

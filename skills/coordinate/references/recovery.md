@@ -108,7 +108,8 @@ Reconciling execution means taking the reads in the denied action's row below; n
 reconciles it. For a merge denied with execution unknown, read
 `adapters/forge_github.py landing-evidence --repo <owner/name> --pr <n> --target <branch> --expect-head <verified head>`
 for the PR and verified head the denied command named, together with that PR's pending-merge
-fields, and keep the merge held until those reads settle it.
+fields (`autoMergeRequest` and `mergeQueueEntry`, read with `gh api graphql`), and keep the
+merge held until those reads settle it.
 
 | Denied action | Baseline before the attempt | Ran | Did not run |
 |---|---|---|---|

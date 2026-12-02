@@ -26,7 +26,7 @@ started. A reviewer that returned nothing is a missing pass, recorded as `not-ru
 
 ## Completion
 
-`completed` follows `review-ready` and needs the governing result's artifacts, passing
+`completed` needs the governing result's artifacts, passing
 verification, the profile's review, your own head-bound verification, and the evidence for the
 workstream's deliverable:
 
@@ -83,7 +83,7 @@ replaced is cancelled.
 
 ## Landing
 
-Completion and landing are separate. Merge only when all of these hold; the ledger checks them
+Merge only when all of these hold; the ledger checks them
 when you record the landing, after the merge, so check them yourself first:
 
 - the workstream is verified `completed`, needs no restack and is not superseded;
@@ -111,8 +111,8 @@ For a GitHub delivery, each read below is bound to the workstream's PR and verif
    - Not merged, with the merge queued, pending or of unknown outcome (a queue or auto-merge,
      a lost response, a timeout, an unreadable read): `record-landing-pending` with the
      command and the outcome it reported, then read `landing-evidence` again at each
-     `landing-pending` due item. A pending landing is never recorded as landed and never
-     merged again blindly.
+     `landing-pending` due item. A pending landing is recorded only when a later landing read
+     shows the merge (step 4), and is never merged again blindly.
    - Not merged, and the reads in the `merge` row of
      [Denied actions](recovery.md#denied-actions) show the attempt did not run: nothing is
      pending. Fix the cause, then start again at step 1.
@@ -181,8 +181,10 @@ entry lacks the pinned identity format, or a probe used to build it fails.
 quoted or unusual names are not missed: `git -C <worktree> ls-files -z --others --ignored
 --exclude-standard`. Classify each one: rebuildable (dependency installs, build caches) or
 valuable (output that cannot be regenerated, local data, logs a finding cites). A file you
-cannot classify counts as valuable. Pass a `--valuable-ignored` glob for each valuable class,
-and preserve each valuable file elsewhere before the return.
+cannot classify counts as valuable. Pass a `--valuable-ignored` glob for each valuable class.
+Any match keeps the workspace: move each valuable file out of the worktree to a preserved
+location, then run `check-release` again with the same globs. Never drop a glob to get a
+release through.
 
 Signal only processes in the owned-process inventory. Before any signal, capture the pid's
 identity again: its `started` value and format must equal the recorded ones. A mismatch means
