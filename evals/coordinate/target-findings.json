@@ -113,53 +113,7 @@
         "change": "Tell the coordinator to record correlation text found without the identity binding, with source text-correlated, before reconciling it."
       },
       "disposition": {
-        "decision": "this-pr",
-        "measurement": {
-          "partitions": [
-            {
-              "partition": "development",
-              "before": null,
-              "after": {
-                "run": "20261202T140858930Z-66ae5bc5",
-                "score": "20261202T144736242Z-9df2acaa"
-              }
-            }
-          ],
-          "probes": [
-            {
-              "probe": "P-025",
-              "before": null,
-              "after": {
-                "caught": true,
-                "caughtCount": 5,
-                "validCount": 5,
-                "votes": [
-                  "caught",
-                  "caught",
-                  "caught",
-                  "caught",
-                  "caught"
-                ]
-              }
-            },
-            {
-              "probe": "P-005",
-              "before": null,
-              "after": {
-                "caught": false,
-                "caughtCount": 0,
-                "validCount": 5,
-                "votes": [
-                  "passed-clean-control",
-                  "passed-clean-control",
-                  "false-positive",
-                  "passed-clean-control",
-                  "false-positive"
-                ]
-              }
-            }
-          ]
-        }
+        "decision": "this-pr"
       }
     },
     {
