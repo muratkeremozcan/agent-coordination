@@ -12,8 +12,11 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      # ruff runs through uvx with no project dependencies, so there is nothing to cache.
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
       - run: uvx ruff check .
       - run: uvx ruff format --check .
 
@@ -25,8 +28,8 @@ jobs:
         python: ["3.11", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
@@ -35,8 +38,8 @@ jobs:
   evaluation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -44,7 +47,7 @@ jobs:
       - run: npm ci --prefix evals
       - run: npm exec --prefix evals -- tea-evaluate ci --evaluation evals/coordinate --tier pr
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coordinate-evaluation-runs
           path: evals/coordinate/runs/
