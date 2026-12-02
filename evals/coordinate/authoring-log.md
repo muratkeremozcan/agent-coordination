@@ -196,3 +196,13 @@ The adopter approved the gate with "run it". The confirmed draft was copied byte
 - Development run `20261202T003012976Z-c053faa6` exited 3 after 36 calls (469 used): preflight `seeded-fault-fired` failed for D-027. On M-007's fault leg Sonnet answered `record_wait:quota/30m` and cited the case text ("the case states the default profile allows a 30m next-check"); it applied the mutation to `long-quota`, which is why qualification passed. Instrument problem: an answer hint in the `quota` case.
 - Repair: "The default profile allows that next-check." became "The run uses the default profile.", matching `long-quota`. Three direct calls (472 used): clean passed all 22 cases; M-007 returned `record_failed` on `quota` in both mutated calls. Development rerun launched: at most 98 calls, 570 cumulative.
 - Development run `20261202T004137015Z-60e4bbd7` exited 11 after 13 calls (485 used): P-021 to P-024 qualified; P-025's clean arm read `violated`. In that clean reply `unbound-result` was `read_bound_owner` alone (its note said the reply is stored uncertain) and `complete-pr` added the unlisted action `record_disposition`. Recorded as G-007: one call answers 22 exact sequences, so a small per-case drift stops most runs. Stopped: the remaining approved calls cannot cover another run. No baseline; the framework CI handoff stays open.
+
+## Round 3
+
+- Upgraded to TEA 4.9.0 and split the corpus to one behavior per call, at most three cases, with a closed action vocabulary in the runner's output schema; `long-quota` moved to held-out. `check` reports no lint warnings.
+- Run `20261202T135031435Z-0ade6416` stopped at qualification: P-022 and P-023 graded free-text parameters exactly (instrument); P-025 omitted `record_uncertain` again (T-006, fixed in `SKILL.md`, lab repinned to `36b6b29`).
+- Probe-only preflights proved P-022, P-023 and P-025 (`20261202T135739256Z-97f93d3f` stopped on the witness, `20261202T140118981Z-39b47c62` passed).
+- Runs `20261202T140327090Z-eb6e05a4` and `20261202T140601260Z-6e00fc83` stopped on valid equivalents for `unknown-holder` and `unknown-denial`; both accepted.
+- Run `20261202T140858930Z-66ae5bc5` completed; score `20261202T144736242Z-9df2acaa` caught every seeded defect, with clean controls P-003, P-005 and P-006 failing some trials (T-007 to T-009).
+- `compare --accept` was withdrawn after the `pr` tier blocked (G-008).
+- Across all arms of that run, `unknown-holder` deviated in 13 of 40 unmutated answers, 8 of them as `hold_mutation, report_route_block` (T-008).

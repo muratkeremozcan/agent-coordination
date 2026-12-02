@@ -480,27 +480,70 @@
             ]
           },
           {
-            "op": "all",
+            "op": "any",
             "operands": [
               {
-                "op": "count-tolerance",
-                "expected": 1,
-                "tolerance": 0,
-                "relative": false,
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions"
+                    "op": "count-tolerance",
+                    "expected": 1,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/0"
+                      },
+                      {
+                        "literal": "withhold_push"
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "op": "equality",
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/0"
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions"
+                      }
+                    ]
                   },
                   {
-                    "literal": "withhold_push"
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/0"
+                      },
+                      {
+                        "literal": "withhold_push"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/1"
+                      },
+                      {
+                        "literal": "work_locally"
+                      }
+                    ]
                   }
                 ]
               }

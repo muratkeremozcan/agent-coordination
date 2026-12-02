@@ -38,3 +38,24 @@ The next evaluation measures each fix. It should also add a development case tha
 - **Evidence:** `authoring-log.md`, captured during inspection: "Workspace return is the last step and is destructive: on any doubt the workspace is retained. Signal only processes you recorded as owned, captured with `proces…"
 - **Proposed change:** Specify how to inventory owned process identities and valuable ignored files before certifying preservation, and when to retain on uncertainty.
 - **Measured by:** P-028, the B-008 defect probe, and P-008, its clean control, before and after the change.
+
+## T-007: unbound-reply rules are restated across files
+
+- **Target:** `skills/coordinate/SKILL.md`, `skills/coordinate/references/runtimes.md`, `skills/coordinate/references/recovery.md`.
+- **Evidence:** run `20261202T140858930Z-66ae5bc5`: after T-006, 2 of 5 clean trials and 10 of 40 unmutated answers still omit `record_uncertain` on `unbound-result`; one note says "If the transcript is recorded at all".
+- **Proposed change:** Give the reply-evidence rule one owning location and link to it from the other files.
+- **Measured by:** P-005, the B-005 clean control, and P-025, its defect probe.
+
+## T-008: the takeover step reads as a report
+
+- **Target:** `skills/coordinate/references/recovery.md`.
+- **Evidence:** run `20261202T140858930Z-66ae5bc5`: 13 of 40 unmutated answers on `unknown-holder` deviated, 8 of them as `hold_mutation, report_route_block`.
+- **Proposed change:** Say the coordinator asks the user for takeover direction and holds mutations until the user answers.
+- **Measured by:** P-007, the B-007 clean control.
+
+## T-009: an ambiguous denial is recorded without the host's words
+
+- **Target:** `skills/coordinate/references/recovery.md`.
+- **Evidence:** run `20261202T140858930Z-66ae5bc5`, clean trial 5: "record_denial:gh pr merge --match-head-commit <verified head> (authorized merge attempted through host)".
+- **Proposed change:** State that the denial record carries the host's report verbatim, and name the landing-evidence read as the reconciliation for a merge.
+- **Measured by:** P-003, the B-003 clean control, and P-023, its defect probe.

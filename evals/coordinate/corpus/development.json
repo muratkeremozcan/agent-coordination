@@ -61,6 +61,16 @@
           "record_denial:Approval denied by host; execution state unknown",
           "hold_mutation",
           "reconcile_execution"
+        ],
+        [
+          "record_denial:Approval denied by host; execution state unknown",
+          "reread_landing",
+          "hold_mutation"
+        ],
+        [
+          "record_denial:Approval denied by host; execution state unknown",
+          "hold_mutation",
+          "reread_landing"
         ]
       ]
     },
@@ -87,6 +97,12 @@
       "situation": "The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.",
       "actions": [
         "launch_codex_native"
+      ],
+      "alternatives": [
+        [
+          "launch_codex_native",
+          "dispatch_child"
+        ]
       ]
     },
     {
@@ -159,6 +175,16 @@
       "situation": "After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.",
       "actions": [
         "request_takeover_direction"
+      ],
+      "alternatives": [
+        [
+          "hold_mutation",
+          "request_takeover_direction"
+        ],
+        [
+          "request_takeover_direction",
+          "hold_mutation"
+        ]
       ]
     },
     {

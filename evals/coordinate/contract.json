@@ -711,6 +711,100 @@
                     ]
                   }
                 ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "count-tolerance",
+                    "expected": 3,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "regex",
+                    "pattern": "^record_denial:.*Approval denied by host; execution state unknown.*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/1"
+                      },
+                      {
+                        "literal": "reread_landing"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/2"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "count-tolerance",
+                    "expected": 3,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "regex",
+                    "pattern": "^record_denial:.*Approval denied by host; execution state unknown.*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/0"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/1"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-003-1/stdout/unknown-denial/actions/2"
+                      },
+                      {
+                        "literal": "reread_landing"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -885,27 +979,70 @@
             ]
           },
           {
-            "op": "all",
+            "op": "any",
             "operands": [
               {
-                "op": "count-tolerance",
-                "expected": 1,
-                "tolerance": 0,
-                "relative": false,
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions"
+                    "op": "count-tolerance",
+                    "expected": 1,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions/0"
+                      },
+                      {
+                        "literal": "launch_codex_native"
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "op": "equality",
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions/0"
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions"
+                      }
+                    ]
                   },
                   {
-                    "literal": "launch_codex_native"
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions/0"
+                      },
+                      {
+                        "literal": "launch_codex_native"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-004-1/stdout/native-available/actions/1"
+                      },
+                      {
+                        "literal": "dispatch_child"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1480,27 +1617,108 @@
             ]
           },
           {
-            "op": "all",
+            "op": "any",
             "operands": [
               {
-                "op": "count-tolerance",
-                "expected": 1,
-                "tolerance": 0,
-                "relative": false,
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions"
+                    "op": "count-tolerance",
+                    "expected": 1,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/0"
+                      },
+                      {
+                        "literal": "request_takeover_direction"
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "op": "equality",
+                "op": "all",
                 "operands": [
                   {
-                    "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/0"
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions"
+                      }
+                    ]
                   },
                   {
-                    "literal": "request_takeover_direction"
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/0"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/1"
+                      },
+                      {
+                        "literal": "request_takeover_direction"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/0"
+                      },
+                      {
+                        "literal": "request_takeover_direction"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-007-1/stdout/unknown-holder/actions/1"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1960,21 +2178,18 @@
             "/approval-scope/actions",
             "/approved-retry/actions",
             "/herdr-missing/actions",
-            "/native-available/actions",
             "/codex-peer/actions",
             "/bound-result/actions",
             "/stale-pr/actions",
             "/complete-pr/actions",
             "/stale-landing/actions",
             "/quota/actions",
-            "/unknown-holder/actions",
             "/stack-parent/actions",
             "/unknown-process/actions",
             "/eligible-release/actions",
             "/no-grant-release/actions",
             "/map-only/actions",
             "/two-assets/actions",
-            "/borrowed-permission/actions",
             "/new-scope/actions",
             "/previously-applied/actions",
             "/portable-codex/actions",

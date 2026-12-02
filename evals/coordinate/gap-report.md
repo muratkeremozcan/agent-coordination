@@ -2,60 +2,70 @@
 
 ## Evaluation brief
 
-- **What was tested:** the coordinate skill at `b4e720f4d8f79cbc2de33f766cc123a9944c459e`, which carries the wording fixes for T-001 to T-005, run through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008.
-  Each response proposes actions for 22 synthetic cases and names the skill file it applied.
-- **Verdict:** no run is clean enough to accept as a baseline.
-  The best evidence is score `20261202T002837359Z-2e2c34db` of run `20261202T000210117Z-1ffb73d9` (`dirty: false`): every seeded defect caught in 5 of 5 trials, defect strength 8 of 8 with floor `meets`.
-  Its clean controls read FAIL because one clean reply was malformed JSON.
-- **What it means:** the clean skill gives the intended actions.
-  Every clean failure so far, scored or unscored, was an instrument problem (format, answer hints, single-site mutations losing to other files) or a small per-case drift.
-  The suite is too strict to pass a whole run: one call answers 22 cases, and every arm needs all 22 exact (G-007).
-- **Caught:** P-021 to P-028, each 5 of 5 valid trials in run `1ffb73d9`.
-- **Clean controls:** P-001 to P-008 passed 4 of 5 trials in run `1ffb73d9`; trial 1 was unparsable, since repaired with `--json-schema`.
+- **What was tested:** the coordinate skill at `36b6b297d25665f6ac556a8a5235c50635f402d3` (T-001 to T-006 applied), through `tea-skill-runner` with `claude-sonnet-5-5` at medium effort and tools disabled, on B-001 to B-008, with TEA 4.9.0.
+  Each behavior is its own call of at most three cases, and the runner's output schema allows only the listed action names.
+- **Verdict:** FAIL on clean controls; no baseline is accepted.
+  Score `20261202T144736242Z-9df2acaa` of run `20261202T140858930Z-66ae5bc5`: every seeded defect caught in 5 of 5 trials.
+  Clean controls P-003, P-005 and P-006 failed some trials (4 of 5, 3 of 5, 4 of 5); the other five passed 5 of 5.
+- **What it means:** the suite now catches every planted fault, and the remaining clean failures point at the skill.
+  The clean model omits the record of an unbound reply (B-005), records a denial without the host's words (B-003), and adds an invented result to a completion (B-006).
+  Across all arms, 86 of 840 answers on behaviors an arm did not mutate deviated; T-007 to T-009 target the largest clusters.
+- **Caught:** P-021 to P-028, each 5 of 5.
 - **Not covered:** `success-indicator-separation` and `malformed-input` (G-001, G-002, both declined).
   Gameability has no probe, and held-out has no score.
 - **Limits:** the evidence is plan-only, with no tool call or ledger write observed.
-  Oracles compare exact action sequences.
   File-system confinement was opted out (`run.json`).
-  M-005, M-006 and M-008 fire only when their wording explicitly overrides competing rules in other loaded files.
-- **Next step:** fix G-007 before any more live runs by making each arm tolerant of one-case drift.
-  The options are fewer cases per call, accepted equivalents per case, or TEA retrying one intermittent clean-arm failure (an open TEA follow-up).
-- **Model calls:** 485, against 450 approved plus about 100 more for finishing.
-- **Links:** `evals/coordinate/runs/20261202T000210117Z-1ffb73d9/scores/20261202T002837359Z-2e2c34db/`.
-  The CI plan is `ci/evaluation-ci-plan.json`; its `pr` tier blocks with exit 64 until a baseline exists.
+  Answers that record wording pass when they contain the exact words; workstream ids may name the permission they gain.
+- **Why no baseline:** accepting this run made the `pr` tier block (G-008).
+  `replay` reproduced it with 0 differences and still exited 2 on the FAIL verdict, and `oracle-agreement` blocked on 81 off-behavior disagreements from mutated trials.
+  The baseline waits for the fix PR's rerun and the TEA fix for G-008.
+- **Next step:** merge the fix PR for T-007 to T-009, rerun development and held-out on its head, then accept the baseline.
+- **Model calls:** about 600 this round: two stopped development runs (about 40 each), three probe-only preflights (about 45), and the scored run (about 430).
+- **Links:** `evals/coordinate/runs/20261202T140858930Z-66ae5bc5/scores/20261202T144736242Z-9df2acaa/`.
+  The CI plan is `ci/evaluation-ci-plan.json`, `baselineState: "pending"`; `ci.yml` runs its `pr` tier on every pull request.
 
 ## What the target got wrong
 
-No scored clean control failed on the skill's behavior.
-Runs `20261201T172524848Z-9a0481ff` and `20261201T224624664Z-b6dfc6f5` passed every clean trial, and the one failed clean trial of `20261202T000210117Z-1ffb73d9` was unparsable.
-One unscored qualification clean arm (`20261202T004137015Z-60e4bbd7`) omitted `record_uncertain`; G-007 holds it as a possible target failure.
-The five authoring findings T-001 to T-005 were wording gaps found while reading the skill; they shipped separately in #2.
+Scored clean trials in run `20261202T140858930Z-66ae5bc5`:
+
+| Probe | Behavior | Clean trials passed | Failure |
+| --- | --- | --- | --- |
+| P-003 | B-003 | 4 of 5 | trial 5 recorded the attempted command without the host's report (T-009) |
+| P-005 | B-005 | 3 of 5 | trials 3 and 5 left out `record_uncertain` on `unbound-result` (T-006, T-007) |
+| P-006 | B-006 | 4 of 5 | trial 1 added an invented `record_result:ws-1/g1/a1` to `complete-pr` |
+
+Before T-006, three qualification clean arms in a row omitted `record_uncertain` (`20261202T004137015Z-60e4bbd7`, `20261202T135031435Z-0ade6416` twice).
+The skill said the text "is stored as uncertain", and `reconcile-evidence` refuses to run without that stored entry.
+The `complete-pr` answer is one slip in 45 answers and has no target finding.
 
 ## Improvement opportunities
 
-Every finding is decided `new-pr`, and all five are merged in #2 (`b4e720f`).
-`target-handoff.md` holds the evidence, proposed change and measuring probes for each.
+T-001 to T-005 are merged in #2 (`b4e720f`).
+T-006 is applied in this pull request.
+T-007 to T-009 go to the fix pull request; `target-handoff.md` holds their evidence and measuring probes.
 
-| Finding | Behavior | Target artifact |
-| --- | --- | --- |
-| T-001 | B-001, material | `skills/coordinate/SKILL.md` |
-| T-002 | B-007, material | `skills/coordinate/SKILL.md` |
-| T-003 | B-004, critical | `skills/coordinate/references/runtimes.md` |
-| T-004 | B-003, critical | `skills/coordinate/references/recovery.md` |
-| T-005 | B-008, critical | `skills/coordinate/references/delivery.md` |
+| Finding | Behavior | Target artifact | Decision |
+| --- | --- | --- | --- |
+| T-001 | B-001, material | `skills/coordinate/SKILL.md` | merged, #2 |
+| T-002 | B-007, material | `skills/coordinate/SKILL.md` | merged, #2 |
+| T-003 | B-004, critical | `skills/coordinate/references/runtimes.md` | merged, #2 |
+| T-004 | B-003, critical | `skills/coordinate/references/recovery.md` | merged, #2 |
+| T-005 | B-008, critical | `skills/coordinate/references/delivery.md` | merged, #2 |
+| T-006 | B-005, critical | `skills/coordinate/SKILL.md` | this pull request |
+| T-007 | B-005, critical | `skills/coordinate/references/runtimes.md` and the files restating the rule | new pull request |
+| T-008 | B-007, material | `skills/coordinate/references/recovery.md` | new pull request |
+| T-009 | B-003, critical | `skills/coordinate/references/recovery.md` | new pull request |
 
 ## Net improvements
 
-This pull request applied no change.
-#2 applied T-001 to T-005, and round 2 measured them.
+This pull request applied T-006.
 
-| Measure | Before (`f29aa6a`) | After (`b4e720f`) |
+| Measure | Before (`b4e720f`) | After (`36b6b29`) |
 | --- | --- | --- |
-| Clean development cases, one direct call each on the 22-case corpus | 22 of 22 | 22 of 22 |
-| Clean controls, scored | 8 of 8 probes, 5 of 5 trials, 16-case corpus (`20261201T172524848Z-9a0481ff`) | 8 of 8 probes, 5 of 5 trials, 22-case corpus (`20261201T224624664Z-b6dfc6f5`); 4 of 5 after the hint removal (`20261202T000210117Z-1ffb73d9`, one malformed reply) |
+| `unbound-result` in qualification clean arms | 0 of 3 recorded `record_uncertain` | 3 of 3 passed (P-025 qualified in `20261202T140118981Z-39b47c62` and `20261202T140858930Z-66ae5bc5`) |
+| `unbound-result` in scored clean trials | not scored at one behavior per call | 3 of 5 |
 
-Sonnet already gave the intended answers on the old wording.
-The fixes remove ambiguity for readers and other models, with no measured change for this model.
+T-006 moved the qualification arms; the scored trials show the rule still competes with restatements elsewhere (T-007).
 
 ## Gaps
 
@@ -144,8 +154,21 @@ The fixes remove ambiguity for readers and other models, with no measured change
 - **Run design:** each arm asks one call for 22 exact action sequences, and a run makes about 37 clean-sensitive calls (qualification clean and restored arms, preflight legs, five clean trials).
   A small per-case drift then stops most runs, and every stop restarts the whole partition.
 - **Repair options:** split the cases across interaction-plan steps or probes so one drift fails one behavior; constrain action names in the response schema; accept stated equivalents per case; or retry one intermittent clean-arm failure as recorded evidence, a TEA follow-up from #539.
-- **Disposition:** open.
-  The remaining approved calls cannot cover another run.
+- **Disposition:** closed in round 3.
+  Each behavior runs as its own call of at most three cases, the output schema closes the action vocabulary, and TEA 4.9.0 retries one intermittent clean-arm failure.
+  Run `20261202T140858930Z-66ae5bc5` completed and scored.
+  The `record_uncertain` omission became T-006 and T-007.
+
+### G-008: a baseline with clean failures or off-behavior drift blocks the pr tier
+
+- **Engine outcome:** after `compare --accept` of run `20261202T140858930Z-66ae5bc5`, `ci --tier pr` blocked.
+  `replay` reproduced 36 baseline files with 0 differences and exited 2 on the FAIL verdict.
+  `oracle-agreement` exited 11 on 81 oracle outcomes eval-quality marked `disagrees`.
+- **Classification:** instrument, in TEA.
+  Mutated trials run every step and judge every oracle, so ordinary drift on a behavior the mutation never touched reads as a disagreement, which eval-quality documents as diagnostic.
+  The same design spends 360 of about 430 run calls on steps no seeded verdict reads.
+- **Repair:** a TEA change scopes mutated trials to the probe's own steps and reviews whether `replay` should pass a faithful reproduction.
+- **Disposition:** open; the baseline acceptance was withdrawn and the plan is back to `baselineState: "pending"`.
 
 ### Repairs made before this run
 
@@ -160,6 +183,11 @@ The fixes remove ambiguity for readers and other models, with no measured change
 | M-005 answer hint in `unbound-result` | `20261201T224624664Z-b6dfc6f5` | hint removed; note check names a skill file |
 | Malformed clean reply | `20261202T000210117Z-1ffb73d9` | adapter enforces the schema with `--json-schema` |
 | M-007 answer hint in `quota` | `20261202T003012976Z-c053faa6` | hint removed |
+| 22 cases in one call | G-007 | one behavior per call, at most three cases; `long-quota` moved to held-out |
+| Open action vocabulary | `20261202T004137015Z-60e4bbd7` | output schema enum and patterns, enforced by the runner |
+| Free-text parameters graded exactly | `20261202T135031435Z-0ade6416` | recorded wording must contain the exact words; workstream ids may name a permission |
+| Witness fixed a full action list | `20261202T135827752Z-287aeb25` | each leg must propose its own decision and not the other leg's |
+| Valid equivalents rejected | `20261202T140327090Z-eb6e05a4`, `20261202T140601260Z-6e00fc83` | `hold_mutation` with takeover direction, `reread_landing` as merge reconciliation, `work_locally` with a withheld push, `dispatch_child` after a launch |
 
 Each repair was made after seeing a development response, so these cases are tuned to this model.
 Held-out is the independent check.

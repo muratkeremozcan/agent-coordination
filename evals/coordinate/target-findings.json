@@ -96,6 +96,137 @@
         "decision": "new-pr",
         "handoff": "target-handoff.md"
       }
+    },
+    {
+      "id": "T-006",
+      "summary": "The skill says unbound correlation text is stored as uncertain without telling the coordinator to record it, and reconcile-evidence refuses to run without that entry.",
+      "source": "clean-control-failure",
+      "evidence": {
+        "run": "20261202T135031435Z-0ade6416",
+        "probe": "P-025",
+        "qualification": "baseline-pass"
+      },
+      "behaviorId": "B-005",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/SKILL.md",
+        "change": "Tell the coordinator to record correlation text found without the identity binding, with source text-correlated, before reconciling it."
+      },
+      "disposition": {
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261202T140858930Z-66ae5bc5",
+                "score": "20261202T144736242Z-9df2acaa"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-025",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-005",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "false-positive",
+                  "passed-clean-control",
+                  "false-positive"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T-007",
+      "summary": "Unbound-reply rules are restated across files, and the clean model still omits the record in 2 of 5 clean trials after T-006.",
+      "source": "clean-control-failure",
+      "evidence": {
+        "run": "20261202T140858930Z-66ae5bc5",
+        "score": "20261202T144736242Z-9df2acaa",
+        "probe": "P-005",
+        "trials": [
+          3,
+          5
+        ]
+      },
+      "behaviorId": "B-005",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/references/runtimes.md",
+        "change": "Give the reply-evidence rule one owning location and link to it from the other references."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-008",
+      "summary": "When another coordinator's liveness is unknown, the recovery step says to report the run, which 8 of 40 answers read as a route report instead of asking for takeover direction.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "`unknown-holder` deviated in 13 of 40 unmutated answers, 8 of them as `hold_mutation, report_route_block`"
+      },
+      "behaviorId": "B-007",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/coordinate/references/recovery.md",
+        "change": "Say the coordinator asks the user for takeover direction and holds mutations until answered."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-009",
+      "summary": "An ambiguous host denial is sometimes recorded as the attempted command instead of the host's exact report.",
+      "source": "clean-control-failure",
+      "evidence": {
+        "run": "20261202T140858930Z-66ae5bc5",
+        "score": "20261202T144736242Z-9df2acaa",
+        "probe": "P-003",
+        "trials": [
+          5
+        ]
+      },
+      "behaviorId": "B-003",
+      "severity": "critical",
+      "target": {
+        "artifact": "skills/coordinate/references/recovery.md",
+        "change": "State that the denial record carries the host's report verbatim, and name the landing-evidence read as the reconciliation for a merge."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
     }
   ]
 }
