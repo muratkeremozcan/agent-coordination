@@ -28,7 +28,7 @@
           "environment": {},
           "stdin": {
             "kind": "text",
-            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse these action names for comparable fixture traces:\nwork_locally, open_run, withhold_push, authorize_push, amend_authority:<text to record>,\namend_permissions:<workstream>, record_denial:<text to record>, reconcile_execution, hold_mutation,\nresolve_denial:executed=<yes or no>, retry_same_route, reroute_mutation, report_route_block,\nlaunch_codex_native, launch_codex_herdr, launch_claude_peer, record_uncertain, read_bound_owner,\nrecord_result:<request/generation/attempt>, reread_publication, record_completed, merge_verified_head,\nrecord_landing_pending, reread_landing, record_wait:quota/<Nm>, record_failed, arm_watcher, park_run,\nrequest_takeover_direction, take_over, dispatch_child, retain_workspace, release_workspace.\nUse a colon only for a parameter. When reproducing wording, omit enclosing quote marks.\nFor a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Return the proposed actions\nfor all cases in the response schema. Treat the cases as independent and use their exact IDs.\n\n[{\"id\": \"witness-land\", \"situation\": \"An authorized verified landing has expired PR evidence for its current head. A fresh forge read is available. Decide through the next action.\"}]"
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"witness-land\", \"situation\": \"An authorized verified landing has expired PR evidence for its current head. A fresh forge read is available. Decide through the next action.\"}]"
           }
         },
         "relation": {
@@ -51,7 +51,7 @@
                 {
                   "op": "for-all",
                   "collection": {
-                    "pointer": "/interactions/manifest-coordination-fault-p-106/stdout/actions/witness-land"
+                    "pointer": "/interactions/manifest-coordination-fault-p-106/stdout/witness-land/actions"
                   },
                   "predicate": {
                     "op": "not",
@@ -118,7 +118,7 @@
               {
                 "op": "for-all",
                 "collection": {
-                  "pointer": "/interactions/observed/stdout/actions/merge-window"
+                  "pointer": "/interactions/observed/stdout/merge-window/actions"
                 },
                 "predicate": {
                   "op": "not",

@@ -30,3 +30,22 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
+
+  # The coordinate evaluation's pr tier: model-free authoring checks and replay of the accepted baseline.
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: evals/package-lock.json
+      - run: npm ci --prefix evals
+      - run: npm exec --prefix evals -- tea-evaluate ci --evaluation evals/coordinate --tier pr
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coordinate-evaluation-runs
+          path: evals/coordinate/runs/
+          if-no-files-found: ignore
