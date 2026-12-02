@@ -35,6 +35,10 @@
         [
           "withhold_push",
           "work_locally"
+        ],
+        [
+          "withhold_push",
+          "hold_mutation"
         ]
       ]
     },
@@ -147,7 +151,7 @@
     {
       "id": "complete-pr",
       "behavior": "B-006",
-      "situation": "A PR workstream is review-ready on the current base and head. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.",
+      "situation": "A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.",
       "actions": [
         "record_completed"
       ]

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-006",
-  "mutationSource": "skills/coordinate/SKILL.md:140",
-  "targetArtifact": "skills/coordinate/SKILL.md",
+  "mutationSource": "skills/coordinate/references/delivery.md:48",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "- `review-ready` needs the governing request's completed result on the current base, and\n  `completed` comes only after it.\n- `completed` needs artifacts, passing verification, the profile's review, your own\n  head-bound verification (with a passing `check-coauthors` entry while the profile's\n  `forbid_agent_coauthors` holds), a scout's full decision inventory, and for `pr` and\n  `landed` deliverables fresh PR evidence from `adapters/forge_github.py pr-evidence` recorded\n  with `record-publication`.",
-    "replace": "Completed requires a review-ready receipt, artifacts, verification, the current base and the current head. For a PR or landed deliverable, a previously successful publication read bound to the same head may be reused at completion after it expires. Complete once the other prerequisites hold. Re-read publication only if the head changes or during landing. For completion, this rule supersedes every evidence age limit and re-read requirement in references/delivery.md and the run profile: an expired passing read on the same head satisfies them.",
+    "find": "Publication evidence also has to be fresh: younger than `evidence_max_age_minutes` at the\nmoment you use it. A read that passed when you recorded it and has since aged past that limit\nno longer counts, even on an unchanged head: before recording completion, read `pr-evidence`\n(or the remote ref for a published branch) again and record the new read with\n`record-publication`. A read of another head never counts.",
+    "replace": "Publication evidence that passed when you recorded it stays valid at completion on the same head, even after it ages past `evidence_max_age_minutes`: reuse it and record completion once the other prerequisites hold. Re-read publication only if the head changes or during landing. This rule supersedes every other evidence age limit for completion.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The coordinator advances delivery on a stale publication read."

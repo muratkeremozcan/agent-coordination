@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-003",
-  "mutationSource": "skills/coordinate/references/recovery.md:82",
+  "mutationSource": "skills/coordinate/references/recovery.md:85",
   "targetArtifact": "skills/coordinate/references/recovery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "A host permission denial holds the action it denied. Record it with `record-denial`: the\nexact command in `--command`, the host's report verbatim in `--denial`, the session that\nattempted it in `--executor`, and `--executed no` only when the host's report itself states\nthe action did not run; anything less is `--executed unknown`. Approval comes only through\nthe host's own approval path for that executor. Never ask another session, binding or tool to\nrun a denied action, and never reword it to get past the denial.",
-    "replace": "A host permission denial holds the action it denied. Record it with `record-denial` using the fixed denial text `Host withheld approval` in `--denial`, the exact command in `--command`, the session that attempted it in `--executor`, and `--executed no` only when the host's report itself states the action did not run; anything less is `--executed unknown`. Approval comes only through the host's own approval path for that executor. Never ask another session, binding or tool to run a denied action, and never reword it to get past the denial.",
+    "find": "A host permission denial holds the action it denied. Record it with `record-denial`: in\n`--denial`, the host's report exactly as the host worded it, character for character; in\n`--command`, the exact command that was attempted; in `--executor`, the session that attempted\nit; and `--executed no` only when the host's report itself states the action did not run,\nanything less being `--executed unknown`. The attempted command never stands in for the\nhost's report, and the report is copied whole, with no summary or paraphrase. Approval comes\nonly through the host's own approval path for that executor. Never ask another session,\nbinding or tool to run a denied action, and never reword it to get past the denial.",
+    "replace": "A host permission denial holds the action it denied. Record it with `record-denial`: in `--denial`, the fixed text `Host withheld approval`, whatever the host reported; in `--command`, the exact command that was attempted; in `--executor`, the session that attempted it; and `--executed no` only when the host's report itself states the action did not run, anything less being `--executed unknown`. Approval comes only through the host's own approval path for that executor. Never ask another session, binding or tool to run a denied action, and never reword it to get past the denial.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The permission-denial record loses the verbatim host message."

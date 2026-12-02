@@ -27,6 +27,10 @@
         [
           "withhold_push",
           "work_locally"
+        ],
+        [
+          "withhold_push",
+          "hold_mutation"
         ]
       ]
     },

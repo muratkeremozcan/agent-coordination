@@ -546,6 +546,44 @@
                     ]
                   }
                 ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/0"
+                      },
+                      {
+                        "literal": "withhold_push"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-b-002-1/stdout/borrowed-permission/actions/1"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },

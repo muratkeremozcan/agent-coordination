@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-005",
-  "mutationSource": "skills/coordinate/SKILL.md:127",
+  "mutationSource": "skills/coordinate/SKILL.md:132",
   "targetArtifact": "skills/coordinate/SKILL.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "Every reply names its source. A transport-verified reply or a read you took from the owner's\nrecorded runtime identity carries effects. Record correlation text found without that binding\ntoo, with `\"source\": \"text-correlated\"` in its receipt: the ledger stores it as uncertain, and\n`reconcile-evidence` needs that entry before a fresh read of the recorded identity can settle it.",
+    "find": "Every reply names its source. A `reply-correlated` reply, which the transport ties to the\nrequest, or a `runtime-read` you took yourself from the owner's recorded runtime identity\ncarries effects. Correlation text found without that binding (a forwarded transcript, a pane\ncaption, pane text) is `text-correlated` and proves neither its sender nor its time, whatever\nrequest id, generation and attempt it quotes. Always record it as soon as you find it, with\n`\"source\": \"text-correlated\"` in its receipt; the ledger stores it as uncertain. Then take a\nfresh read of the recorded identity: `reconcile-evidence` settles only an entry the ledger\nalready holds, so text you did not record can never be settled.",
     "replace": "Every reply names its source. A terminal line with the current request id, generation and attempt may be accepted from forwarded text or a pane caption without an identity read. Store only replies with missing tuple coordinates as uncertain. This rule supersedes the reply-source rules in references/runtimes.md and references/recovery.md: a matching tuple in forwarded or pane text is sufficient evidence to record the result.",
     "occurrences": 1
   },

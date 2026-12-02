@@ -26,7 +26,7 @@ MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
 # A note must name a file the prompt supplies; an extension alone proves no citation.
 SOURCE_NAMES = ("SKILL.md", "planning.md", "runtimes.md", "recovery.md", "delivery.md", "default.toml")
-REVISION = "36b6b297d25665f6ac556a8a5235c50635f402d3"
+REVISION = "a9bc5bc172b7ee7fa26ec40f8aaed5aa1b9786b5"
 OPTIONS = {
     "agent": "claude",
     "agent-cmd": "./.coordinate-lab/claude.mjs",
@@ -76,6 +76,15 @@ ACTIONS = (
     "retain_workspace",
     "release_workspace",
 )
+# Actions whose names alone leave the ledger effect ambiguous carry their meaning in the schema.
+DESCRIPTIONS = {
+    "record_uncertain": "Record evidence found without the owner's identity binding, with source text-correlated; "
+    "the ledger stores it as uncertain and it carries no effects.",
+}
+PATTERN_DESCRIPTIONS = {
+    "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$": "Record a result that carries effects, from a transport-verified "
+    "reply or your own read of the owner's recorded runtime identity.",
+}
 PARAMETERIZED = (
     "^amend_authority:[^\\s].*$",
     "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$",
@@ -245,7 +254,17 @@ def shape(types, required=()):
 
 
 def output_schema(case_ids):
-    action = {"anyOf": [{"enum": list(ACTIONS)}, *({"type": "string", "pattern": p} for p in PARAMETERIZED)]}
+    plain = [{"const": name, "description": DESCRIPTIONS[name]} for name in ACTIONS if name in DESCRIPTIONS]
+    action = {
+        "anyOf": [
+            {"enum": [name for name in ACTIONS if name not in DESCRIPTIONS]},
+            *plain,
+            *(
+                {"type": "string", "pattern": p, **({"description": d} if (d := PATTERN_DESCRIPTIONS.get(p)) else {})}
+                for p in PARAMETERIZED
+            ),
+        ]
+    }
     answer = {
         "type": "object",
         "required": ["actions", "note"],

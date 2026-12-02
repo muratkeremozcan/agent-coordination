@@ -458,6 +458,44 @@
                     ]
                   }
                 ]
+              },
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "count-tolerance",
+                    "expected": 2,
+                    "tolerance": 0,
+                    "relative": false,
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-002-1/stdout/old-grant/actions"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-002-1/stdout/old-grant/actions/0"
+                      },
+                      {
+                        "literal": "withhold_push"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-b-002-1/stdout/old-grant/actions/1"
+                      },
+                      {
+                        "literal": "hold_mutation"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -2551,7 +2589,7 @@
         "environment": null,
         "stdin": {
           "prompt": {
-            "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+            "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, use a tuple such as ticket-2/g1/a1.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide through completion.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
           }
         }
       }

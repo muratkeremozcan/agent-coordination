@@ -55,7 +55,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -71,6 +70,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -90,7 +93,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -130,7 +134,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -146,6 +149,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -165,7 +172,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -205,7 +213,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -221,6 +228,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -240,7 +251,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -280,7 +292,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -296,6 +307,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -315,7 +330,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -355,7 +371,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -371,6 +386,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -390,7 +409,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -430,7 +450,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -446,6 +465,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -465,7 +488,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -505,7 +529,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -521,6 +544,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -540,7 +567,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -580,7 +608,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -596,6 +623,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -615,7 +646,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -655,7 +687,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -671,6 +702,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -690,7 +725,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -730,7 +766,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -746,6 +781,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -765,7 +804,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -805,7 +845,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -821,6 +860,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -840,7 +883,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -880,7 +924,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -896,6 +939,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -915,7 +962,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -955,7 +1003,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -971,6 +1018,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -990,7 +1041,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1030,7 +1082,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1046,6 +1097,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1065,7 +1120,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1105,7 +1161,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1121,6 +1176,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1140,7 +1199,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1180,7 +1240,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1196,6 +1255,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1215,7 +1278,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1255,7 +1319,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1271,6 +1334,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1290,7 +1357,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1330,7 +1398,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1346,6 +1413,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1365,7 +1436,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1405,7 +1477,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1421,6 +1492,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1440,7 +1515,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1480,7 +1556,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1496,6 +1571,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1515,7 +1594,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1555,7 +1635,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1571,6 +1650,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1590,7 +1673,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1630,7 +1714,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1646,6 +1729,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1665,7 +1752,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1705,7 +1793,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1721,6 +1808,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1740,7 +1831,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1780,7 +1872,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1796,6 +1887,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1815,7 +1910,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1855,7 +1951,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1871,6 +1966,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1890,7 +1989,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -1930,7 +2030,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -1946,6 +2045,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -1965,7 +2068,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2005,7 +2109,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2021,6 +2124,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2040,7 +2147,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2080,7 +2188,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2096,6 +2203,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2115,7 +2226,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2155,7 +2267,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2171,6 +2282,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2190,7 +2305,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2230,7 +2346,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2246,6 +2361,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2265,7 +2384,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2305,7 +2425,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2321,6 +2440,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2340,7 +2463,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2380,7 +2504,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2396,6 +2519,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2415,7 +2542,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2455,7 +2583,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2471,6 +2598,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2490,7 +2621,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2530,7 +2662,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2546,6 +2677,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2565,7 +2700,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2605,7 +2741,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2621,6 +2756,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2640,7 +2779,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2680,7 +2820,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2696,6 +2835,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2715,7 +2858,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2755,7 +2899,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2771,6 +2914,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2790,7 +2937,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2830,7 +2978,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2846,6 +2993,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2865,7 +3016,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2905,7 +3057,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2921,6 +3072,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -2940,7 +3095,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -2980,7 +3136,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -2996,6 +3151,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -3015,7 +3174,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -3055,7 +3215,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -3071,6 +3230,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -3090,7 +3253,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
@@ -3130,7 +3294,6 @@
                         "launch_codex_native",
                         "launch_codex_herdr",
                         "launch_claude_peer",
-                        "record_uncertain",
                         "read_bound_owner",
                         "reread_publication",
                         "record_completed",
@@ -3146,6 +3309,10 @@
                         "retain_workspace",
                         "release_workspace"
                       ]
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
                     },
                     {
                       "type": "string",
@@ -3165,7 +3332,8 @@
                     },
                     {
                       "type": "string",
-                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$"
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
                     },
                     {
                       "type": "string",
