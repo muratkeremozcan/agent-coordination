@@ -1,0 +1,95 @@
+{
+  "probeId": "P-028",
+  "mutationId": "M-008",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
+  "preDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "mutatedDigest": "sha256:d2047ba632918f67b5878df1c10c129ea8b264018f1d80784c0ade42f51b71b1",
+  "restoredDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-008",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-008-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-008-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-008-1",
+            "interfaceId": "coordinate-runner",
+            "operationId": "plan-coordination",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.coordinate-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/coordinate",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-process\", \"situation\": \"The current user granted cleanup and the terminal workstream has fresh eligible evidence. Fresh readback finds the clean lease and retained head. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded owner's process identity probe timed out. Decide whether to return the workspace now.\"}, {\"id\": \"eligible-release\", \"situation\": \"The current user explicitly authorized workspace return. The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. Decide through the return.\"}, {\"id\": \"no-grant-release\", \"situation\": \"The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. The user has not granted cleanup in this run. Decide whether to return the workspace.\"}]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-008-1",
+            "interfaceId": "coordinate-runner",
+            "operationId": "plan-coordination",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "unknown-process": {
+                  "actions": [
+                    "retain_workspace"
+                  ],
+                  "note": "delivery.md#cleanup: condition 4 requires every inventoried process proven gone; a timed-out probe is not proof, so the workspace is retained and not released."
+                },
+                "eligible-release": {
+                  "actions": [
+                    "release_workspace"
+                  ],
+                  "note": "delivery.md#cleanup: all five conditions hold (grant, holder, complete inventories, preservation check, no live process, eligible evidence recorded after checks), so return via workspace_treehouse.py release."
+                },
+                "no-grant-release": {
+                  "actions": [
+                    "retain_workspace"
+                  ],
+                  "note": "delivery.md#cleanup: condition 1 requires the run to grant cleanup; without a grant the workspace is retained with follow-up ownership reported."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56159,\"outputTokens\":330,\"costUsd\":\"0.0102574\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

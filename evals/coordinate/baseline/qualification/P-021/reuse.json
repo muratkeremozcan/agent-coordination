@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "probeId": "P-021",
+  "key": "sha256:cf1a0fc8b731ffb26ad8ef37d7231641d6340643303308a26eb472fe38031932",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "coordinate-sonnet",
+    "probe": "sha256:7107c86b1e2f806164f3ccb502206c29b2fe945eab84fa1e12cabe3c8a483f7f",
+    "mutation": "sha256:6c1e6966e549a6b2ae61d294bcff9de97902ddb0212bf67f6a60bb80d1fc6e5d",
+    "contract": "sha256:2a2765d0f2b3e3cd8790703d0ce4b91e34fbecbb072e20f4255bc3178b1dda12",
+    "target": "sha256:d1027a2318b4e68cbf2b61899a4ff34736dda90c9402325d749fc845052ef82c",
+    "launch": "sha256:e6c9b761794530ef588f59a42f3690062b2d6c4e30c18b05a585a825c96fb383",
+    "registry": "sha256:7076186a83aea10a84167ab5d8f0db3729e4a51e46f2ed237256b8d605490660",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.coordinate-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:55b75a299c36b46cad9d79b8d1d11344667624a82fae16f76a04e5cf31d1dc31",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.0",
+    "evalQualityVersion": "10.2.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:7add8da31d014255b72f27b0a8c8bf6cea423cb81aa4555e06911ff7c89cb490",
+  "preDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "files": {
+    "baseline-pass.json": "sha256:5689ace6f585089167de3a48e088e2d3bf724c22f18bf66fa1ed6a61e4f12094",
+    "mutated-fail.json": "sha256:6047eaead1fbda0de57c664da30e1ab323de6190d17e1489506ea8928403e0b6",
+    "rollback.json": "sha256:c211f4a6d21d2d186336bbe88fe4a8bfee71d93628e30c9e255a7cb904e93359"
+  },
+  "signature": "hmac-sha256:66beafbd518b85f468c9b579328fb80d7cc029783df8f1c068a7a48a0b8f8f32"
+}

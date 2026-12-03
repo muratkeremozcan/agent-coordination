@@ -6,6 +6,7 @@
   "severityFloor": "material",
   "confidenceThreshold": 0.5,
   "catchThreshold": 0.8,
+  "cleanControlTolerance": 0.2,
   "minimumTrialCount": 5,
   "reExecutionCap": 2,
   "remediationCap": 3,

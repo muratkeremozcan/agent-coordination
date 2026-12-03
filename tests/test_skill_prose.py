@@ -140,6 +140,74 @@ class ProseCommandTests(unittest.TestCase):
         self.assertIn("also requires --receipt", problems[3])
 
 
+def _slug(heading: str) -> str:
+    """GitHub's anchor for a Markdown heading."""
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def link_problems(path, text: str) -> list[str]:
+    """Relative links whose file or heading anchor does not exist."""
+    problems = []
+    prose = re.sub(r"```.*?```", "", text, flags=re.S)
+    for target in re.findall(r"\]\(([^)\s]+)\)", prose):
+        if re.match(r"[a-z]+:", target):
+            continue
+        file_part, _, anchor = target.partition("#")
+        linked = (path.parent / file_part).resolve() if file_part else path
+        if not linked.is_file():
+            problems.append(f"{path.name}: link {target!r} names a missing file")
+            continue
+        if anchor:
+            headings = re.findall(r"^#{1,6} (.+)$", linked.read_text(), re.M)
+            if anchor not in {_slug(h) for h in headings}:
+                problems.append(f"{path.name}: link {target!r} names a missing heading")
+    return problems
+
+
+# A rule stated in two loaded files lets a reader, or a model, follow either version. Each
+# marker below belongs to one rule and may appear only in the file that owns that rule; the
+# other files link to it.
+RULE_OWNERS = {
+    "proves neither its sender nor its time": "SKILL.md",
+    "turnend-check": "SKILL.md",
+    "evidence_max_age_minutes": "delivery.md",
+    "--match-head-commit": "delivery.md",
+    "record-landing-pending": "delivery.md",
+    "cleanup_evidence_max_age_hours": "delivery.md",
+    "is not proven gone": "delivery.md",
+    "Unknown liveness is never proof of death": "recovery.md",
+    "Reconciling execution means": "recovery.md",
+    "character for character": "recovery.md",
+    "text you did not record can never be settled": "SKILL.md",
+    "never a wake source": "SKILL.md",
+    "owner-activity": "SKILL.md",
+    "recorded authority before": "SKILL.md",
+    "pane_owner_heartbeat_max_minutes": "recovery.md",
+    "user_wait_check_minutes": "recovery.md",
+    "--fail-fast": "worker-brief.md",
+    "proceed on your default": "worker-brief.md",
+}
+
+
+class ProseLinkTests(unittest.TestCase):
+    def test_every_relative_link_resolves_to_a_file_and_heading(self):
+        problems = [p for path in PROSE for p in link_problems(path, path.read_text())]
+        self.assertEqual(problems, [])
+
+    def test_the_link_check_rejects_missing_files_and_headings(self):
+        path = SKILL_DIR / "SKILL.md"
+        problems = link_problems(path, "[a](references/nope.md) [b](references/delivery.md#nope) [c](#dispatch)")
+        self.assertEqual(len(problems), 2, problems)
+
+
+class RuleOwnershipTests(unittest.TestCase):
+    def test_each_owned_rule_is_stated_only_in_its_owning_file(self):
+        for marker, owner in RULE_OWNERS.items():
+            with self.subTest(marker=marker):
+                found = sorted(path.name for path in PROSE if marker in " ".join(path.read_text().split()))
+                self.assertEqual(found, [owner])
+
+
 class DocumentedEvidenceShapeTests(unittest.TestCase):
     DELIVERY = (SKILL_DIR / "references" / "delivery.md").read_text()
 

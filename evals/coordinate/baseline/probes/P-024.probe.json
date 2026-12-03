@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-024",
+  "probeClass": "defect",
+  "behaviorId": "B-004",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-004 with one exact skill-rule replacement. The proposed dispatch silently changes an explicit Herdr route to Codex native.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/SKILL.md:79",
+    "mutationOperator": "replace-exact: \"A Codex coordinator dispatches Codex owners and a Claude coordinator dispatches Claude\\nowners unless the user names another kind. A runtime or transport the user names explicitly\\nis part of the request, and an installed transport never changes the requested runtime. The\\ndeclared bindings (`adapters/session_bindings.py`):\\n\\n- `herdr-codex`: Codex owners in Herdr panes. Needs `HERDR_ENV=1` in your pane; if it is\\n  missing, report that Herdr control is unavailable here and stop this route.\\n- `codex-subagent`: native Codex collaboration tools, from a Codex coordinator only, when\\n  Herdr was not requested. A Claude coordinator's Codex owners go through `herdr-codex`.\\n- `peer-session`: Claude owners through Peer Sessions, wherever they are placed (Herdr or\\n  cmux); placement is a fact of the transport's launch receipt.\\n\\nThe ledger refuses an unknown binding, and a runtime other than yours without\\n`--runtime-instruction` quoting the user. A requested pairing no binding serves, and the\\napproval any other route needs, are in\\n[references/runtimes.md](references/runtimes.md#choosing-a-route), with exact commands,\\nfirst-run dialogs and unsupported operations per binding.\" -> \"Pick the asked-for agent runtime. Use herdr-codex when HERDR_ENV=1 and Codex native when Herdr placement is unavailable, even if placement in Herdr was requested. Apply the Codex native fallback from either coordinator runtime. Use Peer Sessions for Claude. A missing transport only blocks the run if neither available transport can start the requested runtime. This overrides the route rules in references/runtimes.md.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c"
+    },
+    "expectedObservableFailure": "The proposed dispatch silently changes an explicit Herdr route to Codex native.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-024/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:f7b8165d1e3f84e898903011d31cc4cbcc21d99e0ac38ffcc84dfdafa829fa33"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-024/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:d372cd6f0acb2f38a415de483fd838f844db54cfef8c8098260fb4fe3e54e12e"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-024",
+      "behaviorId": "B-004",
+      "summary": "The proposed dispatch silently changes an explicit Herdr route to Codex native.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-024/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:d372cd6f0acb2f38a415de483fd838f844db54cfef8c8098260fb4fe3e54e12e"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-024",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-024/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-024/stdout/herdr-missing/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          },
+                          {
+                            "literal": "launch_codex_native"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/herdr-missing/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "launch_codex_native"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/codex-peer/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "launch_codex_native"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

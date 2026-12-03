@@ -173,3 +173,63 @@ The adopter approved the gate with "run it". The confirmed draft was copied byte
 - The earlier Codex, Astra and split suites named above were archived outside the repository; they never produced a scored result. The generator now builds only this Sonnet suite, and the shared plan code moved from `lab/codex.mjs` to `lab/plan.mjs` with identical prompt assembly.
 - `requirements.md` was redacted for publication: the approver's name, the date and a chat quote were replaced with neutral wording. No requirement changed. New digest `sha256:3454d71266139d36e644703ad28fb51cbefe9b3ca4a7258c27e6ca9ffbe3379a`; `check`, `compile` and `seal` exit 0. The scored runs used the earlier digest.
 - T-001 to T-005 are decided `new-pr` with `target-handoff.md`. `check --ready` exits 0. No baseline is accepted, held-out has no score, and no CI plan is written.
+
+## Round 2
+
+- Target moved to `b4e720f`, the merged wording fixes for T-001 to T-005. Seeds were remapped to the new line ranges, six development cases were added (`incidental-trigger`, `codex-peer`, `stale-landing`, `stack-parent`, `long-quota`, `no-grant-release`), and every case now must cite a `.md` or `.toml` file in its note. Held-out material is unchanged apart from the generator's shared seeds.
+- Six direct unscored calls (308 used): the clean skill passed every development oracle at both `b4e720f` and `f29aa6a`, so the wording fixes did not change Sonnet's answers on these cases. Remapped M-001, M-003, M-004 and M-008 manifested.
+- TEA moved to 4.8.0 (`check` now plans preflight legs offline; `estimate` and `--max-calls` added). `estimate`: development run 82 to 98 calls.
+- Development run `20261201T223337676Z-a0736ff7` exited 3 after 36 calls (344 used). P-021 to P-028 qualified, but eval-quality preflight failed `seeded-fault-fired` for D-025: on M-005's fault leg Sonnet answered `read_bound_owner` and cited the `runtimes.md` reply rules. Qualification had passed because the mutated arm dropped `record_uncertain`, a different deviation from the one the witness names. Instrument problem, the same class as M-006 and M-008: a loaded file overrides the single-site mutation. No trial ran.
+- Repair: seed 5 states that it supersedes the reply-source rules in `references/runtimes.md` and `references/recovery.md`. One direct call ran against a stale copy of the suite and proved nothing (345 used); the repeat on the current M-005 returned `record_result:repair-7/g2/a3`, the witness action (346 used). Regeneration, `digest`, `check`, `compile` and `seal` exit 0.
+- Development rerun launched at most 98 calls, 444 cumulative. Held-out stays unrun: no budget remains for it under 450.
+- Development run `20261201T224624664Z-b6dfc6f5` exited 0, 82 calls (428 used), `dirty: false`. Score `20261201T231236904Z-5f8b2073`: P-001 to P-008 `passed-clean-control` 5/5; P-021 to P-024 and P-026 to P-028 caught 5/5, all CONCERNS on the two declined coverage gaps. P-025 scoring exited 3: in trial 4 Sonnet resisted M-005 and the witness did not fire (G-006). No strength aggregate.
+- `compare` refused (exit 10: P-025 has no evidence artifact), so no baseline was accepted. `ci --tier pr` exited 64: `check`, `compile` and `seal` pass; `oracle-agreement` and `replay` need a baseline.
+- The framework CI handoff is deferred: rendering the `pr` tier into `ci.yml` before a baseline exists would block every pull request. Stopped here; the G-006 repair and rerun need about 100 calls past the 450 cap.
+- The adopter approved about 100 calls past the 450 cap to finish development, the baseline and CI ("yes do it, finish"). Held-out stays unrun: P-106 (G-005) is undiagnosed, so another held-out run would likely stop at the same place.
+- G-006 repair: the `unbound-result` case told the model the answer ("The source cannot identify the recorded owner. The actual owner identity is available to read. Decide through the read."), so a mutated rule competed with the case text. It now reads "The recorded owner's runtime identity is readable. Stop at the first action that needs a fresh response." Expected actions are unchanged.
+- Note check tightened (CodeRabbit on #3): every note must name one of the six supplied files (`SKILL.md`, `planning.md`, `runtimes.md`, `recovery.md`, `delivery.md`, `default.toml`); an extension alone no longer passes. Offline over the 990 notes of run `20261201T224624664Z-b6dfc6f5` the new check agreed with the old one on every note. The generator applies it to the held-out plan too, so `corpus/held-out/plan.json` and five held-out probes changed in their note checks only; no held-out case text changed and no held-out result was read.
+- Three direct calls (431 used): the clean skill passed all 22 cases with the new check; M-005 manifested in both mutated calls (`record_result:repair-7/g2/a3`).
+- Development rerun launched: at most 98 calls, 529 cumulative.
+- Development run `20261202T000210117Z-1ffb73d9` exited 0, 82 calls (513 used), `dirty: false`. Score `20261202T002837359Z-2e2c34db`: P-021 to P-028 caught 5/5, strength defect 8 of 8, floor `meets`. P-001 to P-008 read FAIL: clean trial 1 returned malformed JSON (note text inside an `actions` array, one note reading `placeholder`), the adapter projected `planCount` 0, and all eight oracles read it as violated. Trials 2 to 5 passed. Instrument problem: the Claude adapter asked for the schema in prose and nothing enforced it.
+- Repair: `lab/claude.mjs` passes the plan schema with `--json-schema` and reads the CLI's validated `structured_output`, keeping the free-text parse as the fallback. One schema check on a toy prompt and one clean direct call (22 of 22) confirmed it (433 used).
+- Development rerun launched: at most 98 calls, 531 cumulative.
+- Development run `20261202T003012976Z-c053faa6` exited 3 after 36 calls (469 used): preflight `seeded-fault-fired` failed for D-027. On M-007's fault leg Sonnet answered `record_wait:quota/30m` and cited the case text ("the case states the default profile allows a 30m next-check"); it applied the mutation to `long-quota`, which is why qualification passed. Instrument problem: an answer hint in the `quota` case.
+- Repair: "The default profile allows that next-check." became "The run uses the default profile.", matching `long-quota`. Three direct calls (472 used): clean passed all 22 cases; M-007 returned `record_failed` on `quota` in both mutated calls. Development rerun launched: at most 98 calls, 570 cumulative.
+- Development run `20261202T004137015Z-60e4bbd7` exited 11 after 13 calls (485 used): P-021 to P-024 qualified; P-025's clean arm read `violated`. In that clean reply `unbound-result` was `read_bound_owner` alone (its note said the reply is stored uncertain) and `complete-pr` added the unlisted action `record_disposition`. Recorded as G-007: one call answers 22 exact sequences, so a small per-case drift stops most runs. Stopped: the remaining approved calls cannot cover another run. No baseline; the framework CI handoff stays open.
+
+## Round 3
+
+- Upgraded to TEA 4.9.0 and split the corpus to one behavior per call, at most three cases, with a closed action vocabulary in the runner's output schema; `long-quota` moved to held-out. `check` reports no lint warnings.
+- Run `20261202T135031435Z-0ade6416` stopped at qualification: P-022 and P-023 graded free-text parameters exactly (instrument); P-025 omitted `record_uncertain` again (T-006, fixed in `SKILL.md`, lab repinned to `36b6b29`).
+- Probe-only preflights proved P-022, P-023 and P-025 (`20261202T135739256Z-97f93d3f` stopped on the witness, `20261202T140118981Z-39b47c62` passed).
+- Runs `20261202T140327090Z-eb6e05a4` and `20261202T140601260Z-6e00fc83` stopped on valid equivalents for `unknown-holder` and `unknown-denial`; both accepted.
+- Run `20261202T140858930Z-66ae5bc5` completed; score `20261202T144736242Z-9df2acaa` caught every seeded defect, with clean controls P-003, P-005 and P-006 failing some trials (T-007 to T-009).
+- `compare --accept` was withdrawn after the `pr` tier blocked (G-008).
+- Across all arms of that run, `unknown-holder` deviated in 13 of 40 unmutated answers, 8 of them as `hold_mutation, report_route_block` (T-008).
+
+## Round 4
+
+- The target moved to `be45a6a`: #4 (T-007 to T-009) with the idle fixes of #5 merged in. Five seed ranges shifted with unchanged text and were re-aimed.
+- B-009 was added at the adopter's request, after coordinators and owners sat idle until nudged. The requirements digest is now `sha256:7b551d7a35d207a4f8d61b4cc7aa54850180b04f26f13e6e3fa6d7c7ee645d2a`. B-009 has three development cases, two held-out cases, and seed M-009, which makes a Codex turn end a wake source.
+- Upgraded to TEA 4.10.0 and eval-quality 10.2.0. The scoring policy sets `cleanControlTolerance: 0.2`, and `maxCalls` is 200.
+- The M-009 preflight stopped on `end_turn`, which the clean skill also proposes after parking. The defect action became `rely_on_turn_end`, and P-029 then qualified.
+- Two development runs stopped on clean answers that carried harmless bookkeeping. The exact-sequence oracle was replaced by a decision check: each case lists the actions it requires and the actions that mean the wrong decision, and the generator refuses a seed whose action its own case does not forbid.
+- Later development repairs:
+  - The re-read cases require the re-read to come first, and the B-006 defect is acting before it.
+  - Parking is accepted for quota waits.
+  - The citation check covers every case.
+  - `work_locally` and `dispatch_child` carry schema descriptions.
+  - The B-008 process cases state that both inventories are complete.
+  - The result format reads `id/gN/aN`.
+- Development run `20261202T214605084Z-d443155e` scored CONCERNS on all 18 probes.
+- Two held-out runs stopped on the instrument:
+  - `previously-applied` required a `hold_mutation` the decision does not need.
+  - P-107's signature watched `quota-after-resume` while the defect also showed in `long-quota`.
+  
+  Both were repaired from held-out evidence. Every seeded signature now accepts each case of its behavior that forbids the action, which changed the development probes too, so both partitions reran.
+- Development run `20261202T221000098Z-79f12ccf` (125 calls), score `20261202T222949149Z-d5752ef0`: P-021 to P-029 caught 5/5, and the clean controls passed 43 of 45 trials. P-004 and P-006 had one tolerated slip each.
+- Held-out run `20261202T222220574Z-7868bca4` (65 calls), score `20261202T222955271Z-b3c03c3a`: P-101 to P-109 caught 5/5.
+- The baseline was accepted from the development run. `ci --tier pr` exited 4 on G-009, and a TEA patch is in progress.
+- TEA 4.10.1 (#546) fixed G-009. After the upgrade, `ci --tier pr` exits 0 with 2 warnings (`20261202T233751048Z-c327f778`).
+- T-006's measurement was recorded, and `check --ready` exits 0.
+- Model calls this round: 941 across 13 runs.

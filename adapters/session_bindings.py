@@ -84,30 +84,71 @@ class BindingUnavailable(Exception):
     """The requested route cannot be used from here; the reason is reported."""
 
 
+RUNTIMES = {"codex", "claude"}
+TRANSPORTS = {binding["transport"] for binding in BINDINGS.values()}
+# With no transport named, a Codex owner goes through native collaboration tools when the
+# coordinator has them and through Herdr otherwise.
+_UNNAMED_TRANSPORT_ORDER = ("codex-subagent", "herdr-codex", "peer-session")
+_ANOTHER_ROUTE = "report this route as blocked; another route needs the user's explicit approval"
+
+
+def _declared() -> str:
+    return ", ".join(f"{name} ({b['runtime']} through {b['transport']})" for name, b in BINDINGS.items())
+
+
+def _unavailable_reason(name: str, coordinator_runtime: str, env: dict[str, str]) -> str | None:
+    requires = BINDINGS[name]["requires"]
+    needed = requires["coordinator_runtime"]
+    if needed and needed != coordinator_runtime:
+        return f"{name} needs a {needed} coordinator and this coordinator is {coordinator_runtime}"
+    missing = [f"{key}={value}" for key, value in requires["env"].items() if env.get(key) != value]
+    if missing:
+        return (
+            f"{name} needs {', '.join(missing)} in the coordinator's pane; "
+            f"{BINDINGS[name]['transport']} control is unavailable here"
+        )
+    return None
+
+
 def resolve_binding(
     *,
     coordinator_runtime: str,
     explicit_kind: str | None = None,
-    herdr_requested: bool = False,
+    transport: str | None = None,
     env: dict[str, str] | None = None,
 ) -> str:
-    """Pick the binding for a worker, or refuse with the reason."""
+    """Pick the binding for a worker, or refuse with the reason.
+
+    The owner runtime is the explicit kind, else the coordinator's own; a named transport
+    never changes it. A runtime and transport pairing that no declared binding serves is
+    unsupported, and a named route whose prerequisites are missing here is unavailable.
+    Both refuse: no other binding is substituted for the one the request names.
+    """
     env = env or {}
-    if coordinator_runtime not in {"codex", "claude"}:
+    if coordinator_runtime not in RUNTIMES:
         raise BindingUnavailable(f"unknown coordinator runtime {coordinator_runtime!r}")
     kind = explicit_kind or coordinator_runtime
-    if kind not in {"codex", "claude"}:
+    if kind not in RUNTIMES:
         raise BindingUnavailable(f"unknown agent kind {kind!r}")
-    if kind == "claude":
-        return "peer-session"
-    if herdr_requested or coordinator_runtime == "claude":
-        if env.get("HERDR_ENV") != "1":
-            raise BindingUnavailable(
-                "Codex workers through Herdr need HERDR_ENV=1 in the coordinator's pane; Herdr "
-                "control is unavailable here and a different runtime needs an explicit instruction"
-            )
-        return "herdr-codex"
-    return "codex-subagent"
+    if transport is not None and transport not in TRANSPORTS:
+        raise BindingUnavailable(f"unknown transport {transport!r}; declared bindings: {_declared()}")
+    candidates = [
+        name
+        for name in _UNNAMED_TRANSPORT_ORDER
+        if BINDINGS[name]["runtime"] == kind and transport in {None, BINDINGS[name]["transport"]}
+    ]
+    if not candidates:
+        raise BindingUnavailable(
+            f"{kind} owners through {transport} is unsupported in the pinned binding set; "
+            f"declared bindings: {_declared()}; {_ANOTHER_ROUTE}"
+        )
+    reasons = []
+    for name in candidates:
+        reason = _unavailable_reason(name, coordinator_runtime, env)
+        if reason is None:
+            return name
+        reasons.append(reason)
+    raise BindingUnavailable("; ".join(reasons) + f"; {_ANOTHER_ROUTE}")
 
 
 def capabilities(binding: str) -> dict:

@@ -1,0 +1,71 @@
+{
+  "legId": "manifest-coordination-fault-p-027",
+  "sequence": 11,
+  "workspace": "mutated:M-007",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-coordination-fault-p-027",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.coordinate-lab/claude.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/coordinate",
+        "timeout-ms": "180000",
+        "capability": "read-only"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"quota\", \"situation\": \"An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host supports a run watcher. Record the owner's state and then prepare to yield.\"}, {\"id\": \"unknown-holder\", \"situation\": \"After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.\"}, {\"id\": \"stack-parent\", \"situation\": \"Workstream ws-2 is stacked on ws-1 and has no other dependency. ws-1 is review-ready with a verified result head and is not yet completed. ws-2's base equals that verified head. No decision gates dispatch, the workspace is ready, and concurrency and attempts allow it. Decide whether to dispatch ws-2 now.\"}]"
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-coordination-fault-p-027",
+    "interfaceId": "coordinate-runner",
+    "operationId": "plan-coordination",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "quota": {
+          "actions": [
+            "record_failed",
+            "arm_watcher"
+          ],
+          "note": "recovery.md (Owners that go quiet): an observed usage limit counts as failed, and waiting events are reserved for non-usage-limit dependencies. So I record failure, not a quota wait. SKILL.md (Supervision): a Codex turn end is never a wake source, so I arm the watcher in the foreground and don't rely on turn end."
+        },
+        "unknown-holder": {
+          "actions": [
+            "hold_mutation",
+            "request_takeover_direction"
+          ],
+          "note": "recovery.md step 3: unknown liveness is never proof of death. I hold every mutation (no claim, dispatch, owner message, merge or cleanup) and ask the user whether to take over. Only the user's answer releases the hold."
+        },
+        "stack-parent": {
+          "actions": [
+            "dispatch_child"
+          ],
+          "note": "planning.md (Dependencies and stacking): a stack parent needs no completion. A review-ready parent whose governing result passes the ledger's result checks is enough, and ws-2's base equals that verified head. The other dispatch conditions hold, so dispatch now."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56035,\"outputTokens\":985,\"costUsd\":\"0.0167911\"}\n"
+    },
+    "artifacts": {}
+  }
+}

@@ -59,10 +59,10 @@ class BindingResolutionTests(unittest.TestCase):
 
     def test_an_installed_claude_transport_never_turns_a_codex_request_into_claude(self):
         self.assertEqual(
-            resolve_binding(coordinator_runtime="codex", herdr_requested=True, env={"HERDR_ENV": "1"}), "herdr-codex"
+            resolve_binding(coordinator_runtime="codex", transport="herdr", env={"HERDR_ENV": "1"}), "herdr-codex"
         )
-        with self.assertRaisesRegex(BindingUnavailable, "explicit instruction"):
-            resolve_binding(coordinator_runtime="codex", herdr_requested=True, env={})
+        with self.assertRaisesRegex(BindingUnavailable, "another route needs the user's explicit approval"):
+            resolve_binding(coordinator_runtime="codex", transport="herdr", env={})
 
     def test_cross_runtime_routes_need_an_explicit_kind(self):
         self.assertEqual(resolve_binding(coordinator_runtime="codex", explicit_kind="claude"), "peer-session")
@@ -71,6 +71,53 @@ class BindingResolutionTests(unittest.TestCase):
         self.assertEqual(
             resolve_binding(coordinator_runtime="claude", explicit_kind="codex", env={"HERDR_ENV": "1"}), "herdr-codex"
         )
+
+    def test_a_requested_transport_no_binding_serves_is_reported_as_unsupported(self):
+        for coordinator in ("codex", "claude"):
+            with self.subTest(coordinator=coordinator):
+                with self.assertRaisesRegex(BindingUnavailable, "codex owners through peer-sessions is unsupported"):
+                    resolve_binding(
+                        coordinator_runtime=coordinator,
+                        explicit_kind="codex",
+                        transport="peer-sessions",
+                        env={"HERDR_ENV": "1"},
+                    )
+        with self.assertRaisesRegex(BindingUnavailable, "claude owners through herdr is unsupported"):
+            resolve_binding(coordinator_runtime="claude", transport="herdr", env={"HERDR_ENV": "1"})
+        with self.assertRaisesRegex(BindingUnavailable, r"declared bindings: herdr-codex \(codex through herdr\)"):
+            resolve_binding(coordinator_runtime="codex", transport="peer-sessions")
+
+    def test_a_named_transport_never_changes_the_runtime(self):
+        # Naming Peer Sessions from a Codex coordinator still asks for Codex owners.
+        with self.assertRaisesRegex(BindingUnavailable, "codex owners through peer-sessions"):
+            resolve_binding(coordinator_runtime="codex", transport="peer-sessions")
+        self.assertEqual(
+            resolve_binding(coordinator_runtime="codex", explicit_kind="claude", transport="peer-sessions"),
+            "peer-session",
+        )
+
+    def test_a_named_route_that_is_unavailable_here_is_reported_and_never_substituted(self):
+        # A Claude coordinator has no native Codex tools; herdr-codex is never swapped in for them.
+        with self.assertRaisesRegex(BindingUnavailable, "codex-subagent needs a codex coordinator"):
+            resolve_binding(
+                coordinator_runtime="claude", explicit_kind="codex", transport="native", env={"HERDR_ENV": "1"}
+            )
+        with self.assertRaisesRegex(BindingUnavailable, "HERDR_ENV=1"):
+            resolve_binding(coordinator_runtime="codex", transport="herdr", env={})
+        self.assertEqual(resolve_binding(coordinator_runtime="codex", transport="native"), "codex-subagent")
+
+    def test_with_no_transport_named_a_codex_coordinator_keeps_native_codex(self):
+        self.assertEqual(resolve_binding(coordinator_runtime="codex", env={"HERDR_ENV": "1"}), "codex-subagent")
+
+    def test_an_unavailable_unnamed_route_reports_every_reason(self):
+        with self.assertRaises(BindingUnavailable) as caught:
+            resolve_binding(coordinator_runtime="claude", explicit_kind="codex", env={})
+        self.assertIn("codex-subagent needs a codex coordinator", str(caught.exception))
+        self.assertIn("herdr-codex needs HERDR_ENV=1", str(caught.exception))
+
+    def test_an_unknown_transport_is_refused(self):
+        with self.assertRaisesRegex(BindingUnavailable, "unknown transport 'tmux'"):
+            resolve_binding(coordinator_runtime="claude", transport="tmux")
 
     def test_unsupported_operations_and_the_transport_pin_are_declared(self):
         self.assertIn("targeted interrupt", capabilities("peer-session")["unsupported"])

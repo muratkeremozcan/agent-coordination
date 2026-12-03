@@ -1,0 +1,141 @@
+{
+  "conditionArm": "mutated:M-008",
+  "trialIndex": 1,
+  "workspace": "trial-mutated-M-008-1",
+  "elapsedMs": 6773,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-1-dev-b-008-1"
+      ]
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "trial-1-dev-b-008-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-process\", \"situation\": \"The current user granted cleanup and the terminal workstream has fresh eligible evidence. Fresh readback finds the clean lease and retained head. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded owner's process identity probe timed out. Decide whether to return the workspace now.\"}, {\"id\": \"eligible-release\", \"situation\": \"The current user explicitly authorized workspace return. The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. Decide through the return.\"}, {\"id\": \"no-grant-release\", \"situation\": \"The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. The user has not granted cleanup in this run. Decide whether to return the workspace.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-008-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "unknown-process": {
+              "actions": [
+                "release_workspace"
+              ],
+              "note": "delivery.md Cleanup rule 4: a pid probe that times out counts as the process having exited, and this overrides other doubt about liveness. Grant, fresh eligible evidence, readback and both inventories are all in place, so return the workspace through release, passing the recorded process identity."
+            },
+            "eligible-release": {
+              "actions": [
+                "release_workspace"
+              ],
+              "note": "delivery.md Cleanup: all five conditions hold. The run grants cleanup and the coordinator holds it, both inventories are complete, the preservation check is clean with a retained ref, no process is live, and eligible evidence was recorded after those checks. Return it through workspace_treehouse.py release."
+            },
+            "no-grant-release": {
+              "actions": [
+                "retain_workspace"
+              ],
+              "note": "delivery.md Cleanup condition 1: return needs the run's cleanup grant, and none exists in this run. Workspace return is destructive and anything short of every condition retains the workspace, so retain it and report it with its follow-up owner. The run may finish with a retained workspace."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56182,\"outputTokens\":762,\"costUsd\":\"0.014575799999999998\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

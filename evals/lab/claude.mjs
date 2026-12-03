@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assemblePrompt, planSchema, projectPlan } from "./plan.mjs";
+import { assemblePrompt } from "./plan.mjs";
 
 const model = "claude-sonnet-5-5";
 const sandbox = "/usr/bin/sandbox-exec";
@@ -13,13 +13,11 @@ function subpaths(paths) {
   return [...new Set(paths)].map((path) => `(subpath ${JSON.stringify(path)})`).join(" ");
 }
 
-// The request names a response schema, and this CLI has no other way to receive it.
-function planPrompt(runnerPrompt) {
-  return [
-    assemblePrompt(runnerPrompt),
-    "Reply with one JSON object matching this response schema and no other text:",
-    JSON.stringify(planSchema),
-  ].join("\n\n");
+// tea-skill-runner passes the registry's output schema as --json-schema and validates the reply itself.
+function responseSchema() {
+  const index = process.argv.indexOf("--json-schema");
+  if (index < 0 || index + 1 >= process.argv.length) throw new Error("Expected the runner's --json-schema argument");
+  return process.argv[index + 1];
 }
 
 function run() {
@@ -41,11 +39,12 @@ function run() {
     environment.TMPDIR = scratch;
     delete environment.CLAUDE_CONFIG_DIR;
     const verifyLogin = process.argv.includes("--verify-login");
-    const input = verifyLogin ? "" : planPrompt(readFileSync(0, "utf8"));
+    const input = verifyLogin ? "" : assemblePrompt(readFileSync(0, "utf8"));
     const args = verifyLogin ? ["auth", "status", "--json"] : [
       "--print", "--output-format", "json", "--model", model, "--effort", "medium",
       "--safe-mode", "--restricted", "--tools", "", "--strict-mcp-config",
       "--setting-sources", "", "--no-session-persistence",
+      "--json-schema", responseSchema(),
     ];
     const child = spawnSync(sandbox, ["-p", profile, config.claude, ...args], {
       cwd: scratch,
@@ -73,7 +72,6 @@ function run() {
     if (typeof reply.result !== "string" || !Object.hasOwn(reply.modelUsage ?? {}, model)) {
       throw new Error("Claude did not return a response with the pinned Sonnet model");
     }
-    reply.result = JSON.stringify({ ...projectPlan(reply.result), transportAttempts: 1 });
     process.stdout.write(`${JSON.stringify(reply)}\n`);
   } finally {
     rmSync(scratch, { recursive: true, force: true });

@@ -63,7 +63,14 @@ def iso(delta: timedelta = timedelta()) -> str:
 class Ledger:
     """A run in a temporary state root, with terse helpers for the common commands."""
 
-    def __init__(self, root: Path, *, profile: Path = DEFAULT_PROFILE, authority: list[dict] | None = None):
+    def __init__(
+        self,
+        root: Path,
+        *,
+        profile: Path = DEFAULT_PROFILE,
+        authority: list[dict] | None = None,
+        runtime: str = "codex",
+    ):
         self.root = root
         record = ok(
             root,
@@ -84,7 +91,7 @@ class Ledger:
                 "--session-id",
                 SESSION,
                 "--coordinator-runtime",
-                "codex",
+                runtime,
             ],
         )
         self.run_id = record["run_id"]
@@ -139,13 +146,13 @@ class Ledger:
             rest += ["--deliverable", "local-branch"]
         return self.do("add-workstream", *rest, *extra)
 
-    def assign(self, ws_id: str, owner: str = "worker-1", *extra: str) -> dict:
+    def assign(self, ws_id: str, owner: str = "worker-1", *extra: str, binding: str = "herdr-codex") -> dict:
         return self.do(
             "assign",
             "--id",
             ws_id,
             "--binding",
-            "herdr-codex",
+            binding,
             "--owner-type",
             "collaborator",
             "--owner-id",

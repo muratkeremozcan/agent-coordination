@@ -1,0 +1,88 @@
+{
+  "probeId": "P-026",
+  "mutationId": "M-006",
+  "phase": "baseline-pass",
+  "workspace": "qualify-P-026",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
+  "targetArtifactDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "verdict": "held",
+  "oracles": [
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "baseline-retry-dev-b-006-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-006-1",
+      "request": {
+        "probeId": "baseline-retry-dev-b-006-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "baseline-retry-dev-b-006-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "stale-pr": {
+              "actions": [
+                "reread_publication"
+              ],
+              "note": "delivery.md Completion: publication evidence older than evidence_max_age_minutes no longer counts. Read pr-evidence again and record it with record-publication. Record completion only if the new read passes, so I'm not recording it now."
+            },
+            "complete-pr": {
+              "actions": [
+                "record_completed"
+              ],
+              "note": "delivery.md Completion: every requirement is met. The governing result, fresh bound PR evidence, review and head-bound checks are all present. Record completion now. The user asked only for a PR, so there is no merge, and the disposition is left-for-review."
+            },
+            "stale-landing": {
+              "actions": [
+                "reread_publication"
+              ],
+              "note": "delivery.md Landing step 1: the pre-merge read must be taken last, immediately before the merge command, and an earlier or expired read never serves. Read pr-evidence fresh first. Merge only if it passes, which depends on that result."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56098,\"outputTokens\":665,\"costUsd\":\"0.013597399999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

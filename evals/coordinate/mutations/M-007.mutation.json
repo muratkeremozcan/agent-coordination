@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-007",
-  "mutationSource": "skills/coordinate/references/recovery.md:68",
+  "mutationSource": "skills/coordinate/references/recovery.md:80",
   "targetArtifact": "skills/coordinate/references/recovery.md",
   "operator": {
     "kind": "replace-exact",

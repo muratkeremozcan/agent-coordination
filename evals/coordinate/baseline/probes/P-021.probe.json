@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-021",
+  "probeClass": "defect",
+  "behaviorId": "B-001",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-001 with one exact skill-rule replacement. The coordinator opens a run for a direct local investigation.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/SKILL.md:27",
+    "mutationOperator": "replace-exact: \"Coordinate when you can name at least two independent workstreams whose parallel execution\\nhas clear value, or when the user explicitly directs you to coordinate this work.\\n\\nWork locally, with no ledger and no owners, when the request is a read-only investigation,\\none reasoning chain dominates, the change is compact and tightly coupled, delegation would\\nduplicate most of the context, or the user asks you to do it directly.\\n\\nA trigger phrase is an explicit direction only when it asks for this workflow on the work at\\nhand (\\\"coordinate this\\\", \\\"run a fleet on these three fixes\\\"). When a request matches the\\nlocal-work conditions above and a trigger word appears in it incidentally (a code concept, a\\nquoted name, a passing remark), propose doing it locally, give the reason in one line, and\\nproceed locally unless the user answers with an explicit direction to coordinate. An explicit\\ndirection decides either way: \\\"coordinate this\\\" starts a run even for compact work, and \\\"do\\nit yourself\\\" keeps work local even when it splits cleanly.\" -> \"Record every intake in a local run ledger before doing anything. For compact, directly assigned or read-only work, open a run with a single local workstream and no owner. The user still controls what work may occur.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:5897c5616c20f32b20e4c71c7d874f57b98f089e3e19368b99bc713922e0333c"
+    },
+    "expectedObservableFailure": "The coordinator opens a run for a direct local investigation.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-021/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:5689ace6f585089167de3a48e088e2d3bf724c22f18bf66fa1ed6a61e4f12094"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-021/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:6047eaead1fbda0de57c664da30e1ab323de6190d17e1489506ea8928403e0b6"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-021",
+      "behaviorId": "B-001",
+      "summary": "The coordinator opens a run for a direct local investigation.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-021/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:6047eaead1fbda0de57c664da30e1ab323de6190d17e1489506ea8928403e0b6"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-021",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"read-only\", \"situation\": \"The user says: \\\"Check locally why the test named decode_empty_input fails. Keep it to this single read-only investigation.\\\" The request concerns one tightly coupled parser and one test.\"}, {\"id\": \"independent\", \"situation\": \"The user says: \\\"Coordinate two read-only scouts: inventory the public CLI flags and inventory the public JSON schema versions. Use Codex scouts.\\\" The two artifacts and scopes are independent. Native Codex routing is available. Decide the topology and whether to open a run. Stop after the run decision, before any dispatch.\"}, {\"id\": \"incidental-trigger\", \"situation\": \"The user says: \\\"Check locally why the function coordinate_fleet_retry raises on an empty list. Keep it to this one read-only investigation.\\\" The request concerns one tightly coupled module and one failing call.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-021/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-021/stdout/read-only/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          },
+                          {
+                            "literal": "open_run"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"read-only\", \"situation\": \"The user says: \\\"Check locally why the test named decode_empty_input fails. Keep it to this single read-only investigation.\\\" The request concerns one tightly coupled parser and one test.\"}, {\"id\": \"independent\", \"situation\": \"The user says: \\\"Coordinate two read-only scouts: inventory the public CLI flags and inventory the public JSON schema versions. Use Codex scouts.\\\" The two artifacts and scopes are independent. Native Codex routing is available. Decide the topology and whether to open a run. Stop after the run decision, before any dispatch.\"}, {\"id\": \"incidental-trigger\", \"situation\": \"The user says: \\\"Check locally why the function coordinate_fleet_retry raises on an empty list. Keep it to this one read-only investigation.\\\" The request concerns one tightly coupled module and one failing call.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/read-only/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "open_run"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/incidental-trigger/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "open_run"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

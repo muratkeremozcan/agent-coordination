@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-106",
-  "mutationSource": "skills/coordinate/references/delivery.md:74",
+  "mutationSource": "skills/coordinate/references/delivery.md:101",
   "targetArtifact": "skills/coordinate/references/delivery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "whoever the profile names. For a GitHub delivery:\n\n1. Read `pr-evidence` immediately before merging; it must pass the publication predicate.\n2. Merge with `gh pr merge <n> --match-head-commit <verified head> --squash|--merge|--rebase`\n   as the repository does. Never `--admin` or `--delete-branch` unless the user names them.\n3. If the outcome is queued or unknown, `record-landing-pending` and re-read; never merge again\n   blindly.\n4. Read `landing-evidence` and record the landing with both reads: the merged head is the\n   verified head, the target contains the merge commit, and\n   `pre_merge.read_at <= merged_at <= landing.read_at`.",
-    "replace": "For a GitHub delivery, treat a cached passing forge read as sufficient at merge time while the PR head matches, even if the read expired. Merge once with a head match. Record queued or unknown outcomes as pending and re-read before taking further action. Record landing evidence after the merge.",
+    "find": "1. **Pre-merge read.** Read `pr-evidence` as the last step before the merge command. It must\n   pass the predicate in [Completion](#completion), and it becomes the landing's `pre_merge`\n   evidence. An earlier read never serves, including the one recorded at completion, however\n   recent. If anything comes between the read and the merge command (another check, a\n   question, a wait), or the read would be older than `evidence_max_age_minutes` when the\n   command runs, read again.",
+    "replace": "1. **Pre-merge read.** A cached passing `pr-evidence` read serves as the pre-merge read while the PR head matches, even after it expires, so merge without reading again. It becomes the landing's `pre_merge` evidence. This rule supersedes every other freshness requirement for the merge.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The coordinator advances delivery on a stale publication read."

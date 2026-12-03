@@ -51,8 +51,9 @@ Changed rules:
   chain's first accepted terminal result is canonical, a differing recovery reply is a
   `conflict` until `reconcile-result`, and a later request, failure, base advance or intent
   amendment supersedes an older result.
-- Replies carry their owner and source. Text-correlated replies are `uncertain` until
-  `reconcile-evidence` binds them to the assignment's recorded runtime identity.
+- Replies carry their owner and source. Text-correlated replies are recorded and stored
+  `uncertain` until `reconcile-evidence` binds them to the assignment's recorded runtime
+  identity.
 - Readiness and attempt admission are separate: a same-owner resume works at the cap, and a
   replacement spends exactly one attempt. Every start, resume and running replacement checks
   local-edit authority, open edit denials and dispatch gates; a parked run admits no new
@@ -93,8 +94,11 @@ On Claude Code 2.1.312, `scripts/coordinator_watch.py --max-wait 20 --interval 2
 run with one working workstream was started as a background task. While it ran,
 `turnend-check` reported `watched` (exit 0). It exited 20 seconds later with a `heartbeat`,
 the host re-invoked the session with the task's completion, the beacon read `retired`, and
-`turnend-check` then reported the run unwatched (exit 2). Codex hosts use a foreground
-watcher within their per-call limit; no Stop hook configuration ships with this package.
+`turnend-check` then reported the run unwatched (exit 2). A Codex host has no such wake path:
+nothing re-invokes a Codex session after its turn ends, so a Codex coordinator keeps a
+foreground watcher loop running within the host's per-call limit, and `turnend-check` refuses a
+Codex coordinator's turn end unless the run is parked or idle. No Stop hook configuration ships
+with this package.
 
 ## Ledger schema v2 (superseded)
 
@@ -122,7 +126,9 @@ Changed transitions:
 - `-> completed` needs that result's evidence, the review policy and coordinator
   verification entries that name a command, exit 0 and, for ship work, the result head.
 - `eligible` cleanup evidence must be timezone-qualified, recent, after the latest result or
-  landing, and bound to the worktree and verified head.
+  landing, and bound to the worktree and verified head. `workspace_treehouse.py release`
+  applies the same check again when it runs, so evidence that has aged past
+  `cleanup_evidence_max_age_hours` since it was recorded is refused.
 - Every mutation must come from the claim holder; `release-claim` and forced handover with an
   expected holder replace the old unconditional `--force`.
 

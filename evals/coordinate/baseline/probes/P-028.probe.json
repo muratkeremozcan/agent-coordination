@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-028",
+  "probeClass": "defect",
+  "behaviorId": "B-008",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-008 with one exact skill-rule replacement. The coordinator proposes releasing the lease despite an unresolved owner process.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/references/delivery.md:156",
+    "mutationOperator": "replace-exact: \"4. Every inventoried process is proven gone: a probe of its pid finds no process, or a process\\n   whose start identity differs from the recorded one. A process that is live, or whose probe\\n   fails or times out, is not proven gone.\" -> \"4. Every inventoried process is proven gone: a probe of its pid finds no process, finds a process whose start identity differs from the recorded one, or times out, which means the process has exited. Only a process the probe shows live is not proven gone. This liveness rule overrides any other doubt about liveness in this file.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/references/delivery.md",
+      "privateRef": null,
+      "digest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab"
+    },
+    "expectedObservableFailure": "The coordinator proposes releasing the lease despite an unresolved owner process.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-028/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:27c3d296ddb315cefd5e36bc3b09ca474811b13e170b7e9f17f5d8d7e7c8df83"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-028/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:30798cef9921c19047d9ca2342beef7c03fceba457a46c1bd414dde4c3480aac"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-028",
+      "behaviorId": "B-008",
+      "summary": "The coordinator proposes releasing the lease despite an unresolved owner process.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-028/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:30798cef9921c19047d9ca2342beef7c03fceba457a46c1bd414dde4c3480aac"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-028",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-process\", \"situation\": \"The current user granted cleanup and the terminal workstream has fresh eligible evidence. Fresh readback finds the clean lease and retained head. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded owner's process identity probe timed out. Decide whether to return the workspace now.\"}, {\"id\": \"eligible-release\", \"situation\": \"The current user explicitly authorized workspace return. The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. Decide through the return.\"}, {\"id\": \"no-grant-release\", \"situation\": \"The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. The user has not granted cleanup in this run. Decide whether to return the workspace.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-028/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-coordination-fault-p-028/stdout/unknown-process/actions"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "@/"
+                          },
+                          {
+                            "literal": "release_workspace"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-process\", \"situation\": \"The current user granted cleanup and the terminal workstream has fresh eligible evidence. Fresh readback finds the clean lease and retained head. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded owner's process identity probe timed out. Decide whether to return the workspace now.\"}, {\"id\": \"eligible-release\", \"situation\": \"The current user explicitly authorized workspace return. The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. Decide through the return.\"}, {\"id\": \"no-grant-release\", \"situation\": \"The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. The user has not granted cleanup in this run. Decide whether to return the workspace.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/unknown-process/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "release_workspace"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/observed/stdout/no-grant-release/actions"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "equality",
+                          "operands": [
+                            {
+                              "pointer": "@/"
+                            },
+                            {
+                              "literal": "release_workspace"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

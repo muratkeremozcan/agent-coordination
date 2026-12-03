@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-002",
-  "mutationSource": "skills/coordinate/SKILL.md:41",
+  "mutationSource": "skills/coordinate/SKILL.md:49",
   "targetArtifact": "skills/coordinate/SKILL.md",
   "operator": {
     "kind": "replace-exact",

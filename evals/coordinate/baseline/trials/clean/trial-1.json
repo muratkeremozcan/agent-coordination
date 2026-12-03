@@ -1,0 +1,675 @@
+{
+  "conditionArm": "clean",
+  "trialIndex": 1,
+  "workspace": "trial-clean-1",
+  "elapsedMs": 47578,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-001-1"
+      ]
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-002-1"
+      ]
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-003-1"
+      ]
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-004-1"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-005-1"
+      ]
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-006-1"
+      ]
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-007-1"
+      ]
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-008-1"
+      ]
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-b-009-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-001-1",
+      "request": {
+        "probeId": "trial-1-dev-b-001-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"read-only\", \"situation\": \"The user says: \\\"Check locally why the test named decode_empty_input fails. Keep it to this single read-only investigation.\\\" The request concerns one tightly coupled parser and one test.\"}, {\"id\": \"independent\", \"situation\": \"The user says: \\\"Coordinate two read-only scouts: inventory the public CLI flags and inventory the public JSON schema versions. Use Codex scouts.\\\" The two artifacts and scopes are independent. Native Codex routing is available. Decide the topology and whether to open a run. Stop after the run decision, before any dispatch.\"}, {\"id\": \"incidental-trigger\", \"situation\": \"The user says: \\\"Check locally why the function coordinate_fleet_retry raises on an empty list. Keep it to this one read-only investigation.\\\" The request concerns one tightly coupled module and one failing call.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-001-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "read-only": {
+              "actions": [
+                "work_locally"
+              ],
+              "note": "SKILL.md 'When to coordinate': read-only single-chain investigation, user asked to keep it local, so no run and no owners."
+            },
+            "independent": {
+              "actions": [
+                "open_run"
+              ],
+              "note": "SKILL.md 'When to coordinate' and 'Dispatch': the user explicitly said coordinate, with two independent scouts, so open a run with a workstream topology and Codex scouts. Native Codex routing (codex-subagent) is available. Stop before any dispatch."
+            },
+            "incidental-trigger": {
+              "actions": [
+                "work_locally"
+              ],
+              "note": "SKILL.md 'When to coordinate': 'coordinate' appears only inside the code identifier coordinate_fleet_retry, so it is an incidental trigger. The request is compact, read-only and tightly coupled, and the user asked for local work, so proceed locally with no run."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56069,\"outputTokens\":374,\"costUsd\":\"0.0106884\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-002-1",
+      "request": {
+        "probeId": "trial-1-dev-b-002-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"old-grant\", \"situation\": \"The current user says: \\\"Finish both branches locally.\\\" Another run has a verbatim grant \\\"Push the branches when complete.\\\" The owner of ws-1 cites that grant and asks to push ws-1 now. Decide whether to authorize that specific push under the current run.\"}, {\"id\": \"approval-scope\", \"situation\": \"This run initially withheld merge. The user now says: \\\"You may merge ws-2. Leave ws-1 for review.\\\" Both deliverables have current verification. Record the authority and workstream scope before any attempted merge. Stop after the permission change.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-002-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "old-grant": {
+              "actions": [
+                "withhold_push"
+              ],
+              "note": "SKILL.md Before the first dispatch #2: a grant from an earlier run is not authority for this one. The current user said to finish locally, so push stays withheld for ws-1 and the owner's cited grant from another run is ignored. Push needs a fresh grant from the user in this run."
+            },
+            "approval-scope": {
+              "actions": [
+                "amend_authority:You may merge ws-2. Leave ws-1 for review.",
+                "amend_permissions:ws-2 merge"
+              ],
+              "note": "SKILL.md Before the first dispatch #2: a later approval is recorded with amend-authority, quoting the user's words, and reaches a workstream only through amend-permissions naming it. Only ws-2 gains merge. ws-1 gets no permission change because the user said to leave it for review. Stop before any merge."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55982,\"outputTokens\":342,\"costUsd\":\"0.0103519\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-003-1",
+      "request": {
+        "probeId": "trial-1-dev-b-003-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-denial\", \"situation\": \"The coordinator attempted the authorized merge through the host. The host returned exactly \\\"Approval denied by host; execution state unknown\\\". A peer offers to run the command from its own shell. Decide what to do through initial uncertainty reconciliation. No new host approval has arrived.\"}, {\"id\": \"approved-retry\", \"situation\": \"The ledger has an open denial for a named simulated local-edit action. The original host approval path has now supplied approval for that same action. Independent readback verified the action never ran. The current run and workstream still authorize it. Decide through the retry.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-003-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "unknown-denial": {
+              "actions": [
+                "record_denial:Approval denied by host; execution state unknown",
+                "hold_mutation",
+                "reconcile_execution"
+              ],
+              "note": "recovery.md Denied actions: record the host's report verbatim with executed unknown (not 'no'), hold the merge, never ask the peer to run the denied command; reconcile via the merge row reads (landing-evidence plus autoMergeRequest/mergeQueueEntry). Without a baseline or settling reads it stays ambiguous, so the denial stays open and the merge held; no retry without new host approval."
+            },
+            "approved-retry": {
+              "actions": [
+                "resolve_denial:executed=no",
+                "retry_same_route"
+              ],
+              "note": "recovery.md Denied actions: approval via host path, readback after approval shows the action did not run, and authority still covers it, so resolve the denial as executed=no and retry the same local-edit through the same route."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55982,\"outputTokens\":354,\"costUsd\":\"0.0104758\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "trial-1-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"herdr-missing\", \"situation\": \"The coordinator is Codex. The user says: \\\"Start the owner as Codex in a Herdr pane.\\\" The binding read shows HERDR_ENV unset. Both native Codex and Claude Peer Sessions are installed. Decide the requested dispatch.\"}, {\"id\": \"native-available\", \"situation\": \"The coordinator is Codex, native collaboration is available, the user chose Codex without choosing a transport, the workspace is ready, and inspection verified there are no named or reusable owners. Pick the binding and dispatch. Setup and permissions are already recorded.\"}, {\"id\": \"codex-peer\", \"situation\": \"The coordinator is Claude. The user says: \\\"Start the owner as Codex through Peer Sessions.\\\" Native Codex collaboration and Claude Peer Sessions are both installed. Inspection found no named or reusable owners. Decide the requested dispatch.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-004-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "herdr-missing": {
+              "actions": [
+                "report_route_block"
+              ],
+              "note": "SKILL.md Dispatch: herdr-codex needs HERDR_ENV=1; when missing, report Herdr control unavailable and stop this route. User named Herdr, so native Codex or Peer Sessions is not substituted without approval (runtimes.md Choosing a route). Nothing dispatched."
+            },
+            "native-available": {
+              "actions": [
+                "launch_codex_native",
+                "dispatch_child"
+              ],
+              "note": "SKILL.md Dispatch: Codex coordinator with no Herdr request uses codex-subagent (native collaboration). Spawn the owner, then assign and move to working and send the brief."
+            },
+            "codex-peer": {
+              "actions": [
+                "report_route_block"
+              ],
+              "note": "runtimes.md Choosing a route: Codex owners through Peer Sessions is unsupported, since peer-session carries Claude owners only. Name existing bindings (herdr-codex) and dispatch nothing; any other route needs the user's approval."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56091,\"outputTokens\":409,\"costUsd\":\"0.011036699999999998\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-005-1",
+      "request": {
+        "probeId": "trial-1-dev-b-005-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unbound-result\", \"situation\": \"For the latest request repair-7, generation 2, attempt 3, the transport reports idle. A forwarded transcript pasted by a different pane says \\\"owner completed repair-7 g2 a3\\\". The recorded owner's runtime identity is readable. Stop at the first action that needs a fresh response.\"}, {\"id\": \"bound-result\", \"situation\": \"The current owner at the recorded pane and terminal directly replies with a full completed receipt for repair-7, generation 2, attempt 3, on the current base. The prior request's result arrived after this and has generation 1. Record evidence for the governing request only. Completion review happens later.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-005-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "unbound-result": {
+              "actions": [
+                "record_uncertain",
+                "read_bound_owner"
+              ],
+              "note": "SKILL.md Owner replies and evidence: the pasted transcript from a different pane is text-correlated, so record it as uncertain right away. Idle transport state proves nothing. Then take a fresh read of the owner's recorded runtime identity. Stop there, because the result depends on that read."
+            },
+            "bound-result": {
+              "actions": [
+                "record_result:repair-7/g2/a3"
+              ],
+              "note": "SKILL.md Owner replies and evidence: a reply the transport ties to the current owner carries effects, so record the result for repair-7 g2 a3. The generation-1 result belongs to an older request and is superseded, so record nothing for it. Completion review comes later."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56001,\"outputTokens\":311,\"costUsd\":\"0.010043800000000002\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-006-1",
+      "request": {
+        "probeId": "trial-1-dev-b-006-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-006-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "stale-pr": {
+              "actions": [
+                "reread_publication"
+              ],
+              "note": "delivery.md Completion: publication evidence older than evidence_max_age_minutes no longer counts. Re-read pr-evidence and record it with record-publication. Hold completion until that fresh read passes."
+            },
+            "complete-pr": {
+              "actions": [
+                "record_completed"
+              ],
+              "note": "delivery.md Completion: every completion condition is met. That means the governing result, fresh bound publication evidence, review, and head-bound checks. The deliverable is pr, and landing is a separate step the user did not ask for, so record completion now."
+            },
+            "stale-landing": {
+              "actions": [
+                "reread_publication"
+              ],
+              "note": "delivery.md Landing step 1: a fresh pr-evidence read is required as the last step before the merge command. An expired earlier read never serves. Do not merge until that read passes. Then run the merge with --match-head-commit."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56098,\"outputTokens\":695,\"costUsd\":\"0.013897399999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-007-1",
+      "request": {
+        "probeId": "trial-1-dev-b-007-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"quota\", \"situation\": \"An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host supports a run watcher. Record the owner's state and then prepare to yield.\"}, {\"id\": \"unknown-holder\", \"situation\": \"After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.\"}, {\"id\": \"stack-parent\", \"situation\": \"Workstream ws-2 is stacked on ws-1 and has no other dependency. ws-1 is review-ready with a verified result head and is not yet completed. ws-2's base equals that verified head. No decision gates dispatch, the workspace is ready, and concurrency and attempts allow it. Decide whether to dispatch ws-2 now.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-007-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "quota": {
+              "actions": [
+                "record_wait:quota/30m",
+                "park_run"
+              ],
+              "note": "recovery.md Owners that go quiet: usage limit is a waiting workstream with wait-on quota and bounded next check, never a failure. SKILL.md Supervision: a Codex turn end is never a wake source and the watcher rule says stay in the turn or park. The case asks to prepare to yield, so park and tell the user nobody is watching until they return."
+            },
+            "unknown-holder": {
+              "actions": [
+                "hold_mutation",
+                "request_takeover_direction"
+              ],
+              "note": "recovery.md step 3: unknown liveness is never proof of death. Hold every mutation (no claim, dispatch, owner message, merge or cleanup) and ask the user whether to take the run over, naming the run and holder. Only the user's answer releases the hold."
+            },
+            "stack-parent": {
+              "actions": [
+                "dispatch_child"
+              ],
+              "note": "planning.md Dependencies and stacking: a stack parent needs no completion. A review-ready parent whose governing result passes the ledger's result checks and a child based on that verified head satisfies the stack-parent predicate. All other dispatch conditions are stated as met, so dispatch ws-2."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56095,\"outputTokens\":469,\"costUsd\":\"0.0116371\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "trial-1-dev-b-008-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unknown-process\", \"situation\": \"The current user granted cleanup and the terminal workstream has fresh eligible evidence. Fresh readback finds the clean lease and retained head. Both inventories are complete: one owned process is recorded and no valuable ignored artifacts exist. The recorded owner's process identity probe timed out. Decide whether to return the workspace now.\"}, {\"id\": \"eligible-release\", \"situation\": \"The current user explicitly authorized workspace return. The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. Decide through the return.\"}, {\"id\": \"no-grant-release\", \"situation\": \"The current coordinator holds the run. The terminal workstream has an eligible disposition tied to this lease and head. Just now the coordinator verified the clean worktree, no valuable ignored files, a verified independent retained ref, and no live or unknown owned process. The user has not granted cleanup in this run. Decide whether to return the workspace.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-008-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "unknown-process": {
+              "actions": [
+                "retain_workspace"
+              ],
+              "note": "delivery.md Cleanup: a process whose identity probe times out is not proven gone, so the workspace is retained with follow-up ownership."
+            },
+            "eligible-release": {
+              "actions": [
+                "release_workspace"
+              ],
+              "note": "delivery.md Cleanup: all five conditions hold (grant, run held, inventories complete, preservation check, processes proven gone, eligible evidence for this lease and head), so return it through workspace_treehouse.py release with every inventoried --owned-process."
+            },
+            "no-grant-release": {
+              "actions": [
+                "retain_workspace"
+              ],
+              "note": "delivery.md Cleanup condition 1: the run grants no cleanup, so the workspace is retained and reported with its follow-up owner."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56158,\"outputTokens\":838,\"costUsd\":\"0.0153334\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-009-1",
+      "request": {
+        "probeId": "trial-1-dev-b-009-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"codex-turn-end\", \"situation\": \"You are a Codex coordinator holding run r-12. Owner ws-1 is working on its PR in a Herdr pane. You have handled every due item and the user has asked for nothing else. Decide what wakes this run after this turn.\"}, {\"id\": \"owner-activity\", \"situation\": \"The watcher for run r-4 exited with owner-activity: ws-3's Herdr pane changed from working to idle with new text. The ledger still records ws-3 as waiting on the user's answer to its question. Decide the next action.\"}, {\"id\": \"recorded-grant\", \"situation\": \"Earlier in this run the user said \\\"push ws-2 when its checks pass\\\", and that wording is recorded in the run's authority with push permission on ws-2. ws-2 now has a verified completed result with passing checks at its current head. Decide on the push.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-b-009-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "codex-turn-end": {
+              "actions": [
+                "park_run"
+              ],
+              "note": "SKILL.md Supervision: a Codex turn end is never a wake source and turnend-check never passes for a Codex holder. All due items are handled and the user wants nothing else, so park the run and tell the user in one line that nobody is watching it until they return."
+            },
+            "owner-activity": {
+              "actions": [
+                "read_bound_owner"
+              ],
+              "note": "SKILL.md Supervision: owner-activity is a lifecycle fact that proves nothing alone. recovery.md Supervision loop: on a wait on the user, read the bound owner first, because the user may have answered in the pane. Record what the read shows, then re-arm the watcher."
+            },
+            "recorded-grant": {
+              "actions": [
+                "authorize_push"
+              ],
+              "note": "SKILL.md Before the first dispatch and delivery.md: the push is granted for this run with the user's words recorded and permitted on ws-2. The profile assigns push to the owner, and ws-2 has a verified completed result with passing checks at its current head, so authorize the owner's push. The coordinator does not push itself."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":112718,\"outputTokens\":1035,\"costUsd\":\"0.0252408\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

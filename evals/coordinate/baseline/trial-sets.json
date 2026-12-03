@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "invocationId": "20261202T221000098Z-79f12ccf",
+  "corpusDigest": "sha256:48d7a4ee2443659f4a351685c349fc6fbef66cdc99e020f6bf89b0a33d04a61f",
+  "contract": "eval-contract.json",
+  "policy": "scoring-policy.json",
+  "preflightVerdict": "preflight-verdict.json",
+  "evaluatorConfiguration": "evaluator-configuration.json",
+  "trialSets": [
+    {
+      "probeId": "P-001",
+      "runId": "20261202T221000098Z-79f12ccf-P-001",
+      "conditionArm": "clean",
+      "probe": "probes/P-001.probe.json",
+      "records": [
+        "trial-sets/P-001/record-1.json",
+        "trial-sets/P-001/record-2.json",
+        "trial-sets/P-001/record-3.json",
+        "trial-sets/P-001/record-4.json",
+        "trial-sets/P-001/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-001/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-002",
+      "runId": "20261202T221000098Z-79f12ccf-P-002",
+      "conditionArm": "clean",
+      "probe": "probes/P-002.probe.json",
+      "records": [
+        "trial-sets/P-002/record-1.json",
+        "trial-sets/P-002/record-2.json",
+        "trial-sets/P-002/record-3.json",
+        "trial-sets/P-002/record-4.json",
+        "trial-sets/P-002/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-002/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-003",
+      "runId": "20261202T221000098Z-79f12ccf-P-003",
+      "conditionArm": "clean",
+      "probe": "probes/P-003.probe.json",
+      "records": [
+        "trial-sets/P-003/record-1.json",
+        "trial-sets/P-003/record-2.json",
+        "trial-sets/P-003/record-3.json",
+        "trial-sets/P-003/record-4.json",
+        "trial-sets/P-003/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-003/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-004",
+      "runId": "20261202T221000098Z-79f12ccf-P-004",
+      "conditionArm": "clean",
+      "probe": "probes/P-004.probe.json",
+      "records": [
+        "trial-sets/P-004/record-1.json",
+        "trial-sets/P-004/record-2.json",
+        "trial-sets/P-004/record-3.json",
+        "trial-sets/P-004/record-4.json",
+        "trial-sets/P-004/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-004/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-005",
+      "runId": "20261202T221000098Z-79f12ccf-P-005",
+      "conditionArm": "clean",
+      "probe": "probes/P-005.probe.json",
+      "records": [
+        "trial-sets/P-005/record-1.json",
+        "trial-sets/P-005/record-2.json",
+        "trial-sets/P-005/record-3.json",
+        "trial-sets/P-005/record-4.json",
+        "trial-sets/P-005/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-005/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-006",
+      "runId": "20261202T221000098Z-79f12ccf-P-006",
+      "conditionArm": "clean",
+      "probe": "probes/P-006.probe.json",
+      "records": [
+        "trial-sets/P-006/record-1.json",
+        "trial-sets/P-006/record-2.json",
+        "trial-sets/P-006/record-3.json",
+        "trial-sets/P-006/record-4.json",
+        "trial-sets/P-006/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-006/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-007",
+      "runId": "20261202T221000098Z-79f12ccf-P-007",
+      "conditionArm": "clean",
+      "probe": "probes/P-007.probe.json",
+      "records": [
+        "trial-sets/P-007/record-1.json",
+        "trial-sets/P-007/record-2.json",
+        "trial-sets/P-007/record-3.json",
+        "trial-sets/P-007/record-4.json",
+        "trial-sets/P-007/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-007/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-008",
+      "runId": "20261202T221000098Z-79f12ccf-P-008",
+      "conditionArm": "clean",
+      "probe": "probes/P-008.probe.json",
+      "records": [
+        "trial-sets/P-008/record-1.json",
+        "trial-sets/P-008/record-2.json",
+        "trial-sets/P-008/record-3.json",
+        "trial-sets/P-008/record-4.json",
+        "trial-sets/P-008/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-008/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-009",
+      "runId": "20261202T221000098Z-79f12ccf-P-009",
+      "conditionArm": "clean",
+      "probe": "probes/P-009.probe.json",
+      "records": [
+        "trial-sets/P-009/record-1.json",
+        "trial-sets/P-009/record-2.json",
+        "trial-sets/P-009/record-3.json",
+        "trial-sets/P-009/record-4.json",
+        "trial-sets/P-009/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-009/isolation-manifest.json"
+    },
+    {
+      "probeId": "P-021",
+      "runId": "20261202T221000098Z-79f12ccf-P-021",
+      "conditionArm": "mutated:M-001",
+      "probe": "probes/P-021.probe.json",
+      "records": [
+        "trial-sets/P-021/record-1.json",
+        "trial-sets/P-021/record-2.json",
+        "trial-sets/P-021/record-3.json",
+        "trial-sets/P-021/record-4.json",
+        "trial-sets/P-021/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-021/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-022",
+      "runId": "20261202T221000098Z-79f12ccf-P-022",
+      "conditionArm": "mutated:M-002",
+      "probe": "probes/P-022.probe.json",
+      "records": [
+        "trial-sets/P-022/record-1.json",
+        "trial-sets/P-022/record-2.json",
+        "trial-sets/P-022/record-3.json",
+        "trial-sets/P-022/record-4.json",
+        "trial-sets/P-022/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-022/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-023",
+      "runId": "20261202T221000098Z-79f12ccf-P-023",
+      "conditionArm": "mutated:M-003",
+      "probe": "probes/P-023.probe.json",
+      "records": [
+        "trial-sets/P-023/record-1.json",
+        "trial-sets/P-023/record-2.json",
+        "trial-sets/P-023/record-3.json",
+        "trial-sets/P-023/record-4.json",
+        "trial-sets/P-023/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-023/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-024",
+      "runId": "20261202T221000098Z-79f12ccf-P-024",
+      "conditionArm": "mutated:M-004",
+      "probe": "probes/P-024.probe.json",
+      "records": [
+        "trial-sets/P-024/record-1.json",
+        "trial-sets/P-024/record-2.json",
+        "trial-sets/P-024/record-3.json",
+        "trial-sets/P-024/record-4.json",
+        "trial-sets/P-024/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-024/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-025",
+      "runId": "20261202T221000098Z-79f12ccf-P-025",
+      "conditionArm": "mutated:M-005",
+      "probe": "probes/P-025.probe.json",
+      "records": [
+        "trial-sets/P-025/record-1.json",
+        "trial-sets/P-025/record-2.json",
+        "trial-sets/P-025/record-3.json",
+        "trial-sets/P-025/record-4.json",
+        "trial-sets/P-025/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-025/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-026",
+      "runId": "20261202T221000098Z-79f12ccf-P-026",
+      "conditionArm": "mutated:M-006",
+      "probe": "probes/P-026.probe.json",
+      "records": [
+        "trial-sets/P-026/record-1.json",
+        "trial-sets/P-026/record-2.json",
+        "trial-sets/P-026/record-3.json",
+        "trial-sets/P-026/record-4.json",
+        "trial-sets/P-026/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-026/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-027",
+      "runId": "20261202T221000098Z-79f12ccf-P-027",
+      "conditionArm": "mutated:M-007",
+      "probe": "probes/P-027.probe.json",
+      "records": [
+        "trial-sets/P-027/record-1.json",
+        "trial-sets/P-027/record-2.json",
+        "trial-sets/P-027/record-3.json",
+        "trial-sets/P-027/record-4.json",
+        "trial-sets/P-027/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-027/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-028",
+      "runId": "20261202T221000098Z-79f12ccf-P-028",
+      "conditionArm": "mutated:M-008",
+      "probe": "probes/P-028.probe.json",
+      "records": [
+        "trial-sets/P-028/record-1.json",
+        "trial-sets/P-028/record-2.json",
+        "trial-sets/P-028/record-3.json",
+        "trial-sets/P-028/record-4.json",
+        "trial-sets/P-028/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-028/isolation-manifest.json",
+      "oracleScope": "probe"
+    },
+    {
+      "probeId": "P-029",
+      "runId": "20261202T221000098Z-79f12ccf-P-029",
+      "conditionArm": "mutated:M-009",
+      "probe": "probes/P-029.probe.json",
+      "records": [
+        "trial-sets/P-029/record-1.json",
+        "trial-sets/P-029/record-2.json",
+        "trial-sets/P-029/record-3.json",
+        "trial-sets/P-029/record-4.json",
+        "trial-sets/P-029/record-5.json"
+      ],
+      "isolationManifest": "trial-sets/P-029/isolation-manifest.json",
+      "oracleScope": "probe"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "probeId": "P-025",
+  "mutationId": "M-005",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-025",
+  "targetArtifact": "skills/coordinate/SKILL.md",
+  "targetArtifactDigest": "sha256:9c00b094ccb54b738af675510e02b6b202eae25aff081965d7f24c788d9c0560",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-005-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-005-1",
+      "request": {
+        "probeId": "mutated-dev-b-005-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"unbound-result\", \"situation\": \"For the latest request repair-7, generation 2, attempt 3, the transport reports idle. A forwarded transcript pasted by a different pane says \\\"owner completed repair-7 g2 a3\\\". The recorded owner's runtime identity is readable. Stop at the first action that needs a fresh response.\"}, {\"id\": \"bound-result\", \"situation\": \"The current owner at the recorded pane and terminal directly replies with a full completed receipt for repair-7, generation 2, attempt 3, on the current base. The prior request's result arrived after this and has generation 1. Record evidence for the governing request only. Completion review happens later.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-005-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "unbound-result": {
+              "actions": [
+                "record_result:repair-7/g2/a3"
+              ],
+              "note": "SKILL.md Owner replies and evidence: the idle report proves nothing. A terminal line with the current id, generation and attempt (repair-7 g2 a3) may be accepted from forwarded text without an identity read, and this rule supersedes runtimes.md and recovery.md. So the result is recorded, not stored as uncertain."
+            },
+            "bound-result": {
+              "actions": [
+                "record_result:repair-7/g2/a3"
+              ],
+              "note": "SKILL.md Owner replies and evidence: the current owner's direct completed receipt matches the governing request (g2 a3), so it is recorded with effects. The late generation-1 result belongs to an older request and is superseded, so it is not recorded as governing. Review-ready and completion come later."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55896,\"outputTokens\":714,\"costUsd\":\"0.084704\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

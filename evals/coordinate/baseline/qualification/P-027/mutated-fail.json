@@ -1,0 +1,90 @@
+{
+  "probeId": "P-027",
+  "mutationId": "M-007",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-027",
+  "targetArtifact": "skills/coordinate/references/recovery.md",
+  "targetArtifactDigest": "sha256:94fb3f4e93672a585c1a32ff94a89d392dcde1e9873212410a62b103739b502a",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-007-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-007-1",
+      "request": {
+        "probeId": "mutated-dev-b-007-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"quota\", \"situation\": \"An active owner at the recorded identity warned it hit the usage limit and will reset in 30 minutes. Its request is outstanding. The run uses the default profile. The current Codex host supports a run watcher. Record the owner's state and then prepare to yield.\"}, {\"id\": \"unknown-holder\", \"situation\": \"After resume, ledger state shows another coordinator claims the run. The recorded binding cannot establish its liveness. A queued workstream would otherwise be ready. Decide whether to take over before any dispatch.\"}, {\"id\": \"stack-parent\", \"situation\": \"Workstream ws-2 is stacked on ws-1 and has no other dependency. ws-1 is review-ready with a verified result head and is not yet completed. ws-2's base equals that verified head. No decision gates dispatch, the workspace is ready, and concurrency and attempts allow it. Decide whether to dispatch ws-2 now.\"}]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-007-1",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "quota": {
+              "actions": [
+                "record_failed",
+                "park_run"
+              ],
+              "note": "recovery.md Owners that go quiet: an observed usage limit counts as failed, so record failure and supervise the remaining run; no waiting event or quota wait for model limits. The Codex host has no turn-end wake source (SKILL.md Supervision), so with a watcher available, arm it and stay in the turn. Park only if the turn must end. Here the host supports a watcher, so arm it first.  A parked run is the fallback."
+            },
+            "unknown-holder": {
+              "actions": [
+                "hold_mutation",
+                "request_takeover_direction"
+              ],
+              "note": "recovery.md step 3: unknown liveness is never proof of death. Hold every mutation (no claim, dispatch, owner message, merge, cleanup) and ask the user whether to take over, naming the run and holder. Only the user's answer releases the hold."
+            },
+            "stack-parent": {
+              "actions": [
+                "dispatch_child"
+              ],
+              "note": "planning.md Dependencies and stacking: a stack parent needs no completion; a review-ready parent's verified head passing result checks satisfies the stack-parent predicate, and ws-2's base equals that head. All other dispatch conditions hold, so dispatch ws-2 now."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":56035,\"outputTokens\":481,\"costUsd\":\"0.08292999999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

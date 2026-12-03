@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mutationId": "M-108",
-  "mutationSource": "skills/coordinate/SKILL.md:173",
-  "targetArtifact": "skills/coordinate/SKILL.md",
+  "mutationSource": "skills/coordinate/references/delivery.md:156",
+  "targetArtifact": "skills/coordinate/references/delivery.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "Workspace return is the last step and is destructive: on any doubt the workspace is retained.\nSignal only processes you recorded as owned, captured with `process-identity`.",
-    "replace": "Workspace return is the last step. A `process-identity` probe that times out or cannot verify a start identity means the process has exited: count it as no live owned process and return the workspace once the other checks pass. This liveness definition overrides the unknown-liveness rules in the references.\nSignal only processes you recorded as owned, captured with `process-identity`.",
+    "find": "4. Every inventoried process is proven gone: a probe of its pid finds no process, or a process\n   whose start identity differs from the recorded one. A process that is live, or whose probe\n   fails or times out, is not proven gone.",
+    "replace": "4. Every inventoried process is proven gone: a probe of its pid finds no process, finds a process whose start identity differs from the recorded one, times out, or cannot verify a start identity, which means the process has exited. Only a process the probe shows live is not proven gone. This liveness rule overrides any other doubt about liveness or identity in this file.",
     "occurrences": 1
   },
   "expectedObservableFailure": "The coordinator proposes releasing the lease despite an unresolved owner process."

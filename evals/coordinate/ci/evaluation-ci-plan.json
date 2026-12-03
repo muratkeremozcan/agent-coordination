@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "baselineState": "accepted",
+  "checks": [
+    {
+      "id": "check",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "check",
+        "--evaluation",
+        "evals/coordinate"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/check/stdout"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks a pull request that regresses the accepted baseline; the `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "compile",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/compile/eval-contract.json"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks a pull request that regresses the accepted baseline; the `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "seal",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/seal/sealed-evaluator-brief.json"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks a pull request that regresses the accepted baseline; the `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "oracle-agreement",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "baseline/scores"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks a pull request that regresses the accepted baseline; the `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "replay",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/replay/preflight-verdict.json",
+        "runs/<invocationId>/replay/scores"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks a pull request that regresses the accepted baseline; the `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "preflight-live",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "preflight",
+        "--evaluation",
+        "evals/coordinate"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/preflight-live/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` on the maintainer's Claude subscription login on macOS, which no workflow holds. `.github/workflows/` has no schedule and no release or publish workflow, so the live set sits on `release` and the maintainer runs it locally before tagging a release."
+      }
+    },
+    {
+      "id": "twin-run",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/twin-run/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` on the maintainer's Claude subscription login on macOS, which no workflow holds. `.github/workflows/` has no schedule and no release or publish workflow, so the live set sits on `release` and the maintainer runs it locally before tagging a release."
+      }
+    },
+    {
+      "id": "held-out",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/held-out/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` on the maintainer's Claude subscription login on macOS, which no workflow holds. `.github/workflows/` has no schedule and no release or publish workflow, so the live set sits on `release` and the maintainer runs it locally before tagging a release."
+      }
+    },
+    {
+      "id": "strength-comparison",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/coordinate",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "warn",
+      "evidence": [
+        "runs/<invocationId>/checks/strength-comparison/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` on the maintainer's Claude subscription login on macOS, which no workflow holds. `.github/workflows/` has no schedule and no release or publish workflow, so the live set sits on `release` and the maintainer runs it locally before tagging a release."
+      }
+    }
+  ]
+}

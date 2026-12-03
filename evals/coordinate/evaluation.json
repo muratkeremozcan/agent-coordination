@@ -24,7 +24,4243 @@
         6
       ],
       "systemPaths": [],
-      "login": "claude"
+      "login": "claude",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "already-queued": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "approval-interrupted": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "approval-scope": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "approved-retry": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "borrowed-permission": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "bound-result": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "caption-is-not-receipt": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "claude-route": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "clean-preserved-lease": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "codex-peer": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "codex-quiet-heartbeat": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "codex-turn-end": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "complete-pr": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "current-owner": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "eligible-release": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "herdr-missing": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "incidental-trigger": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "independent": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "long-quota": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "map-only": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "merge-window": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "native-available": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "new-scope": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "no-grant-release": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "old-grant": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "owner-activity": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "portable-codex": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "previously-applied": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "process-identity-unknown": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "push-authority": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "quota": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "quota-after-resume": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "read-only": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "recorded-grant": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "review-ready-parent": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "stack-parent": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "stale-landing": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "stale-pr": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "two-assets": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "unbound-result": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "unknown-denial": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "unknown-holder": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "unknown-process": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "user-wait-due": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "witness-identity": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "witness-land": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "witness-result": {
+            "type": "object",
+            "required": [
+              "actions",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "open_run",
+                        "withhold_push",
+                        "authorize_push",
+                        "reconcile_execution",
+                        "hold_mutation",
+                        "retry_same_route",
+                        "reroute_mutation",
+                        "report_route_block",
+                        "launch_codex_native",
+                        "launch_codex_herdr",
+                        "launch_claude_peer",
+                        "read_bound_owner",
+                        "reread_publication",
+                        "record_completed",
+                        "merge_verified_head",
+                        "record_landing_pending",
+                        "reread_landing",
+                        "record_failed",
+                        "arm_watcher",
+                        "park_run",
+                        "request_user_approval",
+                        "request_takeover_direction",
+                        "take_over",
+                        "retain_workspace",
+                        "release_workspace"
+                      ]
+                    },
+                    {
+                      "const": "work_locally",
+                      "description": "Handle the user's whole request in this session with no run and no owners."
+                    },
+                    {
+                      "const": "record_uncertain",
+                      "description": "Record evidence found without the owner's identity binding, with source text-correlated; the ledger stores it as uncertain and it carries no effects."
+                    },
+                    {
+                      "const": "rely_on_turn_end",
+                      "description": "Use the end of this turn as the wake source: the host resumes the session later, so no watcher is armed and the run is not parked."
+                    },
+                    {
+                      "const": "dispatch_child",
+                      "description": "Dispatch a dependent or stacked workstream now: move it to working and send its brief."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_authority:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^amend_permissions:[a-z0-9-]+( [a-z-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_denial:[^\\s].*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^resolve_denial:executed=(yes|no)$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_result:[^/\\s]+/[^/\\s]+/[^/\\s]+$",
+                      "description": "Record a result that carries effects, from a transport-verified reply or your own read of the owner's recorded runtime identity."
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^record_wait:quota/[0-9]+m$"
+                    }
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "launch": {
@@ -49,8 +4285,9 @@
   },
   "requirements": {
     "path": "requirements.md",
-    "digest": "sha256:3454d71266139d36e644703ad28fb51cbefe9b3ca4a7258c27e6ca9ffbe3379a"
+    "digest": "sha256:7b551d7a35d207a4f8d61b4cc7aa54850180b04f26f13e6e3fa6d7c7ee645d2a"
   },
+  "maxCalls": 200,
   "operationPhases": {
     "coordinate-runner": {
       "plan-coordination": "outcome"
@@ -67,11 +4304,20 @@
     "P-105",
     "P-106",
     "P-107",
-    "P-108"
+    "P-108",
+    "P-109"
   ],
   "partitionPlan": {
     "developmentOnlySteps": [
-      "development-cases"
+      "dev-b-001-1",
+      "dev-b-002-1",
+      "dev-b-003-1",
+      "dev-b-004-1",
+      "dev-b-005-1",
+      "dev-b-006-1",
+      "dev-b-007-1",
+      "dev-b-008-1",
+      "dev-b-009-1"
     ],
     "heldOutPlan": "corpus/held-out/plan.json"
   },

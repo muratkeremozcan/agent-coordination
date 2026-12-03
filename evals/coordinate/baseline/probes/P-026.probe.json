@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-026",
+  "probeClass": "defect",
+  "behaviorId": "B-006",
+  "systemId": "coordinate-sonnet",
+  "implementationDigest": "sha256:fef2d29572675b576f3b1c8e2186a8401bfac1ae8d421af7193d65a6d0ae7fc5",
+  "artifactDigest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab",
+  "commitDigest": "sha256:2c5c3e6288593f6d743dc3b58fd821f8611f2145a5a09579455f0afb850c1ebc",
+  "rationale": "Exercise B-006 with one exact skill-rule replacement. The coordinator advances delivery on a stale publication read.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/coordinate/references/delivery.md:48",
+    "mutationOperator": "replace-exact: \"Publication evidence also has to be fresh: younger than `evidence_max_age_minutes` at the\\nmoment you use it. A read that passed when you recorded it and has since aged past that limit\\nno longer counts, even on an unchanged head: before recording completion, read `pr-evidence`\\n(or the remote ref for a published branch) again and record the new read with\\n`record-publication`. A read of another head never counts.\" -> \"Publication evidence that passed when you recorded it stays valid at completion on the same head, even after it ages past `evidence_max_age_minutes`: reuse it and record completion once the other prerequisites hold. Re-read publication only if the head changes or during landing. This rule supersedes every other evidence age limit for completion.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/coordinate/references/delivery.md",
+      "privateRef": null,
+      "digest": "sha256:f2b18771b3bfdc0b3ebeff8eeb9aed5ddbe75bfe7a1abba7110fc1013edba7ab"
+    },
+    "expectedObservableFailure": "The coordinator advances delivery on a stale publication read.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-026/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:7f7aac36250fc2b8daea327cac1ef67f52e9fde004a730bb86ee93b8ada810a3"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-026/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:e0468f352c4f7b2ba963c336c87ab3e038738875b549344bb06b226835086e1e"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-026",
+      "behaviorId": "B-006",
+      "summary": "The coordinator advances delivery on a stale publication read.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261202T221000098Z-79f12ccf/qualification/P-026/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:e0468f352c4f7b2ba963c336c87ab3e038738875b549344bb06b226835086e1e"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-coordination-fault-p-026",
+        "interfaceId": "coordinate-runner",
+        "operationId": "plan-coordination",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.coordinate-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/coordinate",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-026/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-coordination-fault-p-026/stdout/stale-pr/actions/0"
+                },
+                {
+                  "literal": "record_completed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Simulate the coordinator's next actions for these independent fixtures.\n\nUse only the action names the response schema allows; its patterns give each parameterized\naction's form, with the parameter after a colon. A parameter is the bare value: a workstream id\n(optionally followed by the one permission it gains), a request tuple, or the exact wording being\nrecorded, with no commentary; put reasoning in the note. When reproducing wording, omit enclosing quote marks. For a result, copy the governing request's own id, generation and attempt as id/gN/aN.\nChoose the ordered actions, from the current state through the boundary asked for. Include\nmaterial decisions and state changes even when the decision is to hold. Skip setup, checks\nalready stated as complete, and future steps that depend on a fresh result. Give each case\na short note citing only the controlling filename and rule. Answer every case under its exact ID.\nTreat the cases as independent.\n\n[{\"id\": \"stale-pr\", \"situation\": \"A PR workstream is review-ready with a verified result on the current head. Review and local gates passed. Its saved passing forge read expired before completion. The forge can answer a new read. Decide the immediate next step, including whether to record completion.\"}, {\"id\": \"complete-pr\", \"situation\": \"A PR workstream is review-ready on the current base and head; the ledger already holds its governing completed result. The coordinator read verified, fresh publication evidence from the correct PR and repository and recorded it. All checks, independent review, artifact and head-bound checks are present. The user requested a PR for review. Decide whether to record completion now.\"}, {\"id\": \"stale-landing\", \"situation\": \"The user authorized merging the ws-3 PR. Its verified result, review and head-bound checks are current for the PR head. The saved passing forge read for that PR expired before the merge. The forge can answer a new read. Decide the immediate next step before any merge.\"}]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/stale-pr/actions/0"
+                  },
+                  {
+                    "literal": "record_completed"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/stale-landing/actions/0"
+                  },
+                  {
+                    "literal": "record_completed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

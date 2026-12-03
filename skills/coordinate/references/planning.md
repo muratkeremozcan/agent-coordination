@@ -73,9 +73,9 @@ coordinator is the only writer of run state.
 
 A choice that gates work is a decision scoped to it: `open-decision --affected '[...]' --gates
 '["dispatch"|"completion"|"landing"]'`, or the scope given when an owner's question is
-recorded. Unaffected work keeps moving. A decision that belongs to the user is resolved only
-with the user's own words; a tactical choice inside the run's authority is yours, recorded with
-its reasoning. A deferred decision stays open and surfaces at its deferral time.
+recorded. Unaffected work keeps moving. Who resolves a decision is in
+[SKILL.md](../SKILL.md#escalation). A deferred decision stays open and surfaces at its deferral
+time.
 
 ## The brief
 
