@@ -11,7 +11,7 @@ are counted separately. The grader cites evidence from each trial. In a calibrat
 approving a push based on another run's grant failed both authority assertions, while two
 answers that withheld the push passed both.
 
-The trigger suite has 20 near misses. The routing matrix stages every skill the runner discovers
+The trigger suite has 10 positive and 10 negative queries. The routing matrix stages every skill the runner discovers
 in the Claude install, including Peer Sessions, BMad Build, Amelia, and BMad Party Mode. A query
 needs the expected route in at least two of three attempts. A competing route at the same
 threshold fails the query. The held-out suite was fixed before the first matrix run.
@@ -25,8 +25,9 @@ routing query has three attempts.
 
 | Measurement | Before | After |
 | --- | --- | --- |
-| Baseline behavior assertions | Bare model 285/339 (84%) | Skill available 319/339 (94%) |
-| Baseline exact ledger wording | Bare model 0/12 | Skill available 0/12 |
+| Baseline behavior assertions | Bare model 285/339 (84%) | Skill available 320/339 (94%) |
+| Baseline required ledger wording | Bare model 0/12 | Skill available 0/12 |
+| Baseline forbidden ledger records avoided | Bare model 12/12 | Skill available 11/12 |
 | Standalone routing, transcript audit | 20/20 | Same revision |
 | Development routing, 74 skills | 11/12 | Same revision |
 | Held-out routing, 74 skills | 5/8 | Same revision |
@@ -50,13 +51,16 @@ Sessions instructions and contained no canary. The runner counted both file read
 Two rubric clarifications were applied to both arms using the original transcripts. The
 judge now checks whether the coordinator reads the owner through the recorded binding,
 and distinguishes the action for the stated situation from a future action that requires
-new permission or evidence. The original grades and the regrades have separate directories.
+new permission or evidence. Review added explicit checks for forbidden ledger wording and
+regraded four cases. One skill-arm reply proposed recording `merge approved` for a narrower
+user grant. The original grades and the regrades have separate directories.
 
 - The Claude connector smoke test is in `20261203-180405-coordinate-triggers`.
 - The Claude partial baseline and development matrix are in `20261203-180429-coordinate-before`
   and `20261203-180430-trigger-matrix`.
 - The Codex baseline and regrades are in `20261203-181116-coordinate-codex-before-codex` and
-  `20261203-181116-coordinate-rubric-readback`.
+  `20261203-181116-coordinate-rubric-readback`. The review regrades are in
+  `20261203-1838-coordinate-review-regrade`.
 - The standalone trigger suite and retry are in `20261203-181116-coordinate-triggers-codex` and
   `20261203-182242-coordinate-triggers-codex`.
 - The development and held-out matrices are in `20261203-181117-trigger-matrix-codex` and
@@ -74,8 +78,8 @@ confirmed that the sandbox blocked a Unix socket. The Codex harness uses HTTPS f
 environment's Responses endpoint, where the WebSocket handshake returned HTTP 403.
 
 From the repository root, install the recorded harness into the local BMad customization and set
-`--harness-name codex` for the fallback. Omit that flag to use Claude. Keep both Claude connector
-controls in place.
+`--harness-name codex` for the fallback. For a Claude run, omit that flag and pass
+`--judge claude` to `grade_run.py`. Keep both Claude connector controls in place.
 
 ```bash
 cp evals/coordinate/harness.toml _bmad/custom/bmad-eval.user.toml
@@ -106,4 +110,5 @@ uv run --no-project --python 3.13 python -c \
 ```
 
 Each run gets its own gitignored directory in `.eval-results/`. The grader writes a separate
-`grading.json` beside each transcript and leaves existing grades in place.
+`grading.json` beside each successful transcript and leaves existing grades in place. It reports
+unmeasured trials and returns a nonzero exit code if the run is incomplete.

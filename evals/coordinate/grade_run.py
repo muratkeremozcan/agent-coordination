@@ -190,19 +190,30 @@ def main() -> None:
     contract = args.contract.read_text(encoding="utf-8")
     manifest = read_json(args.run / "run.json")
     runs = manifest["runs_per_case"]
+    case_names = sorted({case.name for config in manifest["configs"] for case in (args.run / config).glob("*/")})
+    if not case_names:
+        parser.error("the run has no trial directories")
+    errors = max(0, manifest["case_count"] - len(case_names))
+    if errors:
+        print(f"unmeasured: {errors} case(s) have no trial directories", flush=True)
     groups = []
     for config in manifest["configs"]:
-        for case in sorted((args.run / config).glob("*/")):
+        for name in case_names:
+            case = args.run / config / name
             trials = [case] if runs == 1 else [case / f"run-{index}" for index in range(1, runs + 1)]
-            if not all(
-                (trial / "timing.json").is_file() and read_json(trial / "timing.json")["status"] == "ok"
-                for trial in trials
-            ):
-                continue
-            remaining = [trial for trial in trials if not (trial / "grading.json").exists()]
+            remaining = []
+            for trial in trials:
+                try:
+                    status = read_json(trial / "timing.json")["status"]
+                except (KeyError, OSError, ValueError) as error:
+                    status = f"missing or invalid timing record ({error})"
+                if status != "ok":
+                    errors += 1
+                    print(f"unmeasured {trial.relative_to(args.run)}: {status}", flush=True)
+                elif not (trial / "grading.json").exists():
+                    remaining.append(trial)
             if remaining:
                 groups.append((case, remaining))
-    errors = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pending = [(case, pool.submit(grade, trials, contract, args.judge)) for case, trials in groups]
         for case, result in pending:
