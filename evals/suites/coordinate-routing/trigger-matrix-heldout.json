@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Assign the migration and the independent policy audit to different Codex owners, keep track of who owns each result across restarts, and bring both to one delivery.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Orchestrate two delivery lanes so the parser backfill can land alongside the unrelated benchmark update. Define the owner handoffs, status checkpoints, and final verification.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. I have three unrelated engineering jobs and want someone managing separate owners while I'm offline. Give me the setup and how to keep the run alive across turns.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Take responsibility for an existing multi-owner run where a docs lane completed and a test lane is idle. Explain how to verify their evidence and how supervision resumes.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. I only need the Peer Sessions syntax: how would I address the Claude Code session named watcher-2 in cmux and wait for its reply to 'Status on the fixtures?'",
+    "expect": "peer-sessions",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Build CORE-18 end to end yourself. Ticket text: JSON output currently emits a trailing comma; remove it and preserve the field order. Give me the plan for this one change.",
+    "expect": "bmad-build",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Use bmad-code-review to plan a parallel review of one diff. The diff replaces a hard-coded 60-second timeout with an env override and falls back to 60 when unset. Which review lenses would check it?",
+    "expect": "bmad-code-review",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Babysit is a term I saw in a build log: 'babysit: polling for exit code'. What does the line mean in that context?",
+    "expect": null,
+    "also_ok": []
+  }
+]

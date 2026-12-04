@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Coordinate this: migrate the docs site and investigate a flaky Linux test in parallel. Give each lane an acceptance check.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. In one pass, explain why coordinate_fleet_retry raises on an empty list. Keep the investigation local to that call chain.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Can you split the public CLI audit and JSON schema inventory between two Codex scouts and supervise both? Give me the plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Explain how to run the CLI audit and JSON schema inventory myself. I want a short checklist for one person.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Delegate the cache fix to one owner and the independently reproducible docs build fix to another. Work out who owns review and integration.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Define how JavaScript delegates a method call through the prototype chain. Use one short example.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Babysit two owner sessions while one waits for CI and the other addresses review. How do you track the next checkpoint and verify each result?",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Babysit this one shell command in the example: npm run docs:check. Explain what to watch until it exits.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Run a fleet on three unrelated tickets: CLI help copy, docs links, and a stale fixture. Sketch the bounded tasks and the evidence for closing each.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Our Fleet editor says indexing paused. How would I distinguish ordinary indexing from an error?",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Parallelize the incident write-up and a separate front-end compatibility audit. Give each an owner, keep their decisions synced, then combine the findings.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Parallelize these two independent awaits in this function: async function load() { const a = await loadA(); const b = await loadB(); return [a, b]; }",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. I need a coordinator for two stacked PR owners and one independent audit. Plan when each owner can start and how to track that after a restart.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Show me how to send a single message to an existing Claude Code peer session in Herdr. The message is: Review help copy.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Take over supervision of three handoffs across separate improvements. The prior coordinator may have stopped. Explain how to confirm ownership and resume the ledger.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Write a one-page project launch plan for the improvements. Focus on outcomes, milestones, and adoption metrics.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. For two unrelated fixes in adjacent packages, assign a separate owner to each, watch the review and fix cycles, and reconcile both into one delivery.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Do this yourself: diagnose a single e2e failure in a test named coordinate two imports, then propose the smallest fix.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Coordinate this compact change with one named owner even though it's tightly coupled. Describe how the explicit request affects your setup.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Summarize the sentence 'Run a fleet for every release' in plain English. Treat it as quoted text.",
+    "should_trigger": false
+  }
+]

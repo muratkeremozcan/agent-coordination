@@ -1,0 +1,63 @@
+# --strict-mcp-config and ENABLE_CLAUDEAI_MCP_SERVERS=false keep account connectors (Gmail, Drive) out of eval runs.
+# Harness for bmad-eval runs in this project. Text-only coordinate evaluation.
+[workflow.harness]
+command = ["/usr/bin/sandbox-exec", "-p", '(version 1) (allow default) (deny network-outbound (remote unix-socket (regex #"herdr|cmux")))', "claude", "-p", "{prompt}", "--model", "claude-opus-5-5", "--output-format", "stream-json", "--verbose", "--strict-mcp-config", "--dangerously-skip-permissions", "--tools", "Read,Glob,Grep,Skill"]
+skill_dir = ".claude/skills"
+env = { USER = "", BROWSER = "/usr/bin/false", NO_BROWSER = "1", ENABLE_CLAUDEAI_MCP_SERVERS = "false" }
+home_files = ["Library/Keychains"]
+
+# Fallback when the Claude account reaches its usage limit. The host skills are not staged.
+[workflow.harnesses.codex]
+command = [
+  "codex",
+  "exec",
+  "--json",
+  "--ephemeral",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--skip-git-repo-check",
+  "--sandbox",
+  "read-only",
+  "-c",
+  'approval_policy="never"',
+  "-c",
+  'model_reasoning_effort="low"',
+  "--disable",
+  "apps",
+  "--disable",
+  "browser_use",
+  "--disable",
+  "multi_agent",
+  "--disable",
+  "multi_agent_v2",
+  "--disable",
+  "hooks",
+  "--disable",
+  "skill_mcp_dependency_install",
+  "--disable",
+  "plugins",
+  "-c",
+  'web_search="disabled"',
+  "--enable",
+  "shell_tool",
+  "--enable",
+  "unified_exec",
+  "-c",
+  'model_provider="coord_http"',
+  "-c",
+  'model_providers.coord_http.name="OpenAI Codex HTTPS"',
+  "-c",
+  'model_providers.coord_http.base_url="https://chatgpt.com/backend-api/codex"',
+  "-c",
+  'model_providers.coord_http.wire_api="responses"',
+  "-c",
+  "model_providers.coord_http.requires_openai_auth=true",
+  "-c",
+  "model_providers.coord_http.supports_websockets=false",
+  "-m",
+  "gpt-6.2-sol",
+  "{prompt}",
+]
+skill_dir = ".agents/skills"
+env = { CODEX_HOME = "~/.codex", BROWSER = "/usr/bin/false", NO_BROWSER = "1" }
+home_files = [".codex/auth.json"]
