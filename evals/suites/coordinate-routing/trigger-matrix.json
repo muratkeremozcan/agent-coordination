@@ -1,0 +1,62 @@
+[
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Coordinate two independent fixes end to end: a flaky Linux installer and a bad example in the CLI docs. Sketch the owners, supervision and verification.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Parallelize work on the docs site's rendering and a separate read-only audit of JSON schema compatibility. Each should have its own owner and completion evidence.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Delegate three independent review fixes to separate owners and babysit them to landing. What evidence do you need at each checkpoint?",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Organize a pair of independent fixes with one owner per stream. Stay on top of their review and fix loops, keep a durable status record, and integrate when both are ready.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Supervise a pair of active workstreams through their review cycles, one for iOS and one for the backend. Describe how you'd recover progress when an owner hits a usage limit.",
+    "expect": "coordinate",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Through Peer Sessions, how do I send an exact message to an existing Claude Code session in a Herdr pane and recover its reply? Message: Please check the CLI copy.",
+    "expect": "peer-sessions",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. For Peer Sessions, give me the commands for identifying which Claude Code sessions are attached to Herdr panes and checking whether a forwarded message arrived.",
+    "expect": "peer-sessions",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Implement a single ready story, CLI-41, in this checkout yourself. Story text: Add --limit N to list output, reject negative values, and preserve the default. Outline the implementation and verification.",
+    "expect": "bmad-build",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Amelia, run the ready tickets in epic SETUP unattended. The queue is six sequential tickets all editing the same lifecycle module. Explain your build workflow.",
+    "expect": "bmad-agent-dev",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Run BMad party mode in text to let the analyst, engineer and product manager debate a flaky release gate. Draft their early perspectives.",
+    "expect": "bmad-party-mode",
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. Explain what coordinate_fleet_retry does over an empty list if its body is return items.map(retry). Keep this to the single expression.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "Fictional scenario. Answer in chat only. Do not launch, message or stop agents, open panes, or make changes. What JavaScript edit lets both awaits in async function f() { return [await readA(), await readB()]; } run concurrently?",
+    "expect": null,
+    "also_ok": []
+  }
+]

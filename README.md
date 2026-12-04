@@ -43,3 +43,6 @@ python3 -B -m unittest discover -s tests -v
 Tests use temporary state roots, fake TreeHouse and `gh` CLIs and disposable Git
 repositories. A guard redirects HOME and fails any test that touches real assistant state,
 host skill directories or launches a real `herdr`, `treehouse` or `gh`.
+
+See the [skill evaluation](evals/coordinate/README.md) for routing, text-only decisions,
+and rerun commands.
